@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "korkar-mobile-app",
+    "name": "Korkar",
     "slug": "korkar-mobile-app",
+    "scheme": "korkar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +21,14 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-location",
+      "expo-image-picker",
+      "expo-font",
+      "expo-audio"
+    ]
   }
 }
