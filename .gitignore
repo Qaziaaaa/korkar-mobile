@@ -34,15 +34,6 @@ yarn-error.*
 .env
 .env*.local
 
-# personal / document generation files
-Anas_Khan_CV.*
-generate_cv.py
-KP_TEVTA_Peshawar_Technical_Proposal.*
-create_tevta_proposal.py
-generate_pdf.py
-Korkar_Master_Product_Document.pdf
-
-
 # typescript
 *.tsbuildinfo
 

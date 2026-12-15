@@ -1,30 +1,18 @@
 {
   "expo": {
-    "name": "Korkar - Peshawar Home Pro",
-    "slug": "korkar-app",
+    "name": "Korkar",
+    "slug": "korkar-mobile-app",
+    "scheme": "korkar",
     "version": "1.0.0",
     "orientation": "portrait",
-    "primaryColor": "#002018",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#f9f9f7",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.korkar.peshawar",
-      "infoPlist": {
-        "NSMicrophoneUsageDescription": "Korkar requires microphone access so homeowners can record voice notes in Pashto or Urdu describing their repair issues.",
-        "NSLocationWhenInUseUsageDescription": "Korkar requires your location to match you with verified technicians nearby in Peshawar."
-      }
+      "supportsTablet": true
     },
     "android": {
-      "package": "com.korkar.peshawar",
-      "permissions": [
-        "RECORD_AUDIO",
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
-      ],
       "adaptiveIcon": {
-        "backgroundColor": "#002018",
+        "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -35,23 +23,12 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-location",
+      "expo-image-picker",
       "expo-font",
-      "expo-status-bar",
-      [
-        "expo-audio",
-        {
-          "microphonePermission": "Allow Korkar to record voice notes in Pashto or Urdu describing your repair issues.",
-          "enableBackgroundPlayback": true,
-          "enableBackgroundRecording": false
-        }
-      ],
-      [
-        "expo-location",
-        {
-          "locationWhenInUsePermission": "Allow Korkar to find nearby Ustads in Peshawar."
-        }
-      ],
-      "expo-asset"
+      "expo-audio"
     ]
   }
 }
