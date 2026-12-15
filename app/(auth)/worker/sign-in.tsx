@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
-import { AlertCircle, ArrowRight, Lock, Phone, Wrench } from "lucide-react-native";
+import { AlertCircle, ArrowRight, Lock, Phone, ShieldCheck, Wrench } from "lucide-react-native";
 import { Controller, useForm } from "react-hook-form";
 import { Pressable, Text, View } from "react-native";
 import { z } from "zod";
@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { workerLogin } from "@/features/auth/auth-api";
 import { normalizePkPhone } from "@/features/auth/phone";
-import { http } from "@/lib/api-client";
+import { fetchWorkerMe } from "@/features/worker/worker-api";
 import { setTokens } from "@/lib/auth-storage";
 
 const signInSchema = z.object({
@@ -50,14 +50,15 @@ export default function WorkerSignInScreen() {
       });
 
       try {
-        const onboarding = await http.get<{
-          workerProfile?: { verificationStatus?: string };
-          progress?: { complete?: boolean };
-        }>("/workers/me/onboarding");
-        const vStatus = onboarding?.workerProfile?.verificationStatus;
-        const isComplete = onboarding?.progress?.complete;
+        const onboarding = await fetchWorkerMe();
+        const wp = onboarding?.workerProfile;
+        const vStatus = wp?.verificationStatus;
+        const isComplete =
+          onboarding?.progress?.complete ??
+          wp?.isComplete ??
+          Boolean(wp?.cnicFront && wp?.cnicBack);
 
-        if (!onboarding?.workerProfile || vStatus === "NOT_SUBMITTED" || !isComplete) {
+        if (!wp || vStatus === "NOT_SUBMITTED" || !isComplete) {
           router.replace("/(worker)/onboarding");
         } else if (vStatus === "APPROVED") {
           router.replace("/(worker)/dashboard");
@@ -65,7 +66,7 @@ export default function WorkerSignInScreen() {
           router.replace("/(worker)/verification-status");
         }
       } catch {
-        router.replace("/(worker)/dashboard");
+        router.replace("/(worker)/onboarding");
       }
     } catch (err) {
       setSubmitError(
@@ -177,9 +178,23 @@ export default function WorkerSignInScreen() {
           <ArrowRight size={16} color="#FFFFFF" />
         </Button>
 
+        <View className="mt-1 flex-row items-center justify-center gap-1.5">
+          <ShieldCheck size={14} color="#0F766E" />
+          <Text className="text-xs font-medium text-slate-500">
+            Encrypted & verified worker session
+          </Text>
+        </View>
+
+        <View className="flex-row items-center justify-center gap-1">
+          <Text className="text-xs text-slate-500">Don&apos;t have an account?</Text>
+          <Pressable onPress={() => router.replace("/(auth)/worker/sign-up")}>
+            <Text className="text-xs font-bold text-teal">Create one</Text>
+          </Pressable>
+        </View>
+
         <Pressable
           onPress={() => router.replace("/(auth)/login")}
-          className="mt-2 self-center py-2"
+          className="self-center py-1"
         >
           <Text className="text-xs font-medium text-muted-foreground">
             Switch to Customer Portal

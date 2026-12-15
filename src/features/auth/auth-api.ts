@@ -10,7 +10,9 @@ export interface AuthResponse {
 export interface OtpRequestResponse {
   requestId: string;
   phone: string;
+  email?: string;
   expiresInMs?: number;
+  resendInMs?: number;
   devOtp?: string;
 }
 
@@ -84,6 +86,43 @@ export async function completeCustomerSignup(params: {
   throw new Error("Registration failed. Please try again.");
 }
 
+export async function requestWorkerEmailOtp(
+  phone: string,
+  email: string
+): Promise<OtpRequestResponse> {
+  const res = await http.post<{
+    requestId?: string;
+    expiresInSeconds?: number;
+    resendAfterSeconds?: number;
+    devOtp?: string;
+  }>("/auth/worker/otp/send", { phone, email });
+  return {
+    requestId: res?.requestId || `otp-req-${Date.now()}`,
+    phone,
+    email,
+    expiresInMs: (res?.expiresInSeconds ?? 300) * 1000,
+    resendInMs: (res?.resendAfterSeconds ?? 45) * 1000,
+    devOtp: res?.devOtp,
+  };
+}
+
+export async function verifyWorkerEmailOtp(
+  phone: string,
+  email: string,
+  otp: string,
+  requestId?: string
+): Promise<OtpVerifyResponse> {
+  const res = await http.post<{ verificationToken?: string; verificationId?: string }>(
+    "/auth/worker/otp/verify",
+    { phone, email, otp, requestId }
+  );
+  const token = res?.verificationToken || res?.verificationId;
+  if (token) {
+    return { verificationId: token };
+  }
+  throw new Error("Invalid verification code. Please check and try again.");
+}
+
 export async function requestWorkerOtp(
   phone: string
 ): Promise<OtpRequestResponse> {
@@ -115,16 +154,28 @@ export async function verifyWorkerOtp(
 
 export async function completeWorkerSignup(params: {
   phone: string;
+  email?: string;
   verificationId: string;
   password: string;
 }): Promise<AuthResponse> {
   const res = await http.post<AuthResponse>("/auth/register", {
     phone: params.phone,
+    email: params.email,
     password: params.password,
     verificationToken: params.verificationId,
   });
   if (res?.accessToken) return res;
   throw new Error("Registration failed. Please try again.");
+}
+
+export async function logoutUser(role?: "CUSTOMER" | "WORKER"): Promise<void> {
+  try {
+    await http.post("/auth/logout", {}, { roleHint: role });
+  } catch {
+    // Best-effort server logout before local clear
+  } finally {
+    await clearTokens(role);
+  }
 }
 
 export async function requestPasswordResetOtp(phone: string) {
