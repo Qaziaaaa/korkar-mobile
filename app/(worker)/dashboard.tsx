@@ -13,6 +13,7 @@ import {
   Settings,
   Star,
   Volume2,
+  Wrench,
   Zap,
 } from "lucide-react-native";
 import {
@@ -501,117 +502,262 @@ export default function WorkerDashboardScreen() {
     const matchedSkill = workerSkills.some((s) =>
       (item.category?.name || "").toLowerCase().includes(s.toLowerCase())
     );
-    const visitFee =
-      item.suggestedVisitCharge ?? item.lockedVisitCharge ?? item.visitCharge ?? item.estimatedBudget ?? 500;
     const thumbs = (item.images || [])
       .slice(0, 2)
       .map((u) => resolveWorkerMediaUrl(u))
       .filter((u): u is string => Boolean(u));
+    const custName = item.customer?.name || "Customer";
+    const custFirst = custName.split(" ")[0] || "Customer";
+    const custOrders = item.customer?.totalOrders ?? 0;
 
     return (
       <Pressable
         onPress={() => setSelectedJob(item)}
-        className="mb-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm"
+        style={{
+          flexDirection: "row",
+          gap: 12,
+          backgroundColor: "#FFFFFF",
+          padding: 14,
+          borderBottomWidth: 1.5,
+          borderBottomColor: "#E2E8F0",
+        }}
       >
-        <View className="flex-row gap-3">
+        {/* LEFT SIDE — Customer Profile */}
+        <View
+          style={{
+            width: 72,
+            alignItems: "center",
+            paddingRight: 10,
+            borderRightWidth: matchedSkill || workerSkills.length === 0 ? 2 : 1,
+            borderRightColor:
+              matchedSkill || workerSkills.length === 0 ? "#0F8B8D" : "#F1F5F9",
+          }}
+        >
           <View
-            className={`w-20 items-center justify-between pr-2 border-r ${
-              matchedSkill ? "border-[#0F8B8D]" : "border-slate-100"
-            }`}
+            style={{
+              width: 44,
+              height: 44,
+              borderRadius: 999,
+              borderWidth: 1,
+              borderColor: "rgba(18, 59, 93, 0.2)",
+              backgroundColor: "rgba(18, 59, 93, 0.08)",
+              alignItems: "center",
+              justifyContent: "center",
+              marginBottom: 4,
+              overflow: "hidden",
+            }}
           >
-            <View className="items-center gap-1">
+            {item.customer?.avatarUrl ? (
               <Avatar
-                uri={resolveWorkerMediaUrl(item.customer?.avatarUrl)}
-                name={item.customer?.name || "C"}
-                size={36}
+                uri={resolveWorkerMediaUrl(item.customer.avatarUrl)}
+                name={custName}
+                size={44}
               />
+            ) : (
               <Text
-                className="text-center text-[11px] font-bold text-[#123B5D]"
-                numberOfLines={1}
+                style={{
+                  fontSize: 15,
+                  fontWeight: "900",
+                  color: "#123B5D",
+                }}
               >
-                {(item.customer?.name || "Customer").split(" ")[0]}
+                {custName.trim().charAt(0).toUpperCase() || "C"}
               </Text>
-              <View className="flex-row items-center gap-0.5">
-                <Star size={10} color="#F59E0B" fill="#F59E0B" />
-                <Text className="text-[10px] font-bold text-slate-600">
-                  {(item.customer?.rating ?? 5).toFixed(1)}
-                </Text>
-              </View>
-              <Text className="text-[9px] text-slate-400">
-                {item.customer?.totalOrders ?? 0} orders
-              </Text>
-            </View>
-            <Text className="text-[9px] font-medium text-slate-400 mt-1">
-              {formatRelativeTime(item.createdAt)}
+            )}
+          </View>
+
+          <Text
+            style={{
+              fontSize: 12.5,
+              fontWeight: "800",
+              color: "#123B5D",
+              textAlign: "center",
+            }}
+            numberOfLines={1}
+          >
+            {custFirst}
+          </Text>
+
+          <View
+            style={{
+              marginTop: 3,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 3,
+            }}
+          >
+            <Star size={11} color="#F59E0B" fill="#F59E0B" />
+            <Text style={{ fontSize: 11, fontWeight: "800", color: "#F59E0B" }}>
+              {(item.customer?.rating ?? 5).toFixed(1)}
             </Text>
           </View>
 
-          <View className="flex-1 justify-between gap-1.5">
-            <View className="flex-row flex-wrap items-center gap-1.5">
-              <View className="rounded-full bg-[#0F8B8D]/10 px-2 py-0.5">
-                <Text className="text-[10px] font-bold text-[#0F8B8D]">
-                  {typeof item.distanceKm === "number"
-                    ? `${item.distanceKm.toFixed(1)} km`
-                    : "Nearby"}
-                </Text>
-              </View>
-              {isUrgent ? (
-                <View className="flex-row items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5">
-                  <Zap size={10} color="#D97706" />
-                  <Text className="text-[10px] font-bold text-amber-800">
-                    Immediate
-                  </Text>
-                </View>
-              ) : null}
-              <Badge label={item.category?.name || "Service"} tone="neutral" />
-            </View>
+          <Text
+            style={{
+              marginTop: 2,
+              fontSize: 9.5,
+              fontWeight: "700",
+              color: "#64748B",
+            }}
+            numberOfLines={1}
+          >
+            {custOrders} {custOrders === 1 ? "order" : "orders"}
+          </Text>
 
-            <Text className="text-sm font-extrabold text-[#123B5D]" numberOfLines={2}>
-              {item.title}
-            </Text>
-
-            <View className="flex-row items-center gap-1">
-              <MapPin size={12} color="#0F8B8D" />
-              <Text className="flex-1 text-[11px] font-medium text-slate-600" numberOfLines={1}>
-                {item.area || item.address || "Peshawar"}
-              </Text>
-            </View>
-
-            <View className="flex-row items-center justify-between pt-0.5">
-              <Text className="text-xs font-extrabold text-[#0F8B8D]">
-                Visit {formatRs(visitFee)}
-              </Text>
-              <View className="flex-row items-center gap-2">
-                {item.voiceNoteUrl ? (
-                  <View className="flex-row items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5">
-                    <Volume2 size={11} color="#123B5D" />
-                    <Text className="text-[9px] font-bold text-[#123B5D]">Voice</Text>
-                  </View>
-                ) : null}
-                <Pressable
-                  onPress={() => setHiddenJobIds((prev) => [...prev, item.id])}
-                  hitSlop={8}
-                  className="rounded-full bg-slate-100 p-1"
-                >
-                  <EyeOff size={12} color="#64748B" />
-                </Pressable>
-              </View>
-            </View>
-          </View>
+          <Text
+            style={{
+              marginTop: 2,
+              fontSize: 9.5,
+              fontWeight: "500",
+              color: "#94A3B8",
+            }}
+          >
+            {formatRelativeTime(item.createdAt)}
+          </Text>
         </View>
 
-        {thumbs.length > 0 ? (
-          <View className="mt-2.5 flex-row gap-2">
-            {thumbs.map((uri, i) => (
-              <Image
-                key={i}
-                source={{ uri }}
-                className="h-14 w-20 rounded-lg border border-slate-100"
-                resizeMode="cover"
-              />
-            ))}
+        {/* MIDDLE SECTION — Job Request Information */}
+        <View style={{ flex: 1, gap: 6 }}>
+          {/* Top Row: Distance Pill + Location Area */}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                borderRadius: 999,
+                backgroundColor: "rgba(15, 139, 141, 0.1)",
+                paddingHorizontal: 8,
+                paddingVertical: 3,
+              }}
+            >
+              <MapPin size={12} color="#0F8B8D" />
+              <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#0F8B8D" }}>
+                {typeof item.distanceKm === "number"
+                  ? `${item.distanceKm.toFixed(1)} km`
+                  : "Nearby"}
+              </Text>
+            </View>
+
+            <Text
+              style={{
+                flex: 1,
+                fontSize: 14.5,
+                fontWeight: "800",
+                color: "#123B5D",
+              }}
+              numberOfLines={1}
+            >
+              {item.area || item.address || "Peshawar"}
+            </Text>
           </View>
-        ) : null}
+
+          {/* Row 2: Urgent + Category Pill */}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+            {isUrgent ? (
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 3,
+                  borderRadius: 999,
+                  backgroundColor: "rgba(245, 158, 11, 0.15)",
+                  borderWidth: 1,
+                  borderColor: "rgba(245, 158, 11, 0.3)",
+                  paddingHorizontal: 8,
+                  paddingVertical: 2,
+                }}
+              >
+                <Zap size={11} color="#D97706" fill="#D97706" />
+                <Text style={{ fontSize: 10.5, fontWeight: "800", color: "#B45309" }}>
+                  Immediate
+                </Text>
+              </View>
+            ) : null}
+
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                borderRadius: 999,
+                backgroundColor: "#F1F5F9",
+                paddingHorizontal: 8,
+                paddingVertical: 3,
+              }}
+            >
+              <Wrench size={11} color="#0F8B8D" />
+              <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#123B5D" }}>
+                {item.category?.name || "Service"}
+              </Text>
+            </View>
+          </View>
+
+          {/* Row 3: Job Title */}
+          <Text
+            style={{
+              fontSize: 13.5,
+              fontWeight: "700",
+              color: "#123B5D",
+              lineHeight: 18,
+            }}
+            numberOfLines={2}
+          >
+            {item.title}
+          </Text>
+
+          {/* Voice Note Pill */}
+          {item.voiceNoteUrl ? (
+            <View
+              style={{
+                alignSelf: "flex-start",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                borderRadius: 999,
+                backgroundColor: "rgba(15, 139, 141, 0.1)",
+                borderWidth: 1,
+                borderColor: "rgba(15, 139, 141, 0.2)",
+                paddingHorizontal: 8,
+                paddingVertical: 3,
+              }}
+            >
+              <Volume2 size={11} color="#0F8B8D" />
+              <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#0F8B8D" }}>
+                Voice Note Attached
+              </Text>
+            </View>
+          ) : null}
+
+          {/* 2 Image Thumbnails */}
+          {thumbs.length > 0 ? (
+            <View
+              style={{
+                marginTop: 4,
+                paddingTop: 6,
+                borderTopWidth: 1,
+                borderTopColor: "#F1F5F9",
+                flexDirection: "row",
+                gap: 6,
+              }}
+            >
+              {thumbs.map((uri, i) => (
+                <Image
+                  key={i}
+                  source={{ uri }}
+                  style={{
+                    width: 42,
+                    height: 42,
+                    borderRadius: 8,
+                    borderWidth: 1,
+                    borderColor: "#F1F5F9",
+                  }}
+                  resizeMode="cover"
+                />
+              ))}
+            </View>
+          ) : null}
+        </View>
       </Pressable>
     );
   };
@@ -744,7 +890,7 @@ export default function WorkerDashboardScreen() {
           data={visibleJobs}
           keyExtractor={(item) => item.id}
           renderItem={renderJobCard}
-          contentContainerClassName="px-4 pb-8 pt-3 bg-[#F8FAFC]"
+          contentContainerStyle={{ backgroundColor: "#FFFFFF", paddingBottom: 32 }}
           refreshControl={
             <RefreshControl
               refreshing={isRefetching}

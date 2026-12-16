@@ -28,6 +28,9 @@ import { Input } from "@/components/ui/input";
 import { ScreenHeader } from "@/components/ui/screen-header";
 import { LoadingState } from "@/components/ui/states";
 import { WorkerArrivalOtpModal } from "@/components/worker/worker-arrival-otp-modal";
+import { WorkerStep2InspectionView } from "@/components/worker/worker-step2-inspection-view";
+import { WorkerStep3DecisionView } from "@/components/worker/worker-step3-decision-view";
+import { WorkerVisitTrackingView } from "@/components/worker/worker-visit-tracking-view";
 import {
   arriveAtDoorstep,
   cancelWorkerJob,
@@ -141,18 +144,80 @@ export default function WorkerJobDetailScreen() {
   const isOpen = ["OPEN", "POSTED", "MATCHING"].includes(statusUpper);
   const isAccepted = statusUpper === "ACCEPTED";
   const isArrived = statusUpper === "ARRIVED";
-  const isInspecting = statusUpper === "INSPECTING";
-  const isNegotiating = [
-    "INSPECTION_SUBMITTED",
-    "REPAIR_NEGOTIATING",
+  const isInspecting = [
+    "INSPECTING",
+    "INSPECTION_IN_PROGRESS",
     "VISIT_COMPLETED",
   ].includes(statusUpper);
-  const isRepairStage = [
+  const isStep3Decision = [
+    "INSPECTION_SUBMITTED",
+    "INSPECTION_DONE",
+    "REPAIR_PROPOSED",
+    "REPAIR_NEGOTIATING",
     "REPAIR_APPROVED",
     "REPAIR_IN_PROGRESS",
+    "IN_PROGRESS",
     "REPAIR_DECLINED",
   ].includes(statusUpper);
+  const isNegotiating = false;
+  const isRepairStage = false;
   const isCompleted = ["COMPLETED", "PAID", "REVIEWED"].includes(statusUpper);
+
+  if (isEnRoute) {
+    return (
+      <>
+        <WorkerVisitTrackingView
+          job={job}
+          onArrived={(otp) => {
+            if (otp) setArrivalOtp(otp);
+            setOtpModalOpen(true);
+            void refetch();
+          }}
+          onCancelled={() => {
+            void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
+            router.replace("/(worker)/jobs");
+          }}
+        />
+        <WorkerArrivalOtpModal
+          visible={otpModalOpen}
+          jobId={job.id}
+          orderCode={job.orderCode}
+          customerName={job.customer?.name || "Customer"}
+          otp={arrivalOtp || job.arrivalOtp}
+          onVerified={() => {
+            setOtpModalOpen(false);
+            void refetch();
+          }}
+          onClose={() => setOtpModalOpen(false)}
+        />
+      </>
+    );
+  }
+
+  if (isInspecting) {
+    return (
+      <WorkerStep2InspectionView
+        job={job}
+        onSubmitted={() => {
+          void refetch();
+        }}
+        onCancelled={() => {
+          void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
+          router.replace("/(worker)/jobs");
+        }}
+      />
+    );
+  }
+
+  if (isStep3Decision) {
+    return (
+      <WorkerStep3DecisionView
+        job={job}
+        onRefreshJob={() => void refetch()}
+        onCompleted={() => void refetch()}
+      />
+    );
+  }
 
   const handleOpenMaps = () => {
     const q =
@@ -623,6 +688,8 @@ export default function WorkerJobDetailScreen() {
       <WorkerArrivalOtpModal
         visible={otpModalOpen}
         jobId={job.id}
+        orderCode={job.orderCode}
+        customerName={job.customer?.name || "Customer"}
         otp={arrivalOtp || job.arrivalOtp}
         onVerified={() => {
           setOtpModalOpen(false);

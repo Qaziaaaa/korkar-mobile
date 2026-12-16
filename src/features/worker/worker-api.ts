@@ -1,4 +1,5 @@
 import { API_BASE_URL, http } from "@/lib/api-client";
+import { getAccessToken } from "@/lib/auth-storage";
 import { unwrapRows } from "@/lib/unwrap-rows";
 
 const WORKER_OPT = { roleHint: "WORKER" as const };
@@ -316,14 +317,47 @@ async function uploadFile(endpoint: string, uri: string, fieldName = "file", pre
     type: mime,
   } as unknown as Blob);
 
-  const res = await http.post<{ url?: string; key?: string; data?: { url?: string; key?: string } }>(
-    endpoint,
-    formData,
-    WORKER_OPT
+  const res = await new Promise<{ url?: string; key?: string; data?: { url?: string; key?: string }; message?: string }>(
+    (resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `${API_BASE_URL}${endpoint}`);
+      xhr.setRequestHeader("Bypass-Tunnel-Reminder", "true");
+      const token = getAccessToken("WORKER");
+      if (token) {
+        xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+      }
+      xhr.onload = () => {
+        try {
+          const parsed = JSON.parse(xhr.responseText || "{}") as {
+            success?: boolean;
+            message?: string;
+            url?: string;
+            key?: string;
+            data?: { url?: string; key?: string };
+          };
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve(parsed);
+          } else {
+            reject(new Error(parsed?.message || `Upload failed (${xhr.status})`));
+          }
+        } catch {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            resolve({});
+          } else {
+            reject(new Error(`Upload failed (${xhr.status})`));
+          }
+        }
+      };
+      xhr.onerror = () => reject(new Error("Network error while uploading file."));
+      xhr.send(formData);
+    }
   );
   const data = res?.data ?? res;
+  const resolvedUrl =
+    resolveWorkerMediaUrl(data?.url) ||
+    (data?.key ? resolveWorkerMediaUrl(`/uploads/${data.key}`) : undefined);
   return {
-    url: resolveWorkerMediaUrl(data?.url),
+    url: resolvedUrl,
     key: data?.key,
   };
 }
