@@ -5,17 +5,15 @@ import { useRouter } from "expo-router";
 import {
   Calendar,
   CheckCircle2,
+  Clock,
   FileText,
-  MapPin,
   Menu,
-  MessageSquare,
-  Phone,
+  Navigation,
   Settings,
-  ShieldCheck,
   Star,
   Zap,
 } from "lucide-react-native";
-import { FlatList, Pressable, RefreshControl, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, View } from "react-native";
 import { ArrowRight } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Avatar } from "@/components/ui/avatar";
@@ -136,128 +134,300 @@ export default function WorkerJobsScreen() {
     }
   };
 
+const CATEGORY_DISPLAY: Record<string, string> = {
+  Plumbing: "Plumber",
+  Electrical: "Electrician",
+  "AC & Refrigeration": "AC Technician",
+  Carpentry: "Carpenter",
+  Painting: "Painter",
+  Mechanics: "Mechanic",
+  "Cleaning & Sanitary": "Home Cleaner",
+  Cleaning: "Home Cleaner",
+  Masonry: "Mason (Mistri)",
+  "Pest Control": "Pest Control",
+  "General Handyman": "Handyman",
+  "Solar & UPS": "Solar & UPS",
+  "CCTV & Security": "CCTV & Security",
+  "Gardener (Mali)": "Gardener",
+  Welder: "Welder",
+  "Movers & Packers": "Movers & Packers",
+};
+
+function extractSlotLabel(iso?: string, fallback?: string): string {
+  if (fallback) return fallback;
+  if (!iso) return "Flexible Window";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "Flexible Window";
+  const h = d.getHours();
+  if (h < 12) return "Morning (8:00 AM - 12:00 PM)";
+  if (h < 16) return "Afternoon (12:00 PM - 4:00 PM)";
+  return "Evening (4:00 PM - 8:00 PM)";
+}
+
   const renderUpcomingCard = (item: WorkerJobItem) => {
-    const stepIdx = getProgressStepIndex(item.status);
-    const visitFee = item.lockedVisitCharge ?? item.visitCharge ?? item.estimatedBudget ?? 500;
+    const visitFee =
+      item.lockedVisitCharge ??
+      item.visitCharge ??
+      item.suggestedVisitCharge ??
+      item.estimatedBudget ??
+      500;
     const isUrgent =
       ["URGENT", "EMERGENCY", "HIGH", "IMMEDIATE"].includes(
         (item.urgency || "").toUpperCase()
       ) || (item.timing || "").toUpperCase() === "IMMEDIATE";
-    const isAcceptedOnly = (item.status || "").toUpperCase() === "ACCEPTED";
+    const statusUpper = (item.status || "").toUpperCase();
+    const isEnRoute = statusUpper === "VISIT_IN_PROGRESS" || statusUpper === "EN_ROUTE";
+    const isAcceptedOnly = [
+      "ACCEPTED",
+      "OFFER_ACCEPTED",
+      "WORKER_ASSIGNED",
+      "VISIT_SCHEDULED",
+    ].includes(statusUpper);
+    const code = formatOrderCode(item.orderCode || item.id);
+    const rawCat = item.category?.name || item.categoryName || "Service";
+    const catLabel = (CATEGORY_DISPLAY[rawCat] || rawCat).toUpperCase();
+
+    const dateLabel = item.preferredDate
+      ? item.preferredDate
+      : item.preferredVisitTime
+      ? new Date(item.preferredVisitTime).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        })
+      : "Today";
+    const isToday = dateLabel.toLowerCase().includes("today");
+    const slotLabel = isUrgent
+      ? "Immediate Dispatch"
+      : extractSlotLabel(item.preferredVisitTime, item.preferredTimeSlot);
+
+    const custName = item.customer?.name || "Customer";
+    const custRating = Number(item.customer?.rating ?? 0).toFixed(1);
 
     return (
       <Pressable
         onPress={() => router.push(`/(worker)/jobs/${item.id}`)}
-        className="mb-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm gap-3"
+        style={{
+          marginBottom: 14,
+          borderRadius: 20,
+          borderWidth: 1,
+          borderColor: "rgba(226, 232, 240, 0.9)",
+          backgroundColor: "#FFFFFF",
+          padding: 16,
+          gap: 12,
+        }}
       >
-        <View className="flex-row items-center justify-between">
-          <View className="flex-row items-center gap-1.5">
-            <Badge label={formatOrderCode(item.orderCode || item.id)} tone="neutral" />
-            <Badge label={item.category?.name || "Service"} tone="teal" />
-            {isUrgent ? (
-              <View className="flex-row items-center gap-0.5 rounded-full bg-amber-100 px-2 py-0.5">
-                <Zap size={10} color="#D97706" />
-                <Text className="text-[10px] font-bold text-amber-800">Immediate</Text>
-              </View>
-            ) : null}
+        {/* Top Badges Row */}
+        <View style={{ gap: 6 }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 6,
+            }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                paddingHorizontal: 10,
+                paddingVertical: 3,
+                borderRadius: 999,
+                backgroundColor: isToday ? "#FFFBEB" : "#EFF6FF",
+                borderWidth: 1,
+                borderColor: isToday ? "#FDE68A" : "#BFDBFE",
+              }}
+            >
+              <Calendar size={12} color={isToday ? "#B45309" : "#1D4ED8"} />
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: "800",
+                  color: isToday ? "#B45309" : "#1D4ED8",
+                }}
+              >
+                {dateLabel}
+              </Text>
+            </View>
+
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 4,
+                paddingHorizontal: 9,
+                paddingVertical: 3,
+                borderRadius: 999,
+                backgroundColor: isUrgent ? "#FFFBEB" : "#F1F5F9",
+                borderWidth: isUrgent ? 1 : 0,
+                borderColor: "#FDE68A",
+                maxWidth: 180,
+              }}
+            >
+              {isUrgent ? (
+                <Zap size={11} color="#D97706" fill="#D97706" />
+              ) : (
+                <Clock size={11} color="#334155" />
+              )}
+              <Text
+                style={{
+                  fontSize: 10.5,
+                  fontWeight: "700",
+                  color: isUrgent ? "#B45309" : "#334155",
+                }}
+                numberOfLines={1}
+              >
+                {slotLabel}
+              </Text>
+            </View>
           </View>
-          <Text className="text-xs font-extrabold text-[#0F8B8D]">
-            Visit {formatRs(visitFee)}
+
+          <Text style={{ fontSize: 11, fontWeight: "700", color: "#94A3B8" }}>
+            {code.startsWith("#") ? code : `#${code}`}
           </Text>
         </View>
 
-        <Text className="text-base font-extrabold text-[#123B5D]" numberOfLines={2}>
-          {item.title}
-        </Text>
-
-        <View className="gap-1.5">
-          <View className="flex-row gap-1">
-            {JOURNEY_STEPS.map((label, idx) => (
-              <View key={label} className="flex-1 gap-1">
-                <View
-                  className={`h-1.5 rounded-full ${
-                    idx <= stepIdx ? "bg-[#0F8B8D]" : "bg-slate-200"
-                  }`}
-                />
-                <Text
-                  numberOfLines={1}
-                  className={`text-center text-[9px] font-bold ${
-                    idx <= stepIdx ? "text-[#0F8B8D]" : "text-slate-400"
-                  }`}
-                >
-                  {label}
-                </Text>
-              </View>
-            ))}
+        {/* Category Pill + Job Title */}
+        <View style={{ gap: 6 }}>
+          <View
+            style={{
+              alignSelf: "flex-start",
+              paddingHorizontal: 8,
+              paddingVertical: 3,
+              borderRadius: 8,
+              backgroundColor: "rgba(15, 139, 141, 0.1)",
+              borderWidth: 1,
+              borderColor: "rgba(15, 139, 141, 0.2)",
+            }}
+          >
+            <Text
+              style={{
+                fontSize: 10,
+                fontWeight: "800",
+                color: "#0F8B8D",
+                letterSpacing: 0.5,
+              }}
+            >
+              {catLabel}
+            </Text>
           </View>
+
+          <Text
+            style={{ fontSize: 15, fontWeight: "800", color: "#0F172A" }}
+            numberOfLines={2}
+          >
+            {item.title}
+          </Text>
         </View>
 
-        <View className="flex-row items-center justify-between rounded-xl border border-slate-100 bg-slate-50 p-2.5">
-          <View className="flex-row items-center gap-2 flex-1">
-            <Avatar
-              uri={resolveWorkerMediaUrl(item.customer?.avatarUrl)}
-              name={item.customer?.name || "Customer"}
-              size={32}
-            />
-            <View className="flex-1">
-              <View className="flex-row items-center gap-1">
-                <Text className="text-xs font-bold text-[#123B5D]" numberOfLines={1}>
-                  {item.customer?.name || "Customer"}
+        {/* Customer Mini Bar + Agreed Fee */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
+            paddingTop: 2,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+            <View
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 999,
+                backgroundColor: "#F1F5F9",
+                borderWidth: 1,
+                borderColor: "#E2E8F0",
+                alignItems: "center",
+                justifyContent: "center",
+                overflow: "hidden",
+              }}
+            >
+              {item.customer?.avatarUrl ? (
+                <Avatar
+                  uri={resolveWorkerMediaUrl(item.customer.avatarUrl)}
+                  name={custName}
+                  size={34}
+                />
+              ) : (
+                <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#334155" }}>
+                  {custName.slice(0, 2).toUpperCase()}
                 </Text>
-                {item.customer?.isVerified ? (
-                  <ShieldCheck size={12} color="#0F8B8D" />
-                ) : null}
-              </View>
-              <View className="flex-row items-center gap-1">
-                <MapPin size={10} color="#64748B" />
-                <Text className="text-[10px] text-slate-500" numberOfLines={1}>
-                  {item.area || item.address || "Peshawar"}
+              )}
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text
+                style={{ fontSize: 12.5, fontWeight: "700", color: "#1E293B" }}
+                numberOfLines={1}
+              >
+                {custName}
+              </Text>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
+                <Star size={10.5} color="#F59E0B" fill="#F59E0B" />
+                <Text style={{ fontSize: 10.5, fontWeight: "600", color: "#64748B" }}>
+                  {custRating}
                 </Text>
               </View>
             </View>
           </View>
 
-          <View className="flex-row items-center gap-1.5">
-            {item.customer?.phone ? (
-              <Pressable
-                onPress={() => void Linking.openURL(`tel:${item.customer?.phone}`)}
-                className="h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white"
-              >
-                <Phone size={14} color="#123B5D" />
-              </Pressable>
-            ) : null}
-            <Pressable
-              onPress={() => router.push(`/(worker)/chat?jobId=${item.id}`)}
-              className="h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white"
-            >
-              <MessageSquare size={14} color="#0F8B8D" />
-            </Pressable>
+          <View style={{ alignItems: "flex-end" }}>
+            <Text style={{ fontSize: 9, fontWeight: "700", color: "#94A3B8" }}>
+              AGREED FEE
+            </Text>
+            <Text style={{ fontSize: 14, fontWeight: "800", color: "#123B5D" }}>
+              {formatRs(visitFee)}
+            </Text>
           </View>
         </View>
 
-        {isAcceptedOnly ? (
-          <Button
-            size="sm"
-            loading={startingId === item.id}
-            onPress={() => void handleStartVisit(item)}
+        {/* Action Button Footer */}
+        <View
+          style={{
+            borderTopWidth: 1,
+            borderTopColor: "#F1F5F9",
+            paddingTop: 12,
+          }}
+        >
+          <Pressable
+            disabled={startingId === item.id}
+            onPress={() => {
+              if (isAcceptedOnly) {
+                void handleStartVisit(item);
+              } else {
+                router.push(`/(worker)/jobs/${item.id}`);
+              }
+            }}
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              height: 40,
+              borderRadius: 999,
+              backgroundColor: "#0F8B8D",
+              opacity: startingId === item.id ? 0.75 : 1,
+            }}
           >
-            <Text className="text-xs font-bold text-white">
-              Start Visit & En Route
+            {startingId === item.id ? (
+              <ActivityIndicator size="small" color="#FFFFFF" />
+            ) : (
+              <View style={{ transform: [{ rotate: "45deg" }] }}>
+                <Navigation size={14} color="#FFFFFF" />
+              </View>
+            )}
+            <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#FFFFFF" }}>
+              {isEnRoute
+                ? "Continue Live Visit"
+                : isAcceptedOnly
+                ? "Start Visit & En Route"
+                : "Open Live Workspace"}
             </Text>
-            <ArrowRight size={14} color="#FFFFFF" />
-          </Button>
-        ) : (
-          <Button
-            size="sm"
-            variant="outline"
-            onPress={() => router.push(`/(worker)/jobs/${item.id}`)}
-          >
-            <Text className="text-xs font-bold text-[#123B5D]">
-              Open Full Inspection Flow
-            </Text>
-            <ArrowRight size={14} color="#123B5D" />
-          </Button>
-        )}
+          </Pressable>
+        </View>
       </Pressable>
     );
   };

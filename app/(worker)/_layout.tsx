@@ -88,9 +88,18 @@ export default function WorkerTabsLayout() {
         options={{ href: null, tabBarStyle: { display: "none" } }}
       />
       <Tabs.Screen name="profile" options={{ href: null }} />
-      <Tabs.Screen name="jobs/[jobId]/index" options={{ href: null }} />
-      <Tabs.Screen name="jobs/[jobId]/negotiation" options={{ href: null }} />
-      <Tabs.Screen name="jobs/[jobId]/repair" options={{ href: null }} />
+      <Tabs.Screen
+        name="jobs/[jobId]/index"
+        options={{ href: null, tabBarStyle: { display: "none" } }}
+      />
+      <Tabs.Screen
+        name="jobs/[jobId]/negotiation"
+        options={{ href: null, tabBarStyle: { display: "none" } }}
+      />
+      <Tabs.Screen
+        name="jobs/[jobId]/repair"
+        options={{ href: null, tabBarStyle: { display: "none" } }}
+      />
       <Tabs.Screen name="notifications" options={{ href: null }} />
       <Tabs.Screen name="onboarding" options={{ href: null }} />
       <Tabs.Screen name="verification-status" options={{ href: null }} />
