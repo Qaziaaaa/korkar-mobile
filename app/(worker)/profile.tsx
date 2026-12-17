@@ -881,64 +881,469 @@ export default function WorkerProfileScreen() {
         </ScrollView>
       )}
 
-      {/* Customer Reviews Modal */}
+      {/* Customer Reviews Modal (100% Web Parity) */}
       <Modal
         visible={reviewsModalOpen}
         transparent
-        animationType="slide"
+        animationType="fade"
+        statusBarTranslucent
         onRequestClose={() => setReviewsModalOpen(false)}
       >
-        <View
+        <Pressable
+          onPress={() => setReviewsModalOpen(false)}
           style={{
             flex: 1,
-            justifyContent: "flex-end",
+            justifyContent: "center",
+            alignItems: "center",
+            paddingHorizontal: 16,
             backgroundColor: "rgba(15, 23, 42, 0.55)",
           }}
         >
-          <View
+          <Pressable
+            onPress={(e) => e.stopPropagation()}
             style={{
-              maxHeight: "75%",
+              width: "100%",
+              maxWidth: 400,
+              maxHeight: "84%",
               backgroundColor: "#FFFFFF",
-              borderTopLeftRadius: 24,
-              borderTopRightRadius: 24,
-              padding: 20,
-              gap: 12,
+              borderRadius: 20,
+              overflow: "hidden",
+              shadowColor: "#0F172A",
+              shadowOffset: { width: 0, height: 12 },
+              shadowOpacity: 0.2,
+              shadowRadius: 24,
+              elevation: 16,
             }}
           >
-            <View className="flex-row items-center justify-between">
-              <Text style={{ fontSize: 16, fontWeight: "800", color: "#123B5D" }}>
-                Customer Reviews ({reviewsData?.totalReviews ?? 0})
-              </Text>
-              <Pressable onPress={() => setReviewsModalOpen(false)} hitSlop={8}>
-                <X size={20} color="#64748B" />
+            {/* Modal Header */}
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                paddingHorizontal: 18,
+                paddingVertical: 14,
+                borderBottomWidth: 1,
+                borderBottomColor: "#F1F5F9",
+              }}
+            >
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                <Star size={17} color="#F59E0B" fill="#F59E0B" />
+                <Text
+                  style={{
+                    fontSize: 15,
+                    fontWeight: "800",
+                    color: "#123B5D",
+                  }}
+                >
+                  Customer Reviews
+                </Text>
+              </View>
+              <Pressable
+                onPress={() => setReviewsModalOpen(false)}
+                hitSlop={8}
+                style={{ padding: 4 }}
+              >
+                <X size={18} color="#64748B" />
               </Pressable>
             </View>
-            <ScrollView contentContainerStyle={{ gap: 10, paddingBottom: 16 }}>
-              {(reviewsData?.reviews ?? []).length === 0 ? (
-                <Text className="py-6 text-center text-xs text-slate-400">
-                  No customer reviews yet.
-                </Text>
-              ) : (
-                (reviewsData?.reviews ?? []).map((rev) => (
-                  <View
-                    key={rev.id}
-                    className="rounded-xl border border-slate-200 bg-slate-50 p-3 gap-1"
-                  >
-                    <View className="flex-row items-center justify-between">
-                      <Text className="text-xs font-bold text-[#123B5D]">
-                        {rev.reviewerName || rev.customer?.name || "Customer"}
-                      </Text>
-                      <Badge label={`★ ${rev.rating}/5`} tone="orange" />
+
+            {/* Modal Body */}
+            <ScrollView
+              contentContainerStyle={{
+                padding: 16,
+                gap: 14,
+              }}
+              showsVerticalScrollIndicator={false}
+            >
+              {(() => {
+                const reviews = reviewsData?.reviews ?? [];
+                const totalReviews =
+                  reviewsData?.totalReviews ?? reviews.length;
+                const avgNum = Number(
+                  reviewsData?.averageRating ??
+                    me?.workerProfile?.rating ??
+                    (reviews.length > 0
+                      ? reviews.reduce((acc, r) => acc + (r.rating || 0), 0) /
+                        reviews.length
+                      : 0)
+                );
+                const avgDisplay = Number.isInteger(avgNum)
+                  ? String(avgNum)
+                  : avgNum.toFixed(1);
+
+                const breakdown: Record<number, number> = {
+                  5: 0,
+                  4: 0,
+                  3: 0,
+                  2: 0,
+                  1: 0,
+                };
+                if (reviewsData?.breakdown) {
+                  for (const s of [5, 4, 3, 2, 1]) {
+                    breakdown[s] = Number(reviewsData.breakdown[s] ?? 0);
+                  }
+                } else {
+                  for (const r of reviews) {
+                    const star = Math.min(5, Math.max(1, Math.round(r.rating || 0)));
+                    breakdown[star] = (breakdown[star] ?? 0) + 1;
+                  }
+                }
+                const maxCount = Math.max(1, ...Object.values(breakdown));
+
+                const formatReviewDate = (iso?: string) => {
+                  if (!iso) return "";
+                  const d = new Date(iso);
+                  if (Number.isNaN(d.getTime())) return "";
+                  return d.toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  });
+                };
+
+                return (
+                  <>
+                    {/* Rating Summary & Breakdown Card */}
+                    <View
+                      style={{
+                        borderRadius: 16,
+                        borderWidth: 1,
+                        borderColor: "#E2E8F0",
+                        backgroundColor: "#FFFFFF",
+                        padding: 18,
+                        gap: 16,
+                      }}
+                    >
+                      {totalReviews === 0 ? (
+                        <View style={{ alignItems: "center", gap: 6, paddingVertical: 8 }}>
+                          <Text
+                            style={{
+                              fontSize: 12,
+                              fontWeight: "700",
+                              textTransform: "uppercase",
+                              letterSpacing: 0.8,
+                              color: "#64748B",
+                            }}
+                          >
+                            Rating Breakdown
+                          </Text>
+                          <View style={{ flexDirection: "row", gap: 3, paddingVertical: 4 }}>
+                            {[1, 2, 3, 4, 5].map((i) => (
+                              <Star key={i} size={16} color="#CBD5E1" />
+                            ))}
+                          </View>
+                          <Text style={{ fontSize: 12, color: "#94A3B8" }}>
+                            0 Total Reviews
+                          </Text>
+                        </View>
+                      ) : (
+                        <>
+                          {/* Top Centered Score */}
+                          <View style={{ alignItems: "center", gap: 4 }}>
+                            <Text
+                              style={{
+                                fontSize: 44,
+                                fontWeight: "800",
+                                color: "#123B5D",
+                                lineHeight: 48,
+                              }}
+                            >
+                              {avgDisplay}
+                            </Text>
+                            <View style={{ flexDirection: "row", gap: 3 }}>
+                              {[1, 2, 3, 4, 5].map((i) => (
+                                <Star
+                                  key={i}
+                                  size={16}
+                                  color="#F59E0B"
+                                  fill={i <= Math.round(avgNum) ? "#F59E0B" : "transparent"}
+                                />
+                              ))}
+                            </View>
+                            <Text
+                              style={{
+                                fontSize: 12.5,
+                                color: "#64748B",
+                                marginTop: 2,
+                              }}
+                            >
+                              {totalReviews} Total Reviews
+                            </Text>
+                          </View>
+
+                          {/* Breakdown Bars */}
+                          <View style={{ gap: 7 }}>
+                            <Text
+                              style={{
+                                fontSize: 13.5,
+                                fontWeight: "600",
+                                color: "#123B5D",
+                                marginBottom: 2,
+                              }}
+                            >
+                              Rating Breakdown
+                            </Text>
+                            {([5, 4, 3, 2, 1] as const).map((star) => {
+                              const count = breakdown[star] ?? 0;
+                              const pct = (count / maxCount) * 100;
+                              return (
+                                <View
+                                  key={star}
+                                  style={{
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    gap: 8,
+                                  }}
+                                >
+                                  <Text
+                                    style={{
+                                      width: 14,
+                                      textAlign: "right",
+                                      fontSize: 12,
+                                      fontWeight: "600",
+                                      color: "#64748B",
+                                    }}
+                                  >
+                                    {star}
+                                  </Text>
+                                  <View
+                                    style={{
+                                      flex: 1,
+                                      height: 8,
+                                      borderRadius: 999,
+                                      backgroundColor: "#5E6E82",
+                                      overflow: "hidden",
+                                    }}
+                                  >
+                                    {count > 0 ? (
+                                      <View
+                                        style={{
+                                          height: "100%",
+                                          width: `${pct}%`,
+                                          borderRadius: 999,
+                                          backgroundColor: "#F59E0B",
+                                        }}
+                                      />
+                                    ) : null}
+                                  </View>
+                                  <Text
+                                    style={{
+                                      width: 18,
+                                      fontSize: 12,
+                                      color: "#64748B",
+                                    }}
+                                  >
+                                    {count}
+                                  </Text>
+                                </View>
+                              );
+                            })}
+                          </View>
+                        </>
+                      )}
                     </View>
-                    {rev.comment ? (
-                      <Text className="text-xs text-slate-600">{rev.comment}</Text>
-                    ) : null}
-                  </View>
-                ))
-              )}
+
+                    {/* Individual Review Cards */}
+                    {reviews.length === 0 ? (
+                      <Text
+                        style={{
+                          paddingVertical: 20,
+                          textAlign: "center",
+                          fontSize: 12,
+                          color: "#94A3B8",
+                        }}
+                      >
+                        No customer reviews yet.
+                      </Text>
+                    ) : (
+                      <View style={{ gap: 12 }}>
+                        {reviews.map((rev) => {
+                          const displayName =
+                            rev.reviewerName || rev.customer?.name || "Customer";
+                          const cleanName =
+                            displayName.replace(/\s*\([^)]*\)/g, "").trim() ||
+                            displayName;
+                          const initials =
+                            cleanName
+                              .split(/\s+/)
+                              .filter(Boolean)
+                              .map((p) => p.replace(/[^a-zA-Z0-9]/g, "")[0])
+                              .filter(Boolean)
+                              .join("")
+                              .slice(0, 2)
+                              .toUpperCase() || "C";
+                          const dateStr = formatReviewDate(rev.createdAt);
+
+                          return (
+                            <View
+                              key={rev.id}
+                              style={{
+                                borderRadius: 16,
+                                borderWidth: 1,
+                                borderColor: "#E2E8F0",
+                                backgroundColor: "#FFFFFF",
+                                padding: 14,
+                                gap: 10,
+                              }}
+                            >
+                              {/* Top Row */}
+                              <View
+                                style={{
+                                  flexDirection: "row",
+                                  alignItems: "flex-start",
+                                  justifyContent: "space-between",
+                                  gap: 10,
+                                }}
+                              >
+                                <View
+                                  style={{
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    gap: 10,
+                                    flex: 1,
+                                  }}
+                                >
+                                  <View
+                                    style={{
+                                      width: 40,
+                                      height: 40,
+                                      borderRadius: 999,
+                                      backgroundColor: "rgba(15, 139, 141, 0.1)",
+                                      alignItems: "center",
+                                      justifyContent: "center",
+                                    }}
+                                  >
+                                    <Text
+                                      style={{
+                                        fontSize: 12,
+                                        fontWeight: "700",
+                                        color: "#0F8B8D",
+                                      }}
+                                    >
+                                      {initials}
+                                    </Text>
+                                  </View>
+                                  <View style={{ flex: 1 }}>
+                                    <Text
+                                      numberOfLines={1}
+                                      style={{
+                                        fontSize: 13.5,
+                                        fontWeight: "700",
+                                        color: "#123B5D",
+                                      }}
+                                    >
+                                      {displayName}
+                                    </Text>
+                                    <Text
+                                      numberOfLines={1}
+                                      style={{
+                                        fontSize: 11.5,
+                                        color: "#64748B",
+                                        marginTop: 1,
+                                      }}
+                                    >
+                                      {rev.job?.title
+                                        ? `Job Reference: ${rev.job.title}`
+                                        : dateStr}
+                                    </Text>
+                                  </View>
+                                </View>
+
+                                <View style={{ alignItems: "flex-end", gap: 3 }}>
+                                  <View style={{ flexDirection: "row", gap: 2 }}>
+                                    {[1, 2, 3, 4, 5].map((i) => (
+                                      <Star
+                                        key={i}
+                                        size={13}
+                                        color="#F59E0B"
+                                        fill={
+                                          i <= Math.round(rev.rating || 0)
+                                            ? "#F59E0B"
+                                            : "transparent"
+                                        }
+                                      />
+                                    ))}
+                                  </View>
+                                  {dateStr ? (
+                                    <Text style={{ fontSize: 11.5, color: "#64748B" }}>
+                                      {dateStr}
+                                    </Text>
+                                  ) : null}
+                                </View>
+                              </View>
+
+                              {/* Tags */}
+                              {rev.tags && rev.tags.length > 0 ? (
+                                <View
+                                  style={{
+                                    flexDirection: "row",
+                                    flexWrap: "wrap",
+                                    gap: 6,
+                                  }}
+                                >
+                                  {rev.tags.map((tag) => (
+                                    <View
+                                      key={tag}
+                                      style={{
+                                        flexDirection: "row",
+                                        alignItems: "center",
+                                        gap: 4,
+                                        paddingHorizontal: 10,
+                                        paddingVertical: 3,
+                                        borderRadius: 999,
+                                        backgroundColor: "rgba(15, 118, 110, 0.1)",
+                                        borderWidth: 1,
+                                        borderColor: "rgba(15, 118, 110, 0.2)",
+                                      }}
+                                    >
+                                      <Text
+                                        style={{
+                                          fontSize: 11,
+                                          fontWeight: "600",
+                                          color: "#0F766E",
+                                        }}
+                                      >
+                                        ✓ {tag}
+                                      </Text>
+                                    </View>
+                                  ))}
+                                </View>
+                              ) : null}
+
+                              {/* Comment */}
+                              {rev.comment ? (
+                                <Text
+                                  style={{
+                                    fontSize: 13,
+                                    lineHeight: 19,
+                                    color: "#334155",
+                                  }}
+                                >
+                                  {rev.comment}
+                                </Text>
+                              ) : !rev.tags || rev.tags.length === 0 ? (
+                                <Text
+                                  style={{
+                                    fontSize: 12.5,
+                                    fontStyle: "italic",
+                                    color: "#94A3B8",
+                                  }}
+                                >
+                                  No review comment provided
+                                </Text>
+                              ) : null}
+                            </View>
+                          );
+                        })}
+                      </View>
+                    )}
+                  </>
+                );
+              })()}
             </ScrollView>
-          </View>
-        </View>
+          </Pressable>
+        </Pressable>
       </Modal>
 
       <WorkerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />

@@ -36,6 +36,7 @@ import { LoadingState } from "@/components/ui/states";
 import { JobRequestModal } from "@/components/worker/job-request-modal";
 import { WalletTopUpModal } from "@/components/worker/wallet-topup-modal";
 import { WorkerDrawer } from "@/components/worker/worker-drawer";
+import { WorkerSettingsPopover } from "@/components/worker/worker-settings-popover";
 import {
   fetchAvailableJobs,
   fetchMyOffers,
@@ -831,9 +832,10 @@ export default function WorkerDashboardScreen() {
         </View>
 
         <Pressable
-          onPress={() => setSettingsOpen(true)}
+          onPress={() => setSettingsOpen((prev) => !prev)}
           hitSlop={8}
           className="p-2 rounded-xl"
+          style={settingsOpen ? { transform: [{ rotate: "45deg" }] } : undefined}
         >
           <Settings size={20} color={settingsOpen ? "#0F8B8D" : "#334155"} />
         </Pressable>
@@ -910,33 +912,12 @@ export default function WorkerDashboardScreen() {
         </View>
       ) : null}
 
-      <Modal
+      <WorkerSettingsPopover
         visible={settingsOpen}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setSettingsOpen(false)}
-      >
-        <Pressable
-          onPress={() => setSettingsOpen(false)}
-          className="flex-1 justify-start items-end bg-slate-900/30 pt-20 pr-4"
-        >
-          <View className="w-64 rounded-2xl border border-slate-200 bg-white p-4 gap-3 shadow-lg">
-            <Text className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
-              Radar Preferences
-            </Text>
-            <View className="flex-row items-center justify-between">
-              <Text className="text-xs font-bold text-[#123B5D]">
-                Show Relevant Jobs Only
-              </Text>
-              <Switch
-                value={onlyRelevant}
-                onValueChange={setOnlyRelevant}
-                trackColor={{ false: "#CBD5E1", true: "#0F8B8D" }}
-              />
-            </View>
-          </View>
-        </Pressable>
-      </Modal>
+        onClose={() => setSettingsOpen(false)}
+        showRelevantJobs={onlyRelevant}
+        onToggleShowRelevantJobs={setOnlyRelevant}
+      />
 
       <JobRequestModal
         visible={Boolean(selectedJob)}

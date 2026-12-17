@@ -727,23 +727,34 @@ export async function fetchWorkerConversations(): Promise<WorkerConversation[]> 
 }
 
 export async function fetchWorkerChatMessages(conversationOrJobId: string, page = 1, limit = 40): Promise<WorkerChatMessage[]> {
+  const normalizeRows = (res: unknown): WorkerChatMessage[] =>
+    unwrapRows<WorkerChatMessage & { text?: string }>(res)
+      .map((m) => ({
+        ...m,
+        content: m.content ?? m.text,
+      }))
+      .reverse();
+
   try {
     const res = await http.get<unknown>(
       `/chat/${conversationOrJobId}/messages?page=${page}&limit=${limit}`,
       WORKER_OPT
     );
-    const rows = unwrapRows<WorkerChatMessage>(res);
-    return rows.slice().reverse();
+    return normalizeRows(res);
   } catch {
     const res = await http.get<unknown>(`/chat/${conversationOrJobId}`, WORKER_OPT);
-    const rows = unwrapRows<WorkerChatMessage>(res);
-    return rows.slice().reverse();
+    return normalizeRows(res);
   }
 }
 
 export async function sendWorkerChatMessage(
   conversationOrJobId: string,
-  payload: { content?: string; imageUrl?: string; imageKey?: string; messageType?: string }
+  payload: { text?: string; content?: string; imageUrl?: string; imageKey?: string; messageType?: string }
 ): Promise<WorkerChatMessage> {
-  return http.post<WorkerChatMessage>(`/chat/${conversationOrJobId}/messages`, payload, WORKER_OPT);
+  const body: Record<string, unknown> = {};
+  const textVal = (payload.text ?? payload.content)?.trim();
+  if (textVal) body.text = textVal;
+  if (payload.imageKey) body.imageKey = payload.imageKey;
+  if (payload.imageUrl && !payload.imageKey) body.imageUrl = payload.imageUrl;
+  return http.post<WorkerChatMessage>(`/chat/${conversationOrJobId}/messages`, body, WORKER_OPT);
 }
