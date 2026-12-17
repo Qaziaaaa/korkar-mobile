@@ -13,9 +13,11 @@ import {
   Phone,
   Send,
   ShieldCheck,
+  Sparkles,
   X,
 } from "lucide-react-native";
 import {
+  Alert,
   FlatList,
   Image,
   KeyboardAvoidingView,
@@ -192,8 +194,10 @@ export default function WorkerChatScreen() {
     setSending(true);
     if (!overrideText) setText("");
     try {
-      await sendWorkerChatMessage(activeThreadId, { content: msg, messageType: "TEXT" });
+      await sendWorkerChatMessage(activeThreadId, { text: msg, content: msg, messageType: "TEXT" });
       await refetchMessages();
+    } catch (err) {
+      Alert.alert("Send Failed", err instanceof Error ? err.message : "Could not send message.");
     } finally {
       setSending(false);
     }
@@ -201,6 +205,11 @@ export default function WorkerChatScreen() {
 
   const handlePickImage = async () => {
     if (!activeThreadId) return;
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert("Permission Required", "Allow photo library access to send images.");
+      return;
+    }
     const res = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ["images"],
       quality: 0.8,
@@ -215,6 +224,8 @@ export default function WorkerChatScreen() {
         messageType: "IMAGE",
       });
       await refetchMessages();
+    } catch (err) {
+      Alert.alert("Upload Failed", err instanceof Error ? err.message : "Could not send image.");
     } finally {
       setSending(false);
     }
@@ -233,10 +244,13 @@ export default function WorkerChatScreen() {
         durationSeconds: durationSec,
       });
       await sendWorkerChatMessage(activeThreadId, {
+        text: payload,
         content: payload,
         messageType: "VOICE",
       });
       await refetchMessages();
+    } catch (err) {
+      Alert.alert("Voice Note Failed", err instanceof Error ? err.message : "Could not send voice note.");
     } finally {
       setSending(false);
     }
@@ -247,51 +261,145 @@ export default function WorkerChatScreen() {
     [conversations]
   );
 
-  // Thread View
+  // Thread View (100% Web Parity)
   if (selectedConv) {
+    const shortOrderCode = selectedConv.jobId
+      ? `#${selectedConv.jobId.replace(/[^a-zA-Z0-9]/g, "").slice(-6).toUpperCase()}`
+      : "";
+
     return (
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
-        <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
-          <View className="flex-row items-center gap-2.5 flex-1">
-            <Pressable
-              onPress={() => setSelectedConv(null)}
-              className="h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
-            >
-              <ArrowLeft size={18} color="#123B5D" />
-            </Pressable>
-            <Avatar
-              uri={resolveWorkerMediaUrl(selectedConv.customerAvatar)}
-              name={selectedConv.customerName || "Customer"}
-              size={36}
-            />
-            <View className="flex-1">
-              <Text className="text-sm font-extrabold text-[#123B5D]" numberOfLines={1}>
-                {selectedConv.customerName || "Customer"}
-              </Text>
-              <Text className="text-[11px] text-[#0F8B8D]" numberOfLines={1}>
-                {isCustomerTyping
-                  ? "Typing..."
-                  : selectedConv.jobTitle || "Active Job Chat"}
+      <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
+        {/* 1. Chat Top Header */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderBottomWidth: 1,
+            borderBottomColor: "#E2E8F0",
+            backgroundColor: "#FFFFFF",
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+            <View style={{ position: "relative" }}>
+              <Avatar
+                uri={resolveWorkerMediaUrl(selectedConv.customerAvatar)}
+                name={selectedConv.customerName || "Customer"}
+                size={40}
+              />
+              <View
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  right: 0,
+                  width: 11,
+                  height: 11,
+                  borderRadius: 999,
+                  backgroundColor: "#10B981",
+                  borderWidth: 2,
+                  borderColor: "#FFFFFF",
+                }}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    fontSize: 14.5,
+                    fontWeight: "800",
+                    color: "#0F172A",
+                  }}
+                >
+                  {selectedConv.customerName || "Customer"}
+                </Text>
+                <ShieldCheck size={14} color="#0F8B8D" />
+              </View>
+              <Text
+                numberOfLines={1}
+                style={{
+                  fontSize: 11.5,
+                  color: "#64748B",
+                  marginTop: 1,
+                }}
+              >
+                {isCustomerTyping ? (
+                  <Text style={{ color: "#0F8B8D", fontWeight: "700" }}>Typing...</Text>
+                ) : (
+                  <>
+                    Verified Customer ·{" "}
+                    <Text style={{ color: "#16A34A", fontWeight: "700" }}>Online</Text>
+                  </>
+                )}
               </Text>
             </View>
           </View>
 
-          {selectedConv.customerPhone ? (
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            {selectedConv.customerPhone ? (
+              <Pressable
+                onPress={() => void Linking.openURL(`tel:${selectedConv.customerPhone}`)}
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 999,
+                  backgroundColor: "#ECFDF5",
+                  borderWidth: 1,
+                  borderColor: "#BBF7D0",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Phone size={16} color="#16A34A" />
+              </Pressable>
+            ) : null}
             <Pressable
-              onPress={() => void Linking.openURL(`tel:${selectedConv.customerPhone}`)}
-              className="h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
+              onPress={() => setSelectedConv(null)}
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 999,
+                backgroundColor: "#F1F5F9",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
             >
-              <Phone size={16} color="#123B5D" />
+              <X size={17} color="#64748B" />
             </Pressable>
-          ) : null}
+          </View>
         </View>
 
-        {/* Payment safety notice */}
-        <View className="flex-row items-center gap-2 bg-amber-50 border-b border-amber-200 px-4 py-2">
-          <ShieldCheck size={14} color="#D97706" />
-          <Text className="flex-1 text-[11px] font-medium text-amber-900">
-            Keep all quotes and settlements inside Korkar for protection.
+        {/* Sub-header Job & Order Banner */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            backgroundColor: "#F0FDFA",
+            borderBottomWidth: 1,
+            borderBottomColor: "#CCFBF1",
+            paddingHorizontal: 16,
+            paddingVertical: 8,
+          }}
+        >
+          <Text
+            numberOfLines={1}
+            style={{
+              flex: 1,
+              fontSize: 12,
+              fontWeight: "700",
+              color: "#0F8B8D",
+            }}
+          >
+            {selectedConv.jobTitle || "Active Job"}
           </Text>
+          {shortOrderCode ? (
+            <Text style={{ fontSize: 11, fontWeight: "600", color: "#64748B" }}>
+              Order {shortOrderCode}
+            </Text>
+          ) : null}
         </View>
 
         <KeyboardAvoidingView
@@ -302,8 +410,61 @@ export default function WorkerChatScreen() {
             ref={listRef}
             data={messages}
             keyExtractor={(item, idx) => item.id || String(idx)}
-            contentContainerClassName="p-4 gap-2.5"
+            contentContainerStyle={{
+              padding: 16,
+              gap: 10,
+              flexGrow: 1,
+            }}
             onContentSizeChange={() => listRef.current?.scrollToEnd({ animated: true })}
+            ListEmptyComponent={
+              <View
+                style={{
+                  flex: 1,
+                  minHeight: 280,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  paddingHorizontal: 24,
+                  gap: 8,
+                }}
+              >
+                <View
+                  style={{
+                    width: 48,
+                    height: 48,
+                    borderRadius: 16,
+                    backgroundColor: "#F0FDFA",
+                    borderWidth: 1,
+                    borderColor: "#99F6E4",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    marginBottom: 4,
+                  }}
+                >
+                  <ShieldCheck size={24} color="#0F8B8D" />
+                </View>
+                <Text
+                  style={{
+                    fontSize: 15,
+                    fontWeight: "800",
+                    color: "#0F172A",
+                    textAlign: "center",
+                  }}
+                >
+                  No messages yet
+                </Text>
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color: "#64748B",
+                    textAlign: "center",
+                    lineHeight: 18,
+                    maxWidth: 260,
+                  }}
+                >
+                  Send a message or voice note below to coordinate with your customer.
+                </Text>
+              </View>
+            }
             renderItem={({ item }) => {
               const isMine =
                 item.senderId === me?.id ||
@@ -366,24 +527,62 @@ export default function WorkerChatScreen() {
             }}
           />
 
-          {/* Worker Quick Replies */}
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            className="max-h-11 border-t border-slate-100 bg-white px-3 py-1.5"
+          {/* Quick Reply Bar */}
+          <View
+            style={{
+              borderTopWidth: 1,
+              borderTopColor: "#F1F5F9",
+              backgroundColor: "#FFFFFF",
+              paddingVertical: 8,
+            }}
           >
-            <View className="flex-row gap-2">
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={{
+                paddingHorizontal: 12,
+                alignItems: "center",
+                gap: 8,
+              }}
+            >
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+                <Sparkles size={13} color="#0F8B8D" />
+                <Text
+                  style={{
+                    fontSize: 11.5,
+                    fontWeight: "700",
+                    color: "#0F8B8D",
+                  }}
+                >
+                  Quick Reply:
+                </Text>
+              </View>
               {WORKER_QUICK_SUGGESTIONS.map((chip) => (
                 <Pressable
                   key={chip}
                   onPress={() => void handleSendText(chip)}
-                  className="rounded-full border border-[#0F8B8D]/30 bg-[#0F8B8D]/10 px-3 py-1"
+                  style={{
+                    borderRadius: 999,
+                    borderWidth: 1,
+                    borderColor: "#E2E8F0",
+                    backgroundColor: "#FFFFFF",
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                  }}
                 >
-                  <Text className="text-[11px] font-bold text-[#0F8B8D]">{chip}</Text>
+                  <Text
+                    style={{
+                      fontSize: 11.5,
+                      fontWeight: "500",
+                      color: "#334155",
+                    }}
+                  >
+                    {chip}
+                  </Text>
                 </Pressable>
               ))}
-            </View>
-          </ScrollView>
+            </ScrollView>
+          </View>
 
           {recordingVoice ? (
             <View className="border-t border-slate-200 bg-white p-3 gap-2">
@@ -401,32 +600,76 @@ export default function WorkerChatScreen() {
               />
             </View>
           ) : (
-            <View className="flex-row items-center gap-2 border-t border-slate-200 bg-white px-3 py-2.5">
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 8,
+                borderTopWidth: 1,
+                borderTopColor: "#E2E8F0",
+                backgroundColor: "#FFFFFF",
+                paddingHorizontal: 12,
+                paddingVertical: 10,
+              }}
+            >
               <Pressable
                 onPress={handlePickImage}
-                className="h-10 w-10 items-center justify-center rounded-xl bg-slate-100"
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 12,
+                  borderWidth: 1,
+                  borderColor: "#E2E8F0",
+                  backgroundColor: "#FFFFFF",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
-                <ImagePlus size={18} color="#123B5D" />
-              </Pressable>
-              <Pressable
-                onPress={() => setRecordingVoice(true)}
-                className="h-10 w-10 items-center justify-center rounded-xl bg-slate-100"
-              >
-                <Mic size={18} color="#0F8B8D" />
+                <ImagePlus size={18} color="#475569" />
               </Pressable>
               <TextInput
                 value={text}
                 onChangeText={handleTextChange}
-                placeholder="Message customer..."
+                placeholder="Type a message..."
                 placeholderTextColor="#94A3B8"
-                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-[#123B5D]"
+                style={{
+                  flex: 1,
+                  borderRadius: 12,
+                  borderWidth: 1,
+                  borderColor: "#E2E8F0",
+                  backgroundColor: "#F8FAFC",
+                  paddingHorizontal: 14,
+                  paddingVertical: 9,
+                  fontSize: 13,
+                  color: "#0F172A",
+                }}
               />
+              <Pressable
+                onPress={() => setRecordingVoice(true)}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 12,
+                  backgroundColor: "#F0FDFA",
+                  borderWidth: 1,
+                  borderColor: "#99F6E4",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Mic size={18} color="#0F8B8D" />
+              </Pressable>
               <Pressable
                 onPress={() => void handleSendText()}
                 disabled={sending || !text.trim()}
-                className={`h-10 w-10 items-center justify-center rounded-xl ${
-                  text.trim() ? "bg-[#0F8B8D]" : "bg-slate-200"
-                }`}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 12,
+                  backgroundColor: text.trim() ? "#0F8B8D" : "#99F6E4",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
                 <Send size={16} color="#FFFFFF" />
               </Pressable>

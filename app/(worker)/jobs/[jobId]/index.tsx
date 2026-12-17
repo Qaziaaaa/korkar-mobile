@@ -30,6 +30,7 @@ import { LoadingState } from "@/components/ui/states";
 import { WorkerArrivalOtpModal } from "@/components/worker/worker-arrival-otp-modal";
 import { WorkerStep2InspectionView } from "@/components/worker/worker-step2-inspection-view";
 import { WorkerStep3DecisionView } from "@/components/worker/worker-step3-decision-view";
+import { WorkerStep4CompletedView } from "@/components/worker/worker-step4-completed-view";
 import { WorkerVisitTrackingView } from "@/components/worker/worker-visit-tracking-view";
 import {
   arriveAtDoorstep,
@@ -215,6 +216,19 @@ export default function WorkerJobDetailScreen() {
         job={job}
         onRefreshJob={() => void refetch()}
         onCompleted={() => void refetch()}
+      />
+    );
+  }
+
+  if (isCompleted) {
+    return (
+      <WorkerStep4CompletedView
+        job={job}
+        onDone={() => {
+          void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
+          void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "history"] });
+          router.replace("/(worker)/jobs");
+        }}
       />
     );
   }

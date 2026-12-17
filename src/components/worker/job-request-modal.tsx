@@ -5,6 +5,7 @@ import {
   Calendar,
   CheckCircle2,
   MapPin,
+  Navigation,
   Send,
   Sparkles,
   Star,
@@ -97,8 +98,14 @@ export function JobRequestModal({
   const [error, setError] = useState<string | null>(null);
   const [activeOffer, setActiveOffer] = useState<WorkerOffer | null>(null);
   const [countdownSec, setCountdownSec] = useState(URGENT_OFFER_TTL_SECONDS);
+  const [remainingProgress, setRemainingProgress] = useState(1);
   const [acceptedSuccess, setAcceptedSuccess] = useState(false);
   const handledOutcomeRef = useRef(false);
+  const deadlineMsRef = useRef<number | null>(null);
+  const onCloseRef = useRef(onClose);
+  const onOfferOutcomeRef = useRef(onOfferOutcome);
+  onCloseRef.current = onClose;
+  onOfferOutcomeRef.current = onOfferOutcome;
 
   const isUrgent = Boolean(
     job &&
@@ -116,8 +123,10 @@ export function JobRequestModal({
       setError(null);
       setActiveOffer(null);
       setCountdownSec(URGENT_OFFER_TTL_SECONDS);
+      setRemainingProgress(1);
       setAcceptedSuccess(false);
       handledOutcomeRef.current = false;
+      deadlineMsRef.current = null;
     }
   }, [visible, job?.id]);
 
@@ -125,54 +134,68 @@ export function JobRequestModal({
   useEffect(() => {
     if (!visible || !activeOffer || !job || !isUrgent || acceptedSuccess) return;
 
-    const serverNow = activeOffer.serverTime
-      ? new Date(activeOffer.serverTime).getTime()
-      : Date.now();
-    const skewMs = Date.now() - serverNow;
-    const expiresAtMs = activeOffer.expiresAt
-      ? new Date(activeOffer.expiresAt).getTime()
-      : serverNow + URGENT_OFFER_TTL_SECONDS * 1000;
+    if (!deadlineMsRef.current) {
+      const serverNow = activeOffer.serverTime
+        ? new Date(activeOffer.serverTime).getTime()
+        : Date.now();
+      const skewMs = Number.isFinite(serverNow) ? Date.now() - serverNow : 0;
+      const rawExpiry = activeOffer.expiresAt
+        ? new Date(activeOffer.expiresAt).getTime()
+        : NaN;
+      const localExpiry = Number.isFinite(rawExpiry)
+        ? rawExpiry + skewMs
+        : Date.now() + URGENT_OFFER_TTL_SECONDS * 1000;
+      deadlineMsRef.current = Math.min(
+        localExpiry,
+        Date.now() + URGENT_OFFER_TTL_SECONDS * 1000
+      );
+    }
+
+    const jobId = job.id;
+    const offerId = activeOffer.id;
 
     const tick = () => {
-      const remaining = Math.max(
-        0,
-        Math.ceil((expiresAtMs - (Date.now() - skewMs)) / 1000)
-      );
+      const deadline = deadlineMsRef.current ?? Date.now() + URGENT_OFFER_TTL_SECONDS * 1000;
+      const remainingMs = Math.max(0, deadline - Date.now());
+      const remaining = Math.max(0, Math.ceil(remainingMs / 1000));
       setCountdownSec(remaining);
-      if (remaining <= 0 && !handledOutcomeRef.current) {
+      setRemainingProgress(
+        Math.max(0, Math.min(1, remainingMs / (URGENT_OFFER_TTL_SECONDS * 1000)))
+      );
+      if (remainingMs <= 0 && !handledOutcomeRef.current) {
         handledOutcomeRef.current = true;
-        void withdrawWorkerOffer(activeOffer.id).catch(() => {});
-        onOfferOutcome("expired", job.id);
-        onClose();
+        void withdrawWorkerOffer(offerId).catch(() => {});
+        onOfferOutcomeRef.current("expired", jobId);
+        onCloseRef.current();
       }
     };
     tick();
-    const interval = setInterval(tick, 500);
+    const interval = setInterval(tick, 100);
 
     const socket = getSocket("WORKER");
     const onAccepted = (payload: { jobId?: string }) => {
-      if (payload?.jobId && payload.jobId !== job.id) return;
+      if (payload?.jobId && payload.jobId !== jobId) return;
       if (handledOutcomeRef.current) return;
       handledOutcomeRef.current = true;
       setAcceptedSuccess(true);
       setTimeout(() => {
-        onClose();
-        router.push(`/(worker)/jobs/${job.id}`);
+        onCloseRef.current();
+        router.push(`/(worker)/jobs/${jobId}`);
       }, 800);
     };
     const onDeclined = (payload: { jobId?: string }) => {
-      if (payload?.jobId && payload.jobId !== job.id) return;
+      if (payload?.jobId && payload.jobId !== jobId) return;
       if (handledOutcomeRef.current) return;
       handledOutcomeRef.current = true;
-      onOfferOutcome("declined", job.id);
-      onClose();
+      onOfferOutcomeRef.current("declined", jobId);
+      onCloseRef.current();
     };
     const onClosed = (payload: { jobId?: string }) => {
-      if (payload?.jobId && payload.jobId !== job.id) return;
+      if (payload?.jobId && payload.jobId !== jobId) return;
       if (handledOutcomeRef.current) return;
       handledOutcomeRef.current = true;
-      onOfferOutcome("closed", job.id);
-      onClose();
+      onOfferOutcomeRef.current("closed", jobId);
+      onCloseRef.current();
     };
 
     socket.on(SOCKET_EVENTS.jobOfferAccepted, onAccepted);
@@ -182,14 +205,14 @@ export function JobRequestModal({
     socket.on(SOCKET_EVENTS.jobCancelled, onClosed);
 
     const poll = setInterval(() => {
-      void fetchWorkerJobDetail(job.id)
+      void fetchWorkerJobDetail(jobId)
         .then((latest) => {
           if (handledOutcomeRef.current) return;
           const st = (latest?.status || "").toUpperCase();
           if (["ACCEPTED", "VISIT_IN_PROGRESS", "ARRIVED"].includes(st)) {
-            onAccepted({ jobId: job.id });
+            onAccepted({ jobId });
           } else if (["CANCELLED", "EXPIRED", "COMPLETED"].includes(st)) {
-            onClosed({ jobId: job.id });
+            onClosed({ jobId });
           }
         })
         .catch(() => {});
@@ -204,7 +227,7 @@ export function JobRequestModal({
       socket.off(SOCKET_EVENTS.jobClosed, onClosed);
       socket.off(SOCKET_EVENTS.jobCancelled, onClosed);
     };
-  }, [visible, activeOffer, job, isUrgent, acceptedSuccess, onClose, onOfferOutcome, router]);
+  }, [visible, activeOffer?.id, job?.id, isUrgent, acceptedSuccess, router]);
 
   if (!job) return null;
 
@@ -228,6 +251,20 @@ export function JobRequestModal({
         visitCharge,
       });
       if (isUrgent) {
+        const serverNow = offer?.serverTime
+          ? new Date(offer.serverTime).getTime()
+          : Date.now();
+        const skewMs = Number.isFinite(serverNow) ? Date.now() - serverNow : 0;
+        const rawExpiry = offer?.expiresAt
+          ? new Date(offer.expiresAt).getTime()
+          : NaN;
+        const localExpiry = Number.isFinite(rawExpiry)
+          ? rawExpiry + skewMs
+          : Date.now() + URGENT_OFFER_TTL_SECONDS * 1000;
+        deadlineMsRef.current = Math.min(
+          localExpiry,
+          Date.now() + URGENT_OFFER_TTL_SECONDS * 1000
+        );
         setActiveOffer(offer);
       } else {
         onClose();
@@ -252,20 +289,402 @@ export function JobRequestModal({
     .map((u) => resolveWorkerMediaUrl(u))
     .filter((u): u is string => Boolean(u));
   const custName = job.customer?.name || "Customer";
+  const custFirstName = custName.trim().split(/\s+/)[0] || "Customer";
+  const custInitials = custName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("") || "C";
+  const custAvatar = resolveWorkerMediaUrl(job.customer?.avatarUrl);
+  const custRating =
+    typeof job.customer?.rating === "number"
+      ? job.customer.rating.toFixed(1)
+      : "5.0";
   const custOrders = job.customer?.totalOrders ?? 0;
-  const catLabel = (job.category?.name || job.categoryName || "Service").toUpperCase();
+  const catNameRaw = job.category?.name || job.categoryName || "Service";
+  const catLabel = catNameRaw.toUpperCase();
   const distanceLabel =
     typeof job.distanceKm === "number" ? `${job.distanceKm.toFixed(1)} KM` : "NEARBY";
+  const distanceLower =
+    typeof job.distanceKm === "number" ? `${job.distanceKm.toFixed(1)} km` : "Nearby";
+  const isWaitingOverlay = Boolean(acceptedSuccess || (activeOffer && isUrgent));
 
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      transparent
+      animationType={isWaitingOverlay ? "fade" : "slide"}
+      statusBarTranslucent
+      onRequestClose={() => {
+        if (!isWaitingOverlay) onClose();
+      }}
+    >
       <View
         style={{
           flex: 1,
           justifyContent: "flex-end",
-          backgroundColor: "rgba(18, 59, 93, 0.6)",
+          backgroundColor: isWaitingOverlay
+            ? "rgba(0, 0, 0, 0.65)"
+            : "rgba(18, 59, 93, 0.6)",
         }}
       >
+        {isWaitingOverlay ? (
+          <View style={{ flex: 1, justifyContent: "space-between" }}>
+            {/* Center Offer Status Message */}
+            <View
+              style={{
+                flex: 1,
+                alignItems: "center",
+                justifyContent: "center",
+                paddingHorizontal: 16,
+                paddingBottom: 24,
+              }}
+            >
+              {acceptedSuccess ? (
+                <View style={{ alignItems: "center", gap: 8 }}>
+                  <View
+                    style={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: 999,
+                      backgroundColor: "#10B981",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <CheckCircle2 size={38} color="#FFFFFF" />
+                  </View>
+                  <Text
+                    style={{
+                      fontSize: 24,
+                      fontWeight: "900",
+                      color: "#FFFFFF",
+                      textAlign: "center",
+                    }}
+                  >
+                    Offer Accepted!
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 22,
+                      fontWeight: "900",
+                      color: "#34D399",
+                      textAlign: "center",
+                    }}
+                  >
+                    PKR {visitCharge}
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: "600",
+                      color: "rgba(255, 255, 255, 0.9)",
+                      textAlign: "center",
+                    }}
+                  >
+                    Taking you to visit screen...
+                  </Text>
+                </View>
+              ) : (
+                <View style={{ alignItems: "center" }}>
+                  <Text
+                    style={{
+                      fontSize: 21,
+                      fontWeight: "900",
+                      color: "#FFFFFF",
+                      textAlign: "center",
+                      textShadowColor: "rgba(0,0,0,0.75)",
+                      textShadowOffset: { width: 0, height: 2 },
+                      textShadowRadius: 10,
+                    }}
+                  >
+                    Visit Offer Submitted
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 32,
+                      fontWeight: "900",
+                      color: "#FFFFFF",
+                      textAlign: "center",
+                      marginTop: 2,
+                      textShadowColor: "rgba(0,0,0,0.75)",
+                      textShadowOffset: { width: 0, height: 2 },
+                      textShadowRadius: 10,
+                    }}
+                  >
+                    PKR {visitCharge}
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontWeight: "600",
+                      color: "rgba(255, 255, 255, 0.9)",
+                      textAlign: "center",
+                      marginTop: 4,
+                      textShadowColor: "rgba(0,0,0,0.75)",
+                      textShadowOffset: { width: 0, height: 1 },
+                      textShadowRadius: 8,
+                    }}
+                  >
+                    Waiting for customer response...
+                  </Text>
+                </View>
+              )}
+            </View>
+
+            {/* Bottom Sheet Card */}
+            <SafeAreaView
+              edges={["bottom"]}
+              style={{
+                backgroundColor: "#FFFFFF",
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                overflow: "hidden",
+              }}
+            >
+              {/* Navy-Blue Time Progress Line */}
+              <View
+                style={{
+                  width: "100%",
+                  height: 4,
+                  backgroundColor: "#F1F5F9",
+                  overflow: "hidden",
+                }}
+              >
+                <View
+                  style={{
+                    height: "100%",
+                    width: `${Math.max(0, Math.min(100, remainingProgress * 100))}%`,
+                    backgroundColor: acceptedSuccess ? "#10B981" : "#123B5D",
+                  }}
+                />
+              </View>
+
+              {/* Drag Handle */}
+              <View style={{ paddingTop: 12, paddingBottom: 4, alignItems: "center" }}>
+                <View
+                  style={{
+                    width: 40,
+                    height: 4,
+                    borderRadius: 999,
+                    backgroundColor: "#E2E8F0",
+                  }}
+                />
+              </View>
+
+              <View style={{ paddingHorizontal: 20, paddingTop: 4, paddingBottom: 16 }}>
+                {/* Main Info Row */}
+                <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 14 }}>
+                  {/* Left: Avatar + Name + Rating */}
+                  <View style={{ width: 56, alignItems: "center" }}>
+                    <View
+                      style={{
+                        width: 48,
+                        height: 48,
+                        borderRadius: 999,
+                        backgroundColor: "#F1F5F9",
+                        borderWidth: 1,
+                        borderColor: "#E2E8F0",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        overflow: "hidden",
+                      }}
+                    >
+                      {custAvatar ? (
+                        <Image
+                          source={{ uri: custAvatar }}
+                          style={{ width: 48, height: 48 }}
+                          resizeMode="cover"
+                        />
+                      ) : (
+                        <Text
+                          style={{
+                            fontSize: 14,
+                            fontWeight: "900",
+                            color: "#123B5D",
+                          }}
+                        >
+                          {custInitials}
+                        </Text>
+                      )}
+                    </View>
+                    <Text
+                      numberOfLines={1}
+                      style={{
+                        fontSize: 12,
+                        fontWeight: "800",
+                        color: "#0F172A",
+                        marginTop: 4,
+                        textAlign: "center",
+                      }}
+                    >
+                      {custFirstName}
+                    </Text>
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 2,
+                        marginTop: 2,
+                      }}
+                    >
+                      <Star size={10} color="#F59E0B" fill="#F59E0B" />
+                      <Text
+                        style={{
+                          fontSize: 10,
+                          fontWeight: "700",
+                          color: "#D97706",
+                        }}
+                      >
+                        {custRating}
+                      </Text>
+                      <Text style={{ fontSize: 10, color: "#94A3B8" }}>
+                        ({custOrders})
+                      </Text>
+                    </View>
+                  </View>
+
+                  {/* Right: Area, Title & Distance/Category */}
+                  <View style={{ flex: 1, gap: 4 }}>
+                    <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
+                      <View
+                        style={{
+                          width: 24,
+                          height: 24,
+                          borderRadius: 8,
+                          backgroundColor: "#F0FDFA",
+                          borderWidth: 1,
+                          borderColor: "#99F6E4",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          marginTop: 2,
+                        }}
+                      >
+                        <MapPin size={14} color="#0F8B8D" />
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <Text
+                          numberOfLines={1}
+                          style={{
+                            fontSize: 13.5,
+                            fontWeight: "800",
+                            color: "#0F172A",
+                          }}
+                        >
+                          {job.area || job.address || "Peshawar"}
+                        </Text>
+                        <Text
+                          numberOfLines={1}
+                          style={{
+                            fontSize: 11,
+                            fontWeight: "500",
+                            color: "#64748B",
+                            marginTop: 2,
+                          }}
+                        >
+                          {job.title || job.description || "Service Request"}
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 6,
+                        paddingLeft: 32,
+                        marginTop: 2,
+                      }}
+                    >
+                      <Navigation
+                        size={11}
+                        color="#0F8B8D"
+                        fill="#0F8B8D"
+                        style={{ transform: [{ rotate: "45deg" }] }}
+                      />
+                      <Text
+                        style={{
+                          fontSize: 11,
+                          fontWeight: "700",
+                          color: "#0F8B8D",
+                        }}
+                      >
+                        {distanceLower}
+                      </Text>
+                      <Text style={{ fontSize: 11, color: "#64748B" }}>·</Text>
+                      <Text
+                        numberOfLines={1}
+                        style={{
+                          fontSize: 11,
+                          fontWeight: "500",
+                          color: "#475569",
+                          flex: 1,
+                        }}
+                      >
+                        {catNameRaw}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+
+                {/* Offered Fee Row */}
+                <View
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 8,
+                    paddingTop: 10,
+                    marginTop: 12,
+                    borderTopWidth: 1,
+                    borderTopColor: "#F1F5F9",
+                  }}
+                >
+                  <View
+                    style={{
+                      width: 24,
+                      height: 24,
+                      borderRadius: 999,
+                      backgroundColor: "#F0FDFA",
+                      borderWidth: 1,
+                      borderColor: "#99F6E4",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 10,
+                        fontWeight: "900",
+                        color: "#0F8B8D",
+                      }}
+                    >
+                      Rs
+                    </Text>
+                  </View>
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      fontWeight: "900",
+                      color: "#123B5D",
+                    }}
+                  >
+                    PKR {visitCharge}{" "}
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: "500",
+                        color: "#94A3B8",
+                      }}
+                    >
+                      · Offered Visit Fee
+                    </Text>
+                  </Text>
+                </View>
+              </View>
+            </SafeAreaView>
+          </View>
+        ) : (
         <SafeAreaView
           edges={["bottom"]}
           style={{
@@ -276,55 +695,7 @@ export function JobRequestModal({
             overflow: "hidden",
           }}
         >
-          {acceptedSuccess ? (
-            <View className="items-center gap-3 py-10 px-6">
-              <View className="h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-                <CheckCircle2 size={36} color="#16A34A" />
-              </View>
-              <Text className="text-xl font-extrabold text-[#123B5D]">
-                Offer Accepted!
-              </Text>
-              <Text className="text-xs text-slate-500">
-                Opening job workspace...
-              </Text>
-            </View>
-          ) : activeOffer && isUrgent ? (
-            <View className="gap-4 p-6">
-              <View className="flex-row items-center justify-between">
-                <View className="flex-row items-center gap-2">
-                  <Zap size={18} color="#F59E0B" />
-                  <Text className="text-base font-extrabold text-[#123B5D]">
-                    Waiting for Customer ({countdownSec}s)
-                  </Text>
-                </View>
-                <Badge label={formatRs(visitCharge)} tone="teal" />
-              </View>
-
-              <View className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                <View
-                  className="h-full rounded-full bg-[#123B5D]"
-                  style={{
-                    width: `${Math.max(
-                      0,
-                      Math.min(100, (countdownSec / URGENT_OFFER_TTL_SECONDS) * 100)
-                    )}%`,
-                  }}
-                />
-              </View>
-
-              <Text className="text-xs leading-5 text-slate-600">
-                Your instant offer of{" "}
-                <Text className="font-bold">{formatRs(visitCharge)}</Text> has been
-                sent to {custName}. If they do not respond in {countdownSec}s, your
-                offer expires automatically.
-              </Text>
-
-              <Button variant="outline" onPress={handleCancelUrgentOffer}>
-                Withdraw Offer
-              </Button>
-            </View>
-          ) : (
-            <>
+          <>
               {/* MODAL TOP HEADER */}
               <View
                 style={{
@@ -729,8 +1100,8 @@ export function JobRequestModal({
                 </View>
               </View>
             </>
-          )}
         </SafeAreaView>
+        )}
       </View>
     </Modal>
   );
