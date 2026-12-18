@@ -1,7 +1,8 @@
 import React from "react";
 import { useRouter } from "expo-router";
-import { ArrowLeft, HelpCircle, Lock, ShieldCheck } from "lucide-react-native";
+import { ArrowLeft, HelpCircle, Lock, ShieldCheck, Wrench } from "lucide-react-native";
 import {
+  Image,
   KeyboardAvoidingView,
   Linking,
   Platform,
@@ -16,11 +17,14 @@ import { WORKERFIX_CONFIG } from "@/lib/config";
 export function AuthShell({
   children,
   hideHelp = false,
+  brand = "korkar",
 }: {
   children: React.ReactNode;
   hideHelp?: boolean;
+  brand?: "korkar" | "workerfix";
 }) {
   const router = useRouter();
+  const isWorkerfix = brand === "workerfix";
 
   return (
     <SafeAreaView className="flex-1 bg-white">
@@ -29,7 +33,11 @@ export function AuthShell({
         className="flex-1"
       >
         {/* Top Bar matching AuthTopBar */}
-        <View className="flex-row items-center justify-between border-b border-slate-100 bg-white px-4 pb-3 pt-3">
+        <View
+          className={`flex-row items-center justify-between bg-white px-4 pb-3 pt-3 ${
+            isWorkerfix ? "" : "border-b border-slate-100"
+          }`}
+        >
           <Pressable
             onPress={() => (router.canGoBack() ? router.back() : router.replace("/(auth)/login"))}
             className="h-9 w-9 items-center justify-center rounded-full bg-slate-100"
@@ -38,9 +46,11 @@ export function AuthShell({
           </Pressable>
 
           <View className="flex-row items-center gap-2">
-            <View className="h-8 w-8 items-center justify-center rounded-xl bg-teal">
-              <Text className="text-sm font-black text-white">K</Text>
-            </View>
+            <Image
+              source={require("../../../assets/korkar-logo.png")}
+              style={{ width: 32, height: 32, borderRadius: 8 }}
+              resizeMode="cover"
+            />
             <Text className="text-base font-extrabold tracking-tight text-navy">
               Korkar
             </Text>
@@ -55,35 +65,37 @@ export function AuthShell({
         </View>
 
         <ScrollView
-          contentContainerClassName="flex-grow justify-center px-5 py-6"
+          contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingVertical: 16 }}
           keyboardShouldPersistTaps="handled"
         >
-          <View className="mx-auto w-full max-w-[360px] flex-1 justify-center">
+          <View className="mx-auto w-full max-w-[360px] flex-1 justify-between">
             {children}
           </View>
         </ScrollView>
 
         {/* AuthTrustFooter */}
         {!hideHelp ? (
-          <View className="px-6 pb-5 pt-3 bg-white">
+          <View className="px-6 pb-5 pt-2 bg-white">
             <View className="border-t border-slate-200/80 pt-3.5">
               <View className="flex-row items-center justify-center gap-3.5">
                 <View className="flex-row items-center gap-1.5">
                   <ShieldCheck size={14} color="#0F766E" />
-                  <Text className="text-[11px] font-semibold text-navy">
-                    CNIC Verified
+                  <Text className="text-[11px] font-bold text-[#123B5D]">
+                    {isWorkerfix ? "Verified" : "CNIC Verified"}
                   </Text>
                 </View>
                 <View className="h-1 w-1 rounded-full bg-slate-300" />
                 <View className="flex-row items-center gap-1.5">
                   <Lock size={14} color="#0F766E" />
-                  <Text className="text-[11px] font-semibold text-navy">
-                    256-bit Secure
+                  <Text className="text-[11px] font-bold text-[#123B5D]">
+                    {isWorkerfix ? "100% Secure & Encrypted" : "256-bit Secure"}
                   </Text>
                 </View>
               </View>
-              <Text className="mt-1.5 text-center text-[10px] text-muted-foreground">
-                © {new Date().getFullYear()} Korkar • Verified Home Services
+              <Text className="mt-1.5 text-center text-[10px] text-slate-400">
+                {isWorkerfix
+                  ? "© 2026 WorkerFIX Services Inc. All rights reserved."
+                  : `© ${new Date().getFullYear()} Korkar • Verified Home Services`}
               </Text>
             </View>
           </View>

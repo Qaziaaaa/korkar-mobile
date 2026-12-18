@@ -12,7 +12,7 @@ import {
   Wrench,
   X,
 } from "lucide-react-native";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Image, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Avatar } from "@/components/ui/avatar";
 import { logoutUser } from "@/features/auth/auth-api";
@@ -154,32 +154,24 @@ export function WorkerDrawer({
               }}
             >
               <View style={{ gap: 2 }}>
-                <View style={{ flexDirection: "row", alignItems: "center" }}>
-                  <Text
-                    style={{
-                      fontSize: 17,
-                      fontWeight: "900",
-                      color: "#0F8B8D",
-                      letterSpacing: 0.4,
-                    }}
-                  >
-                    WORKER
-                  </Text>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <Image
+                    source={require("../../../assets/korkar-logo.png")}
+                    style={{ width: 30, height: 30, borderRadius: 8 }}
+                    resizeMode="cover"
+                  />
                   <Text
                     style={{
                       fontSize: 17,
                       fontWeight: "900",
                       color: "#123B5D",
-                      letterSpacing: 0.4,
+                      letterSpacing: 0.3,
                     }}
                   >
-                    FIX
+                    Korkar
                   </Text>
-                  <View style={{ marginLeft: 3, marginTop: -6 }}>
-                    <Wrench size={11} color="#0F8B8D" />
-                  </View>
                 </View>
-                <Text style={{ fontSize: 11, fontWeight: "500", color: "#64748B" }}>
+                <Text style={{ fontSize: 11, fontWeight: "500", color: "#64748B", paddingLeft: 2 }}>
                   Worker Portal
                 </Text>
               </View>

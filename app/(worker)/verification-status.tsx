@@ -4,12 +4,13 @@ import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
 import {
   AlertTriangle,
+  Bell,
+  Check,
   CheckCircle2,
   Clock,
   Headphones,
-  RefreshCw,
-  ShieldAlert,
-  ShieldCheck,
+  Home,
+  Shield,
   XCircle,
 } from "lucide-react-native";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
@@ -48,22 +49,52 @@ export default function WorkerVerificationStatusScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
-      <ScreenHeader
-        title="Verification Status"
-        subtitle="Account review & trust status"
-        right={
-          <Pressable
-            onPress={openSupport}
-            className="flex-row items-center gap-1 rounded-full bg-teal/10 px-3 py-1.5"
-          >
-            <Headphones size={14} color="#0F766E" />
-            <Text className="text-xs font-bold text-teal">Support</Text>
-          </Pressable>
-        }
-      />
+    <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
+      {/* Top Bar: Home on Left, Support Headphones on Right */}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingHorizontal: 16,
+          paddingTop: 8,
+          paddingBottom: 8,
+        }}
+      >
+        <Pressable
+          onPress={() => router.replace("/(auth)/worker/sign-in")}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 999,
+            borderWidth: 1,
+            borderColor: "#E2E8F0",
+            backgroundColor: "#FFFFFF",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Home size={18} color="#123B5D" />
+        </Pressable>
 
-      <ScrollView contentContainerClassName="p-4 gap-4 pb-10">
+        <Pressable
+          onPress={openSupport}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: 999,
+            borderWidth: 1,
+            borderColor: "#E2E8F0",
+            backgroundColor: "#FFFFFF",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Headphones size={18} color="#123B5D" />
+        </Pressable>
+      </View>
+
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 32, gap: 18 }}>
         {status === "APPROVED" ? (
           <Card className="items-center gap-3 py-7">
             <View className="h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
@@ -161,53 +192,197 @@ export default function WorkerVerificationStatusScreen() {
         {status !== "APPROVED" &&
         status !== "REJECTED" &&
         status !== "REQUEST_CHANGES" ? (
-          <Card className="gap-4 py-6">
-            <View className="items-center gap-2">
-              <View className="h-16 w-16 items-center justify-center rounded-full bg-amber-50 border border-amber-200">
-                <Clock size={34} color="#F59E0B" />
+          <View style={{ gap: 20, paddingTop: 6 }}>
+            {/* Centered Header */}
+            <View style={{ alignItems: "center", gap: 8 }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  borderRadius: 999,
+                  backgroundColor: "#FEF3C7",
+                  paddingHorizontal: 12,
+                  paddingVertical: 5,
+                }}
+              >
+                <Clock size={12} color="#B45309" />
+                <Text style={{ fontSize: 11, fontWeight: "700", color: "#B45309" }}>
+                  Under Compliance Review
+                </Text>
               </View>
-              <Badge label="PENDING REVIEW" tone="orange" dot />
-              <Text className="text-center text-lg font-extrabold text-[#123B5D]">
-                Verification In Progress
+
+              <Text
+                style={{
+                  textAlign: "center",
+                  fontSize: 22,
+                  fontWeight: "800",
+                  color: "#123B5D",
+                  marginTop: 2,
+                }}
+              >
+                Verification in Progress ⏳
               </Text>
-              <Text className="text-center text-xs text-slate-500 px-2">
-                We automatically check every 10 seconds. Most profiles are reviewed
-                within 24 hours.
+
+              <Text
+                style={{
+                  textAlign: "center",
+                  fontSize: 12.5,
+                  lineHeight: 18,
+                  color: "#64748B",
+                  paddingHorizontal: 8,
+                }}
+              >
+                Thank you for submitting your profile, {data?.name?.split(" ")[0] || "Pro"}.
+                Our compliance team is verifying your Smart CNIC and trade skills.
               </Text>
             </View>
 
-            <View className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 gap-3">
-              <View className="flex-row items-center gap-2.5">
-                <ShieldCheck size={16} color="#16A34A" />
-                <Text className="text-xs font-bold text-[#123B5D]">
-                  1. Application & CNIC Received
-                </Text>
+            {/* Timeline */}
+            <View style={{ gap: 4 }}>
+              <Text
+                style={{
+                  fontSize: 11,
+                  fontWeight: "800",
+                  letterSpacing: 0.8,
+                  color: "#123B5D",
+                  textTransform: "uppercase",
+                  marginBottom: 10,
+                }}
+              >
+                VERIFICATION PROGRESS TIMELINE:
+              </Text>
+
+              {/* Step 1 */}
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <View style={{ alignItems: "center" }}>
+                  <View
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 999,
+                      backgroundColor: "#16A34A",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Check size={14} color="#FFFFFF" />
+                  </View>
+                  <View style={{ width: 2, height: 28, backgroundColor: "#E2E8F0", marginVertical: 4 }} />
+                </View>
+                <View style={{ flex: 1, paddingTop: 2 }}>
+                  <Text style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }}>
+                    1. Profile &amp; Documents Submitted
+                  </Text>
+                  <Text style={{ fontSize: 11.5, color: "#64748B", marginTop: 2, lineHeight: 16 }}>
+                    Portrait photo, service areas, and Smart CNIC attached.
+                  </Text>
+                </View>
               </View>
-              <View className="flex-row items-center gap-2.5">
-                <Clock size={16} color="#F59E0B" />
-                <Text className="text-xs font-bold text-[#123B5D]">
-                  2. Trust & Safety Verification (Active)
-                </Text>
+
+              {/* Step 2 */}
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <View style={{ alignItems: "center" }}>
+                  <View
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 999,
+                      borderWidth: 2,
+                      borderColor: "#F59E0B",
+                      backgroundColor: "#FEF3C7",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: 10,
+                        height: 10,
+                        borderRadius: 999,
+                        backgroundColor: "#F59E0B",
+                      }}
+                    />
+                  </View>
+                  <View style={{ width: 2, height: 34, backgroundColor: "#E2E8F0", marginVertical: 4 }} />
+                </View>
+                <View style={{ flex: 1, paddingTop: 2 }}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                    <Text style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }}>
+                      2. Document &amp; Identity Verification
+                    </Text>
+                    <View
+                      style={{
+                        borderRadius: 999,
+                        backgroundColor: "#FEF3C7",
+                        paddingHorizontal: 8,
+                        paddingVertical: 2,
+                      }}
+                    >
+                      <Text style={{ fontSize: 10, fontWeight: "700", color: "#B45309" }}>
+                        In Progress
+                      </Text>
+                    </View>
+                  </View>
+                  <Text style={{ fontSize: 11.5, color: "#64748B", marginTop: 2, lineHeight: 16 }}>
+                    Human compliance officer matching Smart CNIC with verified records.
+                  </Text>
+                </View>
               </View>
-              <View className="flex-row items-center gap-2.5">
-                <ShieldAlert size={16} color="#94A3B8" />
-                <Text className="text-xs font-medium text-slate-500">
-                  3. Radar Access Unlocked
-                </Text>
+
+              {/* Step 3 */}
+              <View style={{ flexDirection: "row", gap: 12 }}>
+                <View style={{ alignItems: "center" }}>
+                  <View
+                    style={{
+                      width: 28,
+                      height: 28,
+                      borderRadius: 999,
+                      borderWidth: 1.5,
+                      borderColor: "#E2E8F0",
+                      backgroundColor: "#F8FAFC",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Shield size={13} color="#94A3B8" />
+                  </View>
+                </View>
+                <View style={{ flex: 1, paddingTop: 2 }}>
+                  <Text style={{ fontSize: 13, fontWeight: "700", color: "#94A3B8" }}>
+                    3. Verified Pro Badge Activation
+                  </Text>
+                  <Text style={{ fontSize: 11.5, color: "#94A3B8", marginTop: 2, lineHeight: 16 }}>
+                    Worker portal unlocked to receive nearby customer jobs and send offers.
+                  </Text>
+                </View>
               </View>
             </View>
 
-            <Button
-              variant="outline"
-              loading={isRefetching}
-              onPress={() => {
-                void refetch();
+            {/* Expected Review Turnaround Card */}
+            <View
+              style={{
+                borderRadius: 16,
+                borderWidth: 1,
+                borderColor: "#E2E8F0",
+                backgroundColor: "#F8FAFC",
+                padding: 14,
+                gap: 6,
               }}
             >
-              <RefreshCw size={14} color="#0F766E" />
-              <Text className="text-xs font-bold text-teal">Refresh Status</Text>
-            </Button>
-          </Card>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                <Bell size={14} color="#0F766E" />
+                <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#123B5D" }}>
+                  Expected Review Turnaround:
+                </Text>
+              </View>
+              <Text style={{ fontSize: 11.5, lineHeight: 17, color: "#475569" }}>
+                Admin verification typically takes 2 to 24 hours. You will receive an
+                instant SMS notification on {data?.phone || "your registered phone"} once
+                your verified badge is activated.
+              </Text>
+            </View>
+          </View>
         ) : null}
       </ScrollView>
     </SafeAreaView>

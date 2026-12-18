@@ -778,9 +778,11 @@ export default function PostJobWizardScreen() {
           onPress={() => router.replace("/(customer)/dashboard")}
           className="flex-row items-center gap-2"
         >
-          <View className="h-7 w-7 rounded-lg bg-[#0F8B8D] items-center justify-center">
-            <Text className="text-xs font-black text-white">K</Text>
-          </View>
+          <Image
+            source={require("../../assets/korkar-logo.png")}
+            style={{ width: 28, height: 28, borderRadius: 7 }}
+            resizeMode="cover"
+          />
           <Text className="text-base font-extrabold text-[#123B5D]">Korkar</Text>
         </Pressable>
         <Pressable
