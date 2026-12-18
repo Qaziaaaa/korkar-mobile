@@ -286,7 +286,19 @@ export async function saveWorkerDocuments(payload: {
   cnicBack: string;
   certificate?: string;
 }): Promise<unknown> {
-  return http.put("/users/worker/documents", payload, WORKER_OPT);
+  const toDocObj = (url: string, defaultName: string) => ({
+    url,
+    fileName: defaultName,
+    mimeType: url.toLowerCase().endsWith(".pdf") ? "application/pdf" : "image/jpeg",
+  });
+  const body: Record<string, unknown> = {
+    cnicFront: toDocObj(payload.cnicFront, "cnic-front.jpg"),
+    cnicBack: toDocObj(payload.cnicBack, "cnic-back.jpg"),
+  };
+  if (payload.certificate?.trim()) {
+    body.certificate = toDocObj(payload.certificate.trim(), "certificate.jpg");
+  }
+  return http.put("/users/worker/documents", body, WORKER_OPT);
 }
 
 export async function submitWorkerOnboarding(): Promise<unknown> {

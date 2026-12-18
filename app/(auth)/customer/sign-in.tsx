@@ -195,6 +195,15 @@ export default function CustomerSignInScreen() {
             <Text className="text-sm font-semibold text-teal">Create one</Text>
           </Pressable>
         </View>
+
+        <Pressable
+          onPress={() => router.replace("/(auth)/worker/sign-in")}
+          className="mt-3 self-center py-1"
+        >
+          <Text className="text-xs font-semibold text-[#123B5D]">
+            Are you a technician? <Text className="text-teal font-bold">Worker / Pro Sign In →</Text>
+          </Text>
+        </Pressable>
       </View>
     </AuthShell>
   );

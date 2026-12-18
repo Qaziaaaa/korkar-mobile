@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react-native";
-import { Alert, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, Image, Modal, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Avatar } from "@/components/ui/avatar";
 import {
@@ -115,12 +115,14 @@ export function CustomerDrawer({
           {/* Top Section */}
           <View className="p-4 flex-1">
             {/* Brand Logo & Mobile Close */}
-            <View className="flex-row items-center justify-between pb-4 border-b border-slate-100 mb-4">
+            <View className="flex-row items-center justify-between pb-2 mb-4">
               <View className="gap-1">
                 <View className="flex-row items-center gap-2">
-                  <View className="h-7 w-7 items-center justify-center rounded-lg bg-[#0F8B8D]">
-                    <Text className="text-sm font-black text-white">K</Text>
-                  </View>
+                  <Image
+                    source={require("../../../assets/korkar-logo.png")}
+                    style={{ width: 30, height: 30, borderRadius: 8 }}
+                    resizeMode="cover"
+                  />
                   <Text className="text-base font-extrabold text-[#123B5D]">
                     Korkar
                   </Text>
@@ -187,25 +189,25 @@ export function CustomerDrawer({
           </View>
 
           {/* Bottom Trust Card, Language Switcher & User Info */}
-          <View className="p-4 border-t border-slate-200 gap-3">
+          <View className="p-4 border-t border-slate-100 gap-2.5">
             {/* Navy Verified Badge Card */}
             <View className="bg-[#123B5D] p-3.5 rounded-xl gap-1.5">
               <View className="flex-row items-center gap-2">
-                <ShieldCheck size={16} color="#0F8B8D" />
-                <Text className="text-[11px] font-bold uppercase tracking-wider text-[#0F8B8D]">
-                  Verified Professionals
+                <ShieldCheck size={15} color="#0F8B8D" />
+                <Text className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F8B8D]">
+                  KORKAR VERIFIED
                 </Text>
               </View>
-              <Text className="text-[11px] leading-snug text-slate-300">
-                All technicians are CNIC verified and background checked for your safety.
+              <Text className="text-[11px] leading-snug text-slate-200">
+                100% Verified Pros with doorstep security PIN protection.
               </Text>
             </View>
 
             {/* Language Switcher */}
-            <View className="flex-row items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+            <View className="flex-row items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200">
               <View className="flex-row items-center gap-2">
-                <Globe size={15} color="#0F8B8D" />
-                <Text className="text-xs font-semibold text-[#123B5D]">
+                <Globe size={15} color="#0F766E" />
+                <Text className="text-xs font-bold text-[#123B5D]">
                   Language
                 </Text>
               </View>
@@ -215,7 +217,7 @@ export function CustomerDrawer({
                 }
                 className="px-2.5 py-1 rounded-lg bg-white border border-slate-200"
               >
-                <Text className="text-xs font-bold text-[#0F8B8D]">
+                <Text className="text-xs font-bold text-[#0F766E]">
                   اردو (Urdu)
                 </Text>
               </Pressable>
@@ -266,18 +268,31 @@ export function CustomerDrawer({
             ) : (
               <Pressable
                 onPress={() => go("/(auth)/customer/sign-in")}
-                className="flex-row items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0F8B8D]"
+                className="flex-row items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-200"
               >
                 <View className="flex-row items-center gap-2.5 flex-1">
-                  <Avatar name="Guest" size={30} />
+                  <View
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 999,
+                      backgroundColor: "#123B5D",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Text style={{ fontSize: 13, fontWeight: "800", color: "#FFFFFF" }}>
+                      G
+                    </Text>
+                  </View>
                   <View className="flex-1">
-                    <Text className="text-xs font-bold text-white">Guest</Text>
-                    <Text className="text-[10px] font-medium text-teal-100">
-                      Sign In as Customer
+                    <Text className="text-xs font-extrabold text-[#123B5D]">Guest</Text>
+                    <Text className="text-[11px] font-medium text-slate-500">
+                      Sign In
                     </Text>
                   </View>
                 </View>
-                <ChevronRight size={15} color="#FFFFFF" />
+                <ChevronRight size={15} color="#94A3B8" />
               </Pressable>
             )}
           </View>

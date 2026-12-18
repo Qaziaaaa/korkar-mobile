@@ -1,19 +1,22 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import {
   AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
+  ArrowRight,
+  Check,
+  Clock,
+  Eye,
+  EyeOff,
   Lock,
   Mail,
+  Pencil,
   Phone,
+  Send,
   ShieldCheck,
   Wrench,
 } from "lucide-react-native";
-import { Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, TextInput, View } from "react-native";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   completeWorkerSignup,
   requestWorkerEmailOtp,
@@ -40,6 +43,35 @@ export default function WorkerSignUpScreen() {
   const [attemptsLeft, setAttemptsLeft] = useState(5);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showPass, setShowPass] = useState(false);
+  const [showConfirmPass, setShowConfirmPass] = useState(false);
+  const otpRefs = useRef<(React.ElementRef<typeof TextInput> | null)[]>([]);
+
+  const handleOtpDigitChange = (idx: number, val: string) => {
+    const cleaned = val.replace(/\D/g, "");
+    if (cleaned.length > 1) {
+      const next = cleaned.slice(0, 6);
+      setOtp(next);
+      const focusIdx = Math.min(5, next.length - 1);
+      if (focusIdx >= 0) otpRefs.current[focusIdx]?.focus();
+      return;
+    }
+    const chars = Array.from({ length: 6 }, (_, i) => otp[i] || "");
+    chars[idx] = cleaned;
+    setOtp(chars.join(""));
+    if (cleaned && idx < 5) {
+      otpRefs.current[idx + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyPress = (idx: number, key: string) => {
+    if (key === "Backspace" && !otp[idx] && idx > 0) {
+      const chars = Array.from({ length: 6 }, (_, i) => otp[i] || "");
+      chars[idx - 1] = "";
+      setOtp(chars.join(""));
+      otpRefs.current[idx - 1]?.focus();
+    }
+  };
 
   useEffect(() => {
     if (step !== "otp") return;
@@ -155,192 +187,719 @@ export default function WorkerSignUpScreen() {
   };
 
   return (
-    <AuthShell>
-      <View className="items-center">
-        <View className="flex-row items-center gap-1.5 rounded-full border border-teal/20 bg-teal/10 px-3 py-1">
-          <Wrench size={12} color="#0F766E" />
-          <Text className="text-[10px] font-bold uppercase tracking-wider text-teal">
-            Worker / Pro Portal
-          </Text>
-        </View>
-        <Text className="mt-3 text-center text-2xl font-extrabold text-navy">
-          Join as a Verified Pro
-        </Text>
-        <Text className="mt-1 text-center text-sm font-medium text-muted-foreground">
-          Find nearby jobs and grow your income
-        </Text>
-
-        <View className="mt-4 w-full max-w-[280px] flex-row items-center rounded-full bg-slate-200 p-1">
-          <Pressable
-            onPress={() => router.replace("/(auth)/worker/sign-in")}
-            className="flex-1 rounded-full py-1.5"
-          >
-            <Text className="text-center text-xs font-semibold text-navy">
-              Sign In
-            </Text>
-          </Pressable>
-          <View className="flex-1 rounded-full bg-teal py-1.5 shadow-sm">
-            <Text className="text-center text-xs font-bold text-white">
-              Register
-            </Text>
-          </View>
-        </View>
-      </View>
-
-      <View className="mt-7 gap-4">
-        {step === "phone" ? (
-          <>
-            <Input
-              label="Phone Number"
-              placeholder="0300 1234567"
-              keyboardType="phone-pad"
-              value={phone}
-              onChangeText={setPhone}
-              leftIcon={<Phone size={16} color="#94A3B8" />}
-            />
-            <Input
-              label="Email Address (for OTP)"
-              placeholder="worker@example.com"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              value={email}
-              onChangeText={setEmail}
-              leftIcon={<Mail size={16} color="#94A3B8" />}
-            />
-            <Button size="lg" loading={loading} onPress={handleRequestOtp}>
-              Send Verification Code
-            </Button>
-          </>
-        ) : null}
-
-        {step === "otp" ? (
-          <>
-            <Pressable
-              onPress={() => {
-                setError(null);
-                setStep("phone");
-              }}
-              className="flex-row items-center gap-1 self-start"
-            >
-              <ArrowLeft size={14} color="#0F766E" />
-              <Text className="text-xs font-semibold text-teal">
-                Edit phone & email
-              </Text>
-            </Pressable>
-
-            <View className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
-              <Text className="text-xs text-slate-600">
-                Code sent to{" "}
-                <Text className="font-bold text-navy">{email.trim()}</Text>
-              </Text>
-              <Text className="mt-0.5 text-[11px] text-slate-500">
-                Expires in {formatTimer(expiresInSec)} · {attemptsLeft} attempts left
-              </Text>
-            </View>
-
-            {devOtpHint ? (
-              <View className="flex-row items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3">
-                <CheckCircle2 size={16} color="#0F766E" />
-                <Text className="text-xs font-semibold text-teal">
-                  Dev OTP: {devOtpHint}
+    <AuthShell brand="workerfix">
+      <View style={{ flex: 1, justifyContent: "space-between", paddingTop: 4, paddingBottom: 8 }}>
+        <View>
+          {/* Portal Badge + Title + Pill Toggle (only on phone step, matching web) */}
+          {step === "phone" ? (
+            <View style={{ alignItems: "center" }}>
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  borderRadius: 999,
+                  borderWidth: 1,
+                  borderColor: "rgba(15, 118, 110, 0.2)",
+                  backgroundColor: "#E6F4F1",
+                  paddingHorizontal: 12,
+                  paddingVertical: 5,
+                }}
+              >
+                <Wrench size={12} color="#0F766E" />
+                <Text
+                  style={{
+                    fontSize: 10.5,
+                    fontWeight: "700",
+                    textTransform: "uppercase",
+                    letterSpacing: 0.8,
+                    color: "#0F766E",
+                  }}
+                >
+                  WORKER / PRO PORTAL
                 </Text>
+              </View>
+
+              <Text
+                style={{
+                  marginTop: 14,
+                  textAlign: "center",
+                  fontSize: 24,
+                  fontWeight: "800",
+                  color: "#123B5D",
+                }}
+              >
+                Create your Pro account
+              </Text>
+              <View
+                style={{
+                  marginTop: 4,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 4,
+                }}
+              >
+                <Text style={{ fontSize: 13.5, fontWeight: "500", color: "#64748B" }}>
+                  Already have a worker account?
+                </Text>
+                <Pressable onPress={() => router.replace("/(auth)/worker/sign-in")}>
+                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#0F766E" }}>
+                    Sign In
+                  </Text>
+                </Pressable>
+              </View>
+
+              {/* Segmented Pill Toggle */}
+              <View
+                style={{
+                  marginTop: 18,
+                  width: "100%",
+                  maxWidth: 260,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  borderRadius: 999,
+                  backgroundColor: "#E2E8F0",
+                  padding: 4,
+                }}
+              >
+                <Pressable
+                  onPress={() => router.replace("/(auth)/worker/sign-in")}
+                  style={{
+                    flex: 1,
+                    borderRadius: 999,
+                    paddingVertical: 7,
+                    alignItems: "center",
+                  }}
+                >
+                  <Text style={{ fontSize: 12.5, fontWeight: "600", color: "#123B5D" }}>
+                    Sign In
+                  </Text>
+                </Pressable>
+                <View
+                  style={{
+                    flex: 1,
+                    borderRadius: 999,
+                    backgroundColor: "#0F766E",
+                    paddingVertical: 7,
+                    alignItems: "center",
+                  }}
+                >
+                  <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#FFFFFF" }}>
+                    Register
+                  </Text>
+                </View>
+              </View>
+            </View>
+          ) : null}
+
+          <View style={{ marginTop: 24, gap: 16 }}>
+            {step === "phone" ? (
+              <>
+                {/* Phone Number */}
+                <View>
+                  <Text
+                    style={{
+                      marginLeft: 4,
+                      marginBottom: 6,
+                      fontSize: 12,
+                      fontWeight: "700",
+                      color: "#123B5D",
+                    }}
+                  >
+                    Phone Number
+                  </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      height: 50,
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: "#E2E8F0",
+                      backgroundColor: "#FFFFFF",
+                      paddingHorizontal: 16,
+                    }}
+                  >
+                    <Phone size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <TextInput
+                      placeholder="03xx-xxxxxxx"
+                      placeholderTextColor="#94A3B8"
+                      keyboardType="phone-pad"
+                      value={phone}
+                      onChangeText={setPhone}
+                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                    />
+                  </View>
+                  <Text
+                    style={{
+                      marginLeft: 4,
+                      marginTop: 5,
+                      fontSize: 11.5,
+                      color: "#64748B",
+                    }}
+                  >
+                    Pakistani mobile number, e.g. 03xx-xxxxxxx
+                  </Text>
+                </View>
+
+                {/* Email Address */}
+                <View>
+                  <Text
+                    style={{
+                      marginLeft: 4,
+                      marginBottom: 6,
+                      fontSize: 12,
+                      fontWeight: "700",
+                      color: "#123B5D",
+                    }}
+                  >
+                    Email Address
+                  </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      height: 50,
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: "#E2E8F0",
+                      backgroundColor: "#FFFFFF",
+                      paddingHorizontal: 16,
+                    }}
+                  >
+                    <Mail size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <TextInput
+                      placeholder="you@example.com"
+                      placeholderTextColor="#94A3B8"
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      value={email}
+                      onChangeText={setEmail}
+                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                    />
+                  </View>
+                  <Text
+                    style={{
+                      marginLeft: 4,
+                      marginTop: 5,
+                      fontSize: 11.5,
+                      color: "#64748B",
+                    }}
+                  >
+                    We&apos;ll send your verification code to this email
+                  </Text>
+                </View>
+
+                {/* OTP Rules Banner */}
+                <View
+                  style={{
+                    borderRadius: 16,
+                    borderWidth: 1,
+                    borderColor: "#FDE68A",
+                    backgroundColor: "#FFF7E6",
+                    paddingHorizontal: 14,
+                    paddingVertical: 12,
+                    gap: 4,
+                  }}
+                >
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+                    <AlertCircle size={14} color="#B45309" />
+                    <Text
+                      style={{
+                        fontSize: 11,
+                        fontWeight: "800",
+                        color: "#B45309",
+                        letterSpacing: 0.5,
+                      }}
+                    >
+                      OTP RULES
+                    </Text>
+                  </View>
+                  <Text
+                    style={{
+                      fontSize: 11.5,
+                      lineHeight: 17,
+                      color: "#92400E",
+                    }}
+                  >
+                    Code is valid for 5 minutes · Resend after 15 minutes · Maximum 3 attempts.
+                  </Text>
+                </View>
+              </>
+            ) : null}
+
+            {step === "otp" ? (
+              <View style={{ alignItems: "center", gap: 18, paddingTop: 4 }}>
+                <View style={{ alignItems: "center", gap: 4 }}>
+                  <Text
+                    style={{
+                      fontSize: 23,
+                      fontWeight: "800",
+                      color: "#123B5D",
+                      textAlign: "center",
+                    }}
+                  >
+                    Verify Email Address
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      color: "#64748B",
+                      textAlign: "center",
+                      marginTop: 2,
+                    }}
+                  >
+                    We have sent a 6-digit verification code to
+                  </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      gap: 6,
+                      marginTop: 2,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        fontWeight: "800",
+                        color: "#123B5D",
+                      }}
+                    >
+                      {email.trim()}
+                    </Text>
+                    <Pressable
+                      onPress={() => {
+                        setError(null);
+                        setStep("phone");
+                      }}
+                      hitSlop={6}
+                      style={{ flexDirection: "row", alignItems: "center", gap: 3 }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: "700",
+                          color: "#0F766E",
+                          textDecorationLine: "underline",
+                        }}
+                      >
+                        Edit
+                      </Text>
+                      <Pencil size={11} color="#0F766E" />
+                    </Pressable>
+                  </View>
+                </View>
+
+                {/* 6 Individual Rounded OTP Boxes */}
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "center",
+                    gap: 8,
+                    marginTop: 6,
+                  }}
+                >
+                  {[0, 1, 2, 3, 4, 5].map((idx) => {
+                    const digit = otp[idx] || "";
+                    return (
+                      <TextInput
+                        key={idx}
+                        ref={(el) => {
+                          otpRefs.current[idx] = el;
+                        }}
+                        value={digit}
+                        onChangeText={(val) => handleOtpDigitChange(idx, val)}
+                        onKeyPress={({ nativeEvent }) =>
+                          handleOtpKeyPress(idx, nativeEvent.key)
+                        }
+                        keyboardType="number-pad"
+                        maxLength={6}
+                        textAlign="center"
+                        style={{
+                          width: 44,
+                          height: 54,
+                          borderRadius: 16,
+                          borderWidth: 1.5,
+                          borderColor: digit ? "#0F766E" : "#E2E8F0",
+                          backgroundColor: "#FFFFFF",
+                          fontSize: 20,
+                          fontWeight: "800",
+                          color: "#123B5D",
+                        }}
+                      />
+                    );
+                  })}
+                </View>
+
+                {/* Dev OTP Pill Banner */}
+                {devOtpHint ? (
+                  <View
+                    style={{
+                      width: "100%",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexWrap: "wrap",
+                      gap: 6,
+                      borderRadius: 999,
+                      backgroundColor: "#CCFBF1",
+                      paddingHorizontal: 14,
+                      paddingVertical: 8,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: "800",
+                        color: "#0F766E",
+                      }}
+                    >
+                      Your OTP:
+                    </Text>
+                    <View
+                      style={{
+                        borderRadius: 6,
+                        backgroundColor: "#99F6E4",
+                        paddingHorizontal: 8,
+                        paddingVertical: 2,
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: "800",
+                          color: "#0F766E",
+                          letterSpacing: 1,
+                        }}
+                      >
+                        {devOtpHint}
+                      </Text>
+                    </View>
+                    <Text style={{ fontSize: 11, color: "#0F766E" }}>
+                      (no SMS gateway connected yet)
+                    </Text>
+                  </View>
+                ) : null}
+
+                {/* Resend & Expiry Timers */}
+                <View style={{ alignItems: "center", gap: 10 }}>
+                  {resendInSec > 0 ? (
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        alignItems: "center",
+                        gap: 6,
+                        borderRadius: 999,
+                        backgroundColor: "#FEF3C7",
+                        paddingHorizontal: 14,
+                        paddingVertical: 6,
+                      }}
+                    >
+                      <Clock size={13} color="#D97706" />
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          fontWeight: "700",
+                          color: "#B45309",
+                        }}
+                      >
+                        Resend code in {formatTimer(resendInSec)}
+                      </Text>
+                    </View>
+                  ) : (
+                    <Pressable
+                      disabled={loading}
+                      onPress={handleRequestOtp}
+                      style={{ paddingVertical: 4 }}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 12.5,
+                          fontWeight: "700",
+                          color: "#0F766E",
+                        }}
+                      >
+                        Resend Verification Code
+                      </Text>
+                    </Pressable>
+                  )}
+
+                  <Text style={{ fontSize: 12, color: "#64748B" }}>
+                    Code expires in{" "}
+                    <Text style={{ fontWeight: "800", color: "#123B5D" }}>
+                      {formatTimer(expiresInSec)}
+                    </Text>
+                  </Text>
+                </View>
               </View>
             ) : null}
 
-            <Input
-              label="Verification Code"
-              placeholder="Enter 6-digit OTP"
-              keyboardType="number-pad"
-              value={otp}
-              onChangeText={setOtp}
-            />
-            <Button size="lg" loading={loading} onPress={handleVerifyOtp}>
-              Verify Code
-            </Button>
+            {step === "password" ? (
+              <>
+                <View style={{ alignItems: "center", gap: 6, marginBottom: 4 }}>
+                  <Text
+                    style={{
+                      fontSize: 23,
+                      fontWeight: "800",
+                      color: "#123B5D",
+                      textAlign: "center",
+                    }}
+                  >
+                    Create your password
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      color: "#64748B",
+                      textAlign: "center",
+                      lineHeight: 19,
+                      maxWidth: 280,
+                    }}
+                  >
+                    Set a strong password to protect your worker account.
+                  </Text>
+                </View>
 
-            <Pressable
-              disabled={resendInSec > 0 || loading}
-              onPress={handleRequestOtp}
-              className="self-center py-1"
-            >
-              <Text
-                className={`text-xs font-semibold ${
-                  resendInSec > 0 ? "text-slate-400" : "text-teal"
-                }`}
+                <View>
+                  <Text
+                    style={{
+                      marginLeft: 4,
+                      marginBottom: 6,
+                      fontSize: 12,
+                      fontWeight: "700",
+                      color: "#123B5D",
+                    }}
+                  >
+                    Password
+                  </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      height: 50,
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: "#E2E8F0",
+                      backgroundColor: "#FFFFFF",
+                      paddingHorizontal: 16,
+                    }}
+                  >
+                    <Lock size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <TextInput
+                      placeholder="Minimum 8 chars (letter + number)"
+                      placeholderTextColor="#94A3B8"
+                      secureTextEntry={!showPass}
+                      value={password}
+                      onChangeText={setPassword}
+                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                    />
+                    <Pressable onPress={() => setShowPass((p) => !p)} hitSlop={8}>
+                      {showPass ? (
+                        <EyeOff size={17} color="#64748B" />
+                      ) : (
+                        <Eye size={17} color="#64748B" />
+                      )}
+                    </Pressable>
+                  </View>
+                </View>
+
+                <View>
+                  <Text
+                    style={{
+                      marginLeft: 4,
+                      marginBottom: 6,
+                      fontSize: 12,
+                      fontWeight: "700",
+                      color: "#123B5D",
+                    }}
+                  >
+                    Confirm Password
+                  </Text>
+                  <View
+                    style={{
+                      flexDirection: "row",
+                      alignItems: "center",
+                      height: 50,
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: "#E2E8F0",
+                      backgroundColor: "#FFFFFF",
+                      paddingHorizontal: 16,
+                    }}
+                  >
+                    <Lock size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <TextInput
+                      placeholder="Re-enter password"
+                      placeholderTextColor="#94A3B8"
+                      secureTextEntry={!showConfirmPass}
+                      value={confirmPassword}
+                      onChangeText={setConfirmPassword}
+                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                    />
+                    <Pressable onPress={() => setShowConfirmPass((p) => !p)} hitSlop={8}>
+                      {showConfirmPass ? (
+                        <EyeOff size={17} color="#64748B" />
+                      ) : (
+                        <Eye size={17} color="#64748B" />
+                      )}
+                    </Pressable>
+                  </View>
+                </View>
+
+                <View
+                  style={{
+                    gap: 8,
+                    borderRadius: 16,
+                    backgroundColor: "#F8FAFC",
+                    paddingHorizontal: 16,
+                    paddingVertical: 14,
+                  }}
+                >
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                    <Check size={14} color={hasMinLen ? "#16A34A" : "#94A3B8"} />
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: hasMinLen ? "600" : "500",
+                        color: hasMinLen ? "#16A34A" : "#64748B",
+                      }}
+                    >
+                      At least 8 characters
+                    </Text>
+                  </View>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                    <Check
+                      size={14}
+                      color={/[a-zA-Z]/.test(password) ? "#16A34A" : "#94A3B8"}
+                    />
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: /[a-zA-Z]/.test(password) ? "600" : "500",
+                        color: /[a-zA-Z]/.test(password) ? "#16A34A" : "#64748B",
+                      }}
+                    >
+                      Contains a letter
+                    </Text>
+                  </View>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                    <Check
+                      size={14}
+                      color={/\d/.test(password) ? "#16A34A" : "#94A3B8"}
+                    />
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        fontWeight: /\d/.test(password) ? "600" : "500",
+                        color: /\d/.test(password) ? "#16A34A" : "#64748B",
+                      }}
+                    >
+                      Contains a number
+                    </Text>
+                  </View>
+                </View>
+              </>
+            ) : null}
+
+            {error ? (
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 8,
+                  borderRadius: 12,
+                  borderWidth: 1,
+                  borderColor: "rgba(220, 38, 38, 0.2)",
+                  backgroundColor: "rgba(220, 38, 38, 0.08)",
+                  paddingHorizontal: 12,
+                  paddingVertical: 10,
+                }}
               >
-                {resendInSec > 0
-                  ? `Resend code in ${resendInSec}s`
-                  : "Resend Verification Code"}
-              </Text>
-            </Pressable>
-          </>
-        ) : null}
-
-        {step === "password" ? (
-          <>
-            <Input
-              label="Create Password"
-              placeholder="Minimum 8 chars (letter + number)"
-              isPassword
-              value={password}
-              onChangeText={setPassword}
-              leftIcon={<Lock size={16} color="#94A3B8" />}
-            />
-            <Input
-              label="Confirm Password"
-              placeholder="Re-enter password"
-              isPassword
-              value={confirmPassword}
-              onChangeText={setConfirmPassword}
-              leftIcon={<Lock size={16} color="#94A3B8" />}
-            />
-
-            <View className="gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <View className="flex-row items-center gap-2">
-                <CheckCircle2
-                  size={14}
-                  color={hasMinLen ? "#16A34A" : "#94A3B8"}
-                />
-                <Text className="text-xs text-slate-600">At least 8 characters</Text>
-              </View>
-              <View className="flex-row items-center gap-2">
-                <CheckCircle2
-                  size={14}
-                  color={hasLetterAndNum ? "#16A34A" : "#94A3B8"}
-                />
-                <Text className="text-xs text-slate-600">
-                  Contains a letter & a number
+                <AlertCircle size={15} color="#DC2626" />
+                <Text style={{ flex: 1, fontSize: 12, fontWeight: "500", color: "#DC2626" }}>
+                  {error}
                 </Text>
               </View>
-              <View className="flex-row items-center gap-2">
-                <CheckCircle2
-                  size={14}
-                  color={passwordsMatch ? "#16A34A" : "#94A3B8"}
-                />
-                <Text className="text-xs text-slate-600">Passwords match</Text>
-              </View>
-            </View>
-
-            <Button size="lg" loading={loading} onPress={handleCompleteSignup}>
-              Complete Registration
-            </Button>
-          </>
-        ) : null}
-
-        {error ? (
-          <View className="flex-row items-center gap-2 rounded-xl border border-error/20 bg-error/10 p-3">
-            <AlertCircle size={16} color="#DC2626" />
-            <Text className="flex-1 text-xs font-medium text-error">
-              {error}
-            </Text>
+            ) : null}
           </View>
-        ) : null}
+        </View>
 
-        <View className="mt-1 flex-row items-center justify-center gap-1.5">
-          <ShieldCheck size={14} color="#0F766E" />
-          <Text className="text-xs font-medium text-slate-500">
-            Verified Pro onboarding starts right after signup
-          </Text>
+        {/* Bottom Primary Pill CTA */}
+        <View style={{ paddingTop: 24, gap: 10 }}>
+          <Pressable
+            onPress={() => {
+              if (step === "phone") void handleRequestOtp();
+              else if (step === "otp") void handleVerifyOtp();
+              else void handleCompleteSignup();
+            }}
+            disabled={loading || (step === "otp" && otp.trim().length < 6)}
+            style={{
+              height: 54,
+              borderRadius: 999,
+              backgroundColor:
+                step === "otp" && otp.trim().length < 6 ? "#80B5B1" : "#0F766E",
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 8,
+              opacity: loading ? 0.7 : 1,
+              shadowColor: "#0F766E",
+              shadowOffset: { width: 0, height: 6 },
+              shadowOpacity: step === "otp" && otp.trim().length < 6 ? 0.1 : 0.25,
+              shadowRadius: 12,
+              elevation: 6,
+            }}
+          >
+            {loading ? (
+              <ActivityIndicator size="small" color="#FFFFFF" />
+            ) : (
+              <>
+                {step === "password" ? (
+                  <ShieldCheck size={17} color="#FFFFFF" />
+                ) : null}
+                <Text style={{ fontSize: 15.5, fontWeight: "700", color: "#FFFFFF" }}>
+                  {step === "phone"
+                    ? "Get OTP"
+                    : step === "otp"
+                    ? "Verify & Proceed"
+                    : "Create my account"}
+                </Text>
+                {step === "phone" ? (
+                  <Send size={16} color="#FFFFFF" />
+                ) : step === "otp" ? (
+                  <ArrowRight size={17} color="#FFFFFF" />
+                ) : null}
+              </>
+            )}
+          </Pressable>
+
+          {step === "otp" ? (
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 6,
+              }}
+            >
+              <Lock size={12} color="#0F766E" />
+              <Text style={{ fontSize: 11.5, color: "#64748B" }}>
+                256-bit encrypted &amp; secure verification
+              </Text>
+            </View>
+          ) : step === "password" ? (
+            <Text
+              style={{
+                fontSize: 11,
+                color: "#64748B",
+                textAlign: "center",
+              }}
+            >
+              Your account will be created with the WORKER (Pro) role.
+            </Text>
+          ) : null}
         </View>
       </View>
     </AuthShell>

@@ -11,9 +11,8 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { Text, TextInput } from "react-native";
+import { ActivityIndicator, Image, Text, TextInput, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { LoadingState } from "@/components/ui/states";
 import { hydrateAuthStorage } from "@/lib/auth-storage";
 
 const queryClient = new QueryClient({
@@ -27,6 +26,7 @@ const queryClient = new QueryClient({
 
 export default function RootLayout() {
   const [hydrated, setHydrated] = useState(false);
+  const [minSplashDone, setMinSplashDone] = useState(false);
   const [fontsLoaded] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -37,6 +37,8 @@ export default function RootLayout() {
 
   useEffect(() => {
     void hydrateAuthStorage().finally(() => setHydrated(true));
+    const timer = setTimeout(() => setMinSplashDone(true), 3000);
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -58,10 +60,28 @@ export default function RootLayout() {
     ];
   }, [fontsLoaded]);
 
-  if (!hydrated || !fontsLoaded) {
+  if (!hydrated || !fontsLoaded || !minSplashDone) {
     return (
       <SafeAreaProvider>
-        <LoadingState label="Starting Korkar..." />
+        <StatusBar style="light" />
+        <View style={{ flex: 1, backgroundColor: "#0D4A3E" }}>
+          <Image
+            source={require("../assets/splash-full.png")}
+            style={{ width: "100%", height: "100%" }}
+            resizeMode="cover"
+          />
+          <View
+            style={{
+              position: "absolute",
+              left: 0,
+              right: 0,
+              bottom: 56,
+              alignItems: "center",
+            }}
+          >
+            <ActivityIndicator size="small" color="#FDB415" />
+          </View>
+        </View>
       </SafeAreaProvider>
     );
   }
