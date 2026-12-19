@@ -318,10 +318,18 @@ export default function CustomerChatScreen() {
     enabled: Boolean(selectedTarget?.id),
   });
 
-  const invertedMessages = useMemo(
-    () => [...(messages as MessageRow[])].reverse(),
-    [messages]
-  );
+  const invertedMessages = useMemo(() => {
+    const seen = new Set<string>();
+    const unique: MessageRow[] = [];
+    for (const m of messages as MessageRow[]) {
+      if (m.id) {
+        if (seen.has(m.id)) continue;
+        seen.add(m.id);
+      }
+      unique.push(m);
+    }
+    return unique.reverse();
+  }, [messages]);
 
   // Global list-view Socket.IO listener for live unread/lastMessage updates
   useEffect(() => {
@@ -347,7 +355,11 @@ export default function CustomerChatScreen() {
     socket.emit(CHAT_EVENT.join, { conversationId: convId });
     void markChatRead(convId).catch(() => {});
 
-    const onMessage = (payload?: { conversationId?: string; jobId?: string }) => {
+    const onMessage = (payload?: {
+      conversationId?: string;
+      jobId?: string;
+      message?: MessageRow;
+    }) => {
       void queryClient.invalidateQueries({
         queryKey: ["customer", "conversations"],
       });
@@ -359,6 +371,17 @@ export default function CustomerChatScreen() {
         return;
       }
       void markChatRead(convId).catch(() => {});
+      if (payload?.message?.id) {
+        const incoming = payload.message;
+        queryClient.setQueryData<MessageRow[]>(
+          ["customer", "messages", convId, msgLimit],
+          (old = []) => {
+            if (old.some((m) => m.id === incoming.id)) return old;
+            return [...old, incoming];
+          }
+        );
+        return;
+      }
       void queryClient.invalidateQueries({
         queryKey: ["customer", "messages", convId],
       });
@@ -411,7 +434,7 @@ export default function CustomerChatScreen() {
       socket.off(CHAT_EVENT.stopTyping, onStopTyping);
       socket.off("chat:read", onRead);
     };
-  }, [selectedTarget?.id, selectedTarget?.jobId, user?.id, queryClient]);
+  }, [selectedTarget?.id, selectedTarget?.jobId, user?.id, msgLimit, queryClient]);
 
   useEffect(() => {
     return () => {
@@ -479,16 +502,28 @@ export default function CustomerChatScreen() {
         text: sent?.text ?? sent?.content ?? rawText,
         content: sent?.content ?? sent?.text ?? rawText,
       };
+      const mergeResolved = (list: MessageRow[]) => {
+        const alreadyFromSocket =
+          resolvedRow.id &&
+          resolvedRow.id !== tempId &&
+          list.some((m) => m.id === resolvedRow.id);
+        if (alreadyFromSocket) {
+          return list
+            .filter((m) => m.id !== tempId)
+            .map((m) => (m.id === resolvedRow.id ? { ...m, ...resolvedRow } : m));
+        }
+        return list.map((m) => (m.id === tempId ? resolvedRow : m));
+      };
       if (!selectedTarget.id && activeConvId) {
         const currentList =
           queryClient.getQueryData<MessageRow[]>(activeCacheKey) || [optimisticRow];
         queryClient.setQueryData<MessageRow[]>(
           ["customer", "messages", activeConvId, msgLimit],
-          currentList.map((m) => (m.id === tempId ? resolvedRow : m))
+          mergeResolved(currentList)
         );
       } else {
         queryClient.setQueryData<MessageRow[]>(activeCacheKey, (old = []) =>
-          old.map((m) => (m.id === tempId ? resolvedRow : m))
+          mergeResolved(old)
         );
       }
       void queryClient.invalidateQueries({

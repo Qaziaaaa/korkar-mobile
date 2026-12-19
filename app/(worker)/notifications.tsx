@@ -81,14 +81,14 @@ export default function WorkerNotificationsScreen() {
         </Pressable>
       </View>
 
-      <View className="mx-4 mt-3 flex-row rounded-2xl bg-slate-200/70 p-1">
+      <View className="mx-4 mt-3 flex-row rounded-2xl border border-slate-200 bg-slate-200/70 overflow-hidden">
         {(["all", "unread"] as const).map((t) => {
           const active = filter === t;
           return (
             <Pressable
               key={t}
               onPress={() => setFilter(t)}
-              className={`flex-1 rounded-xl py-2 ${active ? "bg-white shadow-sm" : ""}`}
+              className={`flex-1 py-2.5 ${active ? "bg-white" : ""}`}
             >
               <Text
                 className={`text-center text-xs font-extrabold capitalize ${

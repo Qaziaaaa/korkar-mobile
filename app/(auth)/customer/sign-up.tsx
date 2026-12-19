@@ -124,16 +124,16 @@ export default function CustomerSignUpScreen() {
           Post jobs and hire verified professionals
         </Text>
 
-        <View className="mt-4 w-full max-w-[280px] flex-row items-center rounded-full bg-slate-200 p-1">
+        <View className="mt-4 w-full max-w-[280px] flex-row items-center rounded-full bg-slate-200 overflow-hidden">
           <Pressable
             onPress={() => router.replace("/(auth)/customer/sign-in")}
-            className="flex-1 rounded-full py-1.5"
+            className="flex-1 py-2"
           >
             <Text className="text-center text-xs font-semibold text-navy">
               Sign In
             </Text>
           </Pressable>
-          <View className="flex-1 rounded-full bg-teal py-1.5 shadow-sm">
+          <View className="flex-1 bg-teal py-2">
             <Text className="text-center text-xs font-bold text-white">
               Register
             </Text>

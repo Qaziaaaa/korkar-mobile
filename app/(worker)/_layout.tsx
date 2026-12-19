@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Tabs, usePathname, useRouter } from "expo-router";
 import { Briefcase, LayoutGrid } from "lucide-react-native";
@@ -27,15 +27,18 @@ export default function WorkerTabsLayout() {
   const bottomPad = Math.max(insets.bottom, 8);
   const [authChecked, setAuthChecked] = useState(false);
   const [authorized, setAuthorized] = useState(false);
+  const didInitialLiveRedirectRef = useRef(false);
 
-  const { data: myJobs = [] } = useQuery({
+  const { data: myJobs = [], isFetched: myJobsFetched } = useQuery({
     queryKey: ["worker", "jobs", "my"],
     queryFn: fetchMyWorkerJobs,
     enabled: authorized,
   });
 
   useEffect(() => {
-    if (!authorized || myJobs.length === 0) return;
+    if (!authorized || !myJobsFetched || didInitialLiveRedirectRef.current) return;
+    didInitialLiveRedirectRef.current = true;
+    if (myJobs.length === 0) return;
     const isOnJobScreen = pathname.includes("/jobs/");
     const isOnChat = pathname.includes("/chat");
     if (isOnJobScreen || isOnChat) return;
@@ -46,7 +49,7 @@ export default function WorkerTabsLayout() {
     if (activeLiveJob) {
       router.replace(`/(worker)/jobs/${activeLiveJob.id}`);
     }
-  }, [authorized, myJobs, pathname, router]);
+  }, [authorized, myJobs, myJobsFetched, pathname, router]);
 
   useEffect(() => {
     const token = getAccessToken("WORKER");

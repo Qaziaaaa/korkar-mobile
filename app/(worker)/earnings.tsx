@@ -177,14 +177,18 @@ export default function WorkerEarningsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
-      <View className="flex-row items-center px-4 py-2.5">
+      <View className="flex-row items-center justify-between px-4 py-2">
         <Pressable
           onPress={() => setDrawerOpen(true)}
           hitSlop={8}
-          className="p-2 rounded-xl"
+          className="h-9 w-9 items-center justify-center rounded-xl"
         >
           <Menu size={20} color="#334155" />
         </Pressable>
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+          Earnings
+        </Text>
+        <View className="h-9 w-9" />
       </View>
 
       {isLoading ? (
@@ -236,7 +240,7 @@ export default function WorkerEarningsScreen() {
                     borderRadius: 12,
                     borderWidth: 1,
                     borderColor: "rgba(255, 255, 255, 0.2)",
-                    padding: 4,
+                    overflow: "hidden",
                   }}
                 >
                   {(["day", "week", "month"] as PeriodType[]).map((p) => {
@@ -246,9 +250,8 @@ export default function WorkerEarningsScreen() {
                         key={p}
                         onPress={() => handlePeriodChange(p)}
                         style={{
-                          paddingHorizontal: 14,
-                          paddingVertical: 6,
-                          borderRadius: 8,
+                          paddingHorizontal: 16,
+                          paddingVertical: 8,
                           backgroundColor: active ? "#FFFFFF" : "transparent",
                         }}
                       >

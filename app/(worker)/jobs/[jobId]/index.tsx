@@ -118,7 +118,42 @@ export default function WorkerJobDetailScreen() {
 
   // GPS tracking while En Route
   const statusUpper = (job?.status || "").toUpperCase();
-  const isEnRoute = statusUpper === "VISIT_IN_PROGRESS" || statusUpper === "EN_ROUTE";
+  const isUrgentJob = Boolean(
+    job &&
+      (["URGENT", "EMERGENCY", "HIGH", "IMMEDIATE"].includes(
+        (job.urgency || "").toUpperCase()
+      ) ||
+        (job.timing || "").toUpperCase() === "IMMEDIATE")
+  );
+  const isAssignedPendingStart = [
+    "WORKER_ASSIGNED",
+    "ACCEPTED",
+    "OFFER_ACCEPTED",
+    "VISIT_SCHEDULED",
+  ].includes(statusUpper);
+  const isEnRoute =
+    statusUpper === "VISIT_IN_PROGRESS" ||
+    statusUpper === "EN_ROUTE" ||
+    (isAssignedPendingStart && isUrgentJob);
+  const autoStartedRef = useRef(false);
+
+  useEffect(() => {
+    if (!job || !isAssignedPendingStart || autoStartedRef.current) return;
+    if (isUrgentJob) {
+      autoStartedRef.current = true;
+      void startWorkerVisit(job.visitId || job.id, !job.visitId)
+        .then(() => void refetch())
+        .catch(() => {});
+    } else {
+      router.replace("/(worker)/jobs");
+    }
+  }, [job, isAssignedPendingStart, isUrgentJob, refetch, router]);
+
+  useEffect(() => {
+    if (["CANCELLED", "EXPIRED", "DECLINED"].includes(statusUpper)) {
+      router.replace("/(worker)/jobs");
+    }
+  }, [statusUpper, router]);
   const isLockedJourney = [
     "VISIT_IN_PROGRESS",
     "EN_ROUTE",
@@ -249,6 +284,20 @@ export default function WorkerJobDetailScreen() {
   const isRepairStage = false;
   const isCompleted = ["COMPLETED", "PAID", "REVIEWED"].includes(statusUpper);
 
+  const exitToJobsList = (nextStatus: string) => {
+    queryClient.setQueryData<Array<{ id: string; status?: string }>>(
+      ["worker", "jobs", "my"],
+      (old = []) =>
+        Array.isArray(old)
+          ? old.map((j) => (j.id === job.id ? { ...j, status: nextStatus } : j))
+          : []
+    );
+    void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
+    void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "history"] });
+    void queryClient.invalidateQueries({ queryKey: ["worker", "job", job.id] });
+    router.replace("/(worker)/jobs");
+  };
+
   if (isEnRoute) {
     return (
       <>
@@ -259,10 +308,7 @@ export default function WorkerJobDetailScreen() {
             setOtpModalOpen(true);
             void refetch();
           }}
-          onCancelled={() => {
-            void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
-            router.replace("/(worker)/jobs");
-          }}
+          onCancelled={() => exitToJobsList("CANCELLED")}
         />
         <WorkerArrivalOtpModal
           visible={otpModalOpen}
@@ -287,10 +333,7 @@ export default function WorkerJobDetailScreen() {
         onSubmitted={() => {
           void refetch();
         }}
-        onCancelled={() => {
-          void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
-          router.replace("/(worker)/jobs");
-        }}
+        onCancelled={() => exitToJobsList("CANCELLED")}
       />
     );
   }
@@ -309,11 +352,7 @@ export default function WorkerJobDetailScreen() {
     return (
       <WorkerStep4CompletedView
         job={job}
-        onDone={() => {
-          void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
-          void queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "history"] });
-          router.replace("/(worker)/jobs");
-        }}
+        onDone={() => exitToJobsList("COMPLETED")}
       />
     );
   }
@@ -436,8 +475,7 @@ export default function WorkerJobDetailScreen() {
     setError(null);
     try {
       await cancelWorkerJob(job.id, cancelReason.trim());
-      await queryClient.invalidateQueries({ queryKey: ["worker", "jobs", "my"] });
-      router.replace("/(worker)/jobs");
+      exitToJobsList("CANCELLED");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to cancel visit");
     } finally {

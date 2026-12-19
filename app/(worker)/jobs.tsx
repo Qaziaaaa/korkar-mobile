@@ -667,27 +667,32 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
       {/* Shared DashboardHeader matching Reference Image pixel-by-pixel */}
-      <View className="flex-row items-center px-4 py-2.5">
+      <View className="flex-row items-center justify-between px-4 py-2">
         <Pressable
           onPress={() => setDrawerOpen(true)}
           hitSlop={8}
-          className="p-2 rounded-xl"
+          className="h-9 w-9 items-center justify-center rounded-xl"
         >
           <Menu size={20} color="#334155" />
         </Pressable>
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+          My Jobs
+        </Text>
+        <View className="h-9 w-9" />
       </View>
 
       {/* Tabs: Upcoming Jobs | Past Jobs matching Reference Image */}
       <View
         style={{
           marginHorizontal: 16,
-          marginTop: 14,
-          padding: 4,
+          marginTop: 4,
+          padding: 0,
           backgroundColor: "#F1F5F9",
           borderRadius: 16,
           borderWidth: 1,
           borderColor: "rgba(226, 232, 240, 0.8)",
           flexDirection: "row",
+          overflow: "hidden",
         }}
       >
         {(
@@ -707,20 +712,19 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: 6,
-                paddingVertical: 10,
-                paddingHorizontal: 12,
-                borderRadius: 12,
+                paddingVertical: 12,
+                paddingHorizontal: 10,
                 backgroundColor: active ? "#123B5D" : "transparent",
               }}
             >
               {t.key === "upcoming" ? (
-                <Calendar size={15} color={active ? "#FFFFFF" : "#475569"} />
+                <Calendar size={16} color={active ? "#FFFFFF" : "#475569"} />
               ) : (
-                <CheckCircle2 size={15} color={active ? "#FFFFFF" : "#475569"} />
+                <CheckCircle2 size={16} color={active ? "#FFFFFF" : "#475569"} />
               )}
               <Text
                 style={{
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: "800",
                   color: active ? "#FFFFFF" : "#475569",
                 }}
@@ -758,7 +762,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
       ) : (
         <FlatList
           data={rows}
-          keyExtractor={(item) => item.id}
+          keyExtractor={(item, idx) => `${item.id}-${idx}`}
           contentContainerClassName="p-4 pb-10"
           renderItem={({ item }) =>
             tab === "upcoming" ? renderUpcomingCard(item) : renderPastCard(item)

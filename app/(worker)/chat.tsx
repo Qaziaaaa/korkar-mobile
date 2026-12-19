@@ -167,7 +167,18 @@ export default function WorkerChatScreen() {
     refetchInterval: 15000,
   });
 
-  const invertedMessages = useMemo(() => [...messages].reverse(), [messages]);
+  const invertedMessages = useMemo(() => {
+    const seen = new Set<string>();
+    const unique: WorkerChatMessage[] = [];
+    for (const m of messages) {
+      if (m.id) {
+        if (seen.has(m.id)) continue;
+        seen.add(m.id);
+      }
+      unique.push(m);
+    }
+    return unique.reverse();
+  }, [messages]);
 
   // Real-time Socket.IO chat listeners
   useEffect(() => {
@@ -179,9 +190,13 @@ export default function WorkerChatScreen() {
       socket.emit(CHAT_EVENT.join, { jobId: selectedConv.jobId });
     }
 
-    const onIncoming = (payload?: { conversationId?: string; jobId?: string }) => {
+    const onIncoming = (payload?: {
+      conversationId?: string;
+      jobId?: string;
+      message?: WorkerChatMessage & { text?: string };
+    }) => {
       void queryClient.invalidateQueries({ queryKey: ["worker", "chat", "conversations"] });
-      if (!activeThreadId || isJobOnlyThread) return;
+      if (!activeThreadId) return;
       if (
         payload?.conversationId &&
         payload.conversationId !== activeThreadId &&
@@ -189,6 +204,43 @@ export default function WorkerChatScreen() {
       ) {
         return;
       }
+
+      if (payload?.message?.id) {
+        const incomingMsg: WorkerChatMessage = {
+          ...payload.message,
+          content: payload.message.content ?? payload.message.text ?? "",
+        };
+        const targetId =
+          isJobOnlyThread && payload.conversationId
+            ? payload.conversationId
+            : activeThreadId;
+        const targetKey = ["worker", "chat", "messages", targetId];
+
+        if (isJobOnlyThread && payload.conversationId) {
+          const prevList =
+            queryClient.getQueryData<WorkerChatMessage[]>([
+              "worker",
+              "chat",
+              "messages",
+              activeThreadId,
+            ]) || [];
+          const exists = prevList.some((m) => m.id === incomingMsg.id);
+          queryClient.setQueryData<WorkerChatMessage[]>(
+            targetKey,
+            exists ? prevList : [...prevList, incomingMsg]
+          );
+          setSelectedConv((prev) =>
+            prev ? { ...prev, id: payload.conversationId! } : prev
+          );
+        } else {
+          queryClient.setQueryData<WorkerChatMessage[]>(targetKey, (old = []) => {
+            if (old.some((m) => m.id === incomingMsg.id)) return old;
+            return [...old, incomingMsg];
+          });
+        }
+        return;
+      }
+
       void refetchMessages();
     };
     const onConvUpdated = () => {
@@ -269,17 +321,29 @@ export default function WorkerChatScreen() {
         ...sent,
         content: sent?.content ?? (sent as { text?: string })?.text ?? msg,
       };
+      const mergeResolved = (list: WorkerChatMessage[]) => {
+        const alreadyFromSocket =
+          resolvedMsg.id &&
+          resolvedMsg.id !== tempId &&
+          list.some((m) => m.id === resolvedMsg.id);
+        if (alreadyFromSocket) {
+          return list
+            .filter((m) => m.id !== tempId)
+            .map((m) => (m.id === resolvedMsg.id ? { ...m, ...resolvedMsg } : m));
+        }
+        return list.map((m) => (m.id === tempId ? resolvedMsg : m));
+      };
       if (sent?.conversationId && isJobOnlyThread) {
         const currentList =
           queryClient.getQueryData<WorkerChatMessage[]>(cacheKey) || [optimisticMsg];
         queryClient.setQueryData<WorkerChatMessage[]>(
           ["worker", "chat", "messages", sent.conversationId],
-          currentList.map((m) => (m.id === tempId ? resolvedMsg : m))
+          mergeResolved(currentList)
         );
         setSelectedConv((prev) => (prev ? { ...prev, id: sent.conversationId! } : prev));
       } else {
         queryClient.setQueryData<WorkerChatMessage[]>(cacheKey, (old = []) =>
-          old.map((m) => (m.id === tempId ? resolvedMsg : m))
+          mergeResolved(old)
         );
       }
       void queryClient.invalidateQueries({ queryKey: ["worker", "chat", "conversations"] });

@@ -179,14 +179,18 @@ export default function WorkerProfileScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
-      <View className="flex-row items-center px-4 py-2.5">
+      <View className="flex-row items-center justify-between px-4 py-2">
         <Pressable
           onPress={() => setDrawerOpen(true)}
           hitSlop={8}
-          className="p-2 rounded-xl"
+          className="h-9 w-9 items-center justify-center rounded-xl"
         >
           <Menu size={20} color="#334155" />
         </Pressable>
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+          Profile
+        </Text>
+        <View className="h-9 w-9" />
       </View>
 
       {isLoading ? (
