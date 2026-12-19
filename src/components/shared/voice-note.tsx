@@ -7,11 +7,13 @@ import {
   useAudioPlayerStatus,
   useAudioRecorder,
 } from "expo-audio";
-import { Mic, Pause, Play, Square, Trash2, Volume2 } from "lucide-react-native";
+import { Check, CheckCheck, Mic, Pause, Play, Square, Trash2, Volume2 } from "lucide-react-native";
 import { Alert, Pressable, Text, View } from "react-native";
+import { Avatar } from "@/components/ui/avatar";
 
 const DEFAULT_WAVEFORM = [
-  28, 45, 70, 38, 85, 55, 40, 90, 62, 35, 78, 48, 65, 92, 42, 58, 32, 74, 50, 36,
+  24, 42, 65, 36, 82, 54, 38, 92, 60, 32, 76, 48, 66, 94, 44, 58, 30, 74, 52, 34,
+  68, 86, 46, 62, 38, 72, 48, 30,
 ];
 
 function formatSecs(sec: number): string {
@@ -24,21 +26,30 @@ export function VoiceNotePlayer({
   uri,
   durationSeconds = 0,
   isMine = false,
+  avatarUri,
+  avatarName = "User",
+  timestamp,
+  isRead = false,
+  showMeta = true,
   onDelete,
 }: {
   uri: string;
   durationSeconds?: number;
   isMine?: boolean;
+  avatarUri?: string | null;
+  avatarName?: string;
+  timestamp?: string;
+  isRead?: boolean;
+  showMeta?: boolean;
   onDelete?: () => void;
 }) {
   const player = useAudioPlayer(uri);
   const status = useAudioPlayerStatus(player);
-  const [speed, setSpeed] = useState<1 | 1.5 | 2>(1);
 
   const totalDur =
     status.duration && status.duration > 0 ? status.duration : durationSeconds;
   const currentTime = status.currentTime ?? 0;
-  const progressPct = totalDur > 0 ? (currentTime / totalDur) * 100 : 0;
+  const progressPct = totalDur > 0 ? Math.min(100, (currentTime / totalDur) * 100) : 0;
 
   const togglePlay = async () => {
     try {
@@ -59,98 +70,185 @@ export function VoiceNotePlayer({
     }
   };
 
-  const toggleSpeed = () => {
-    const next: 1 | 1.5 | 2 = speed === 1 ? 1.5 : speed === 1.5 ? 2 : 1;
-    setSpeed(next);
-    try {
-      player.setPlaybackRate(next);
-    } catch {}
-  };
+  const displaySecs =
+    status.playing || currentTime > 0 ? currentTime : totalDur;
+
+  const avatarBlock = (
+    <View style={{ position: "relative", width: 42, height: 42 }}>
+      <Avatar uri={avatarUri} name={avatarName} size={42} />
+      <View
+        style={{
+          position: "absolute",
+          bottom: -2,
+          ...(isMine ? { right: -4 } : { left: -4 }),
+          width: 18,
+          height: 18,
+          borderRadius: 999,
+          backgroundColor: isMine ? "#123B5D" : "#FFFFFF",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <Mic size={12} color={isMine ? "#38BDF8" : "#0F8B8D"} />
+      </View>
+    </View>
+  );
+
+  const playButton = (
+    <Pressable
+      onPress={togglePlay}
+      hitSlop={8}
+      style={{
+        width: 28,
+        height: 32,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      {status.playing ? (
+        <Pause
+          size={20}
+          color={isMine ? "#E2E8F0" : "#64748B"}
+          fill={isMine ? "#E2E8F0" : "#64748B"}
+        />
+      ) : (
+        <Play
+          size={20}
+          color={isMine ? "#E2E8F0" : "#64748B"}
+          fill={isMine ? "#E2E8F0" : "#64748B"}
+        />
+      )}
+    </Pressable>
+  );
+
+  const waveformBlock = (
+    <View style={{ flex: 1, minWidth: 145 }}>
+      <View
+        style={{
+          height: 26,
+          flexDirection: "row",
+          alignItems: "center",
+          gap: 2.2,
+          position: "relative",
+          paddingLeft: 5,
+        }}
+      >
+        <View
+          style={{
+            position: "absolute",
+            left: `${Math.min(93, Math.max(0, progressPct))}%`,
+            zIndex: 2,
+            width: 11,
+            height: 11,
+            borderRadius: 999,
+            backgroundColor: isMine ? "#38BDF8" : "#0F8B8D",
+          }}
+        />
+        {DEFAULT_WAVEFORM.map((h, i) => {
+          const barPct = (i / DEFAULT_WAVEFORM.length) * 100;
+          const isPlayed = barPct <= progressPct && progressPct > 0;
+          return (
+            <View
+              key={i}
+              style={{
+                flex: 1,
+                height: `${Math.max(20, h)}%`,
+                borderRadius: 999,
+                backgroundColor: isMine
+                  ? isPlayed
+                    ? "#38BDF8"
+                    : "rgba(255,255,255,0.34)"
+                  : isPlayed
+                  ? "#0F8B8D"
+                  : "#CBD5E1",
+              }}
+            />
+          );
+        })}
+      </View>
+
+      {showMeta ? (
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginTop: 4,
+          }}
+        >
+          <Text
+            style={{
+              fontSize: 10.5,
+              fontWeight: "500",
+              color: isMine ? "#CBD5E1" : "#64748B",
+            }}
+          >
+            {formatSecs(displaySecs)}
+          </Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+            {timestamp ? (
+              <Text
+                style={{
+                  fontSize: 10.5,
+                  color: isMine ? "#CBD5E1" : "#64748B",
+                }}
+              >
+                {timestamp}
+              </Text>
+            ) : null}
+            {isMine ? (
+              isRead ? (
+                <CheckCheck size={13} color="#38BDF8" />
+              ) : (
+                <Check size={13} color="#94A3B8" />
+              )
+            ) : null}
+            {onDelete ? (
+              <Pressable onPress={onDelete} hitSlop={6}>
+                <Trash2 size={12} color="#DC2626" />
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
+      ) : null}
+    </View>
+  );
 
   return (
     <View
-      className={`rounded-2xl p-3 gap-2 ${
-        isMine
-          ? "bg-white/15 border border-white/20"
-          : "bg-teal-50/90 border border-teal-200/80"
-      }`}
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        paddingHorizontal: 12,
+        paddingVertical: 10,
+        borderRadius: 16,
+        ...(isMine
+          ? {
+              backgroundColor: "#123B5D",
+              borderBottomRightRadius: 4,
+            }
+          : {
+              backgroundColor: "#FFFFFF",
+              borderWidth: 1,
+              borderColor: "#E2E8F0",
+              borderBottomLeftRadius: 4,
+            }),
+      }}
     >
-      <View className="flex-row items-center gap-2.5">
-        <Pressable
-          onPress={togglePlay}
-          className={`h-9 w-9 rounded-full items-center justify-center ${
-            isMine ? "bg-white/25" : "bg-[#0F8B8D]"
-          }`}
-        >
-          {status.playing ? (
-            <Pause size={15} color="#FFFFFF" />
-          ) : (
-            <Play size={15} color="#FFFFFF" />
-          )}
-        </Pressable>
-
-        <View className="flex-1 gap-1">
-          <View className="flex-row items-center gap-1 h-7 px-0.5">
-            {DEFAULT_WAVEFORM.map((h, i) => {
-              const barPct = (i / DEFAULT_WAVEFORM.length) * 100;
-              const isPlayed = barPct <= progressPct;
-              return (
-                <View
-                  key={i}
-                  style={{ height: `${Math.max(18, h)}%` }}
-                  className={`flex-1 rounded-full ${
-                    isMine
-                      ? isPlayed
-                        ? "bg-white"
-                        : "bg-white/40"
-                      : isPlayed
-                      ? "bg-[#0F8B8D]"
-                      : "bg-teal-200/80"
-                  }`}
-                />
-              );
-            })}
-          </View>
-
-          <View className="flex-row items-center justify-between px-0.5">
-            <Text
-              className={`text-[11px] font-bold ${
-                isMine ? "text-teal-100" : "text-[#0F8B8D]"
-              }`}
-            >
-              {formatSecs(currentTime)}{" "}
-              <Text className={isMine ? "text-white/60" : "text-slate-400"}>
-                / {formatSecs(totalDur)}
-              </Text>
-            </Text>
-
-            <View className="flex-row items-center gap-2">
-              <Pressable
-                onPress={toggleSpeed}
-                className={`px-1.5 py-0.5 rounded ${
-                  isMine ? "bg-white/20" : "bg-teal-100"
-                }`}
-              >
-                <Text
-                  className={`text-[10px] font-bold ${
-                    isMine ? "text-white" : "text-[#0F8B8D]"
-                  }`}
-                >
-                  {speed}x
-                </Text>
-              </Pressable>
-              {onDelete ? (
-                <Pressable
-                  onPress={onDelete}
-                  className="h-6 w-6 rounded-full bg-rose-50 items-center justify-center"
-                >
-                  <Trash2 size={12} color="#DC2626" />
-                </Pressable>
-              ) : null}
-            </View>
-          </View>
-        </View>
-      </View>
+      {isMine ? (
+        <>
+          {avatarBlock}
+          {playButton}
+          {waveformBlock}
+        </>
+      ) : (
+        <>
+          {playButton}
+          {waveformBlock}
+          {avatarBlock}
+        </>
+      )}
     </View>
   );
 }

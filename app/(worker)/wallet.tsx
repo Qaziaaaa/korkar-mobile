@@ -122,76 +122,13 @@ export default function WorkerWalletScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
       {/* Shared DashboardHeader */}
-      <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-2.5">
+      <View className="flex-row items-center px-4 py-2.5">
         <Pressable
           onPress={() => setDrawerOpen(true)}
           hitSlop={8}
           className="p-2 rounded-xl"
         >
           <Menu size={20} color="#334155" />
-        </Pressable>
-
-        <View
-          style={{
-            flexDirection: "row",
-            height: 36,
-            width: 148,
-            alignItems: "center",
-            borderRadius: 999,
-            backgroundColor: "#E2E8F0",
-            overflow: "hidden",
-          }}
-        >
-          <Pressable
-            onPress={() => void handleToggleOnline(false)}
-            style={{
-              flex: 1,
-              height: 36,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 999,
-              backgroundColor: !isOnline ? "#EF4444" : "transparent",
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: "800",
-                color: !isOnline ? "#FFFFFF" : "#64748B",
-              }}
-            >
-              Offline
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => void handleToggleOnline(true)}
-            style={{
-              flex: 1,
-              height: 36,
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 999,
-              backgroundColor: isOnline ? "#16A34A" : "transparent",
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: "800",
-                color: isOnline ? "#FFFFFF" : "#64748B",
-              }}
-            >
-              Online
-            </Text>
-          </Pressable>
-        </View>
-
-        <Pressable
-          onPress={() => router.push("/(worker)/settings")}
-          hitSlop={8}
-          className="p-2 rounded-xl"
-        >
-          <Settings size={20} color="#334155" />
         </Pressable>
       </View>
 

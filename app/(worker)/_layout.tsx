@@ -1,17 +1,52 @@
 import React, { useEffect, useState } from "react";
-import { Tabs, useRouter } from "expo-router";
+import { useQuery } from "@tanstack/react-query";
+import { Tabs, usePathname, useRouter } from "expo-router";
 import { Briefcase, LayoutGrid } from "lucide-react-native";
 import { ActivityIndicator, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { fetchMyWorkerJobs } from "@/features/worker/worker-api";
 import { getAccessToken, getStoredUser } from "@/lib/auth-storage";
 import { disconnectSocket, getSocket } from "@/lib/socket";
 
+const LIVE_JOURNEY_STATUSES = new Set([
+  "VISIT_IN_PROGRESS",
+  "EN_ROUTE",
+  "ARRIVED",
+  "VISIT_COMPLETED",
+  "INSPECTION_DONE",
+  "REPAIR_NEGOTIATING",
+  "REPAIR_APPROVED",
+  "REPAIR_DECLINED",
+  "IN_PROGRESS",
+]);
+
 export default function WorkerTabsLayout() {
   const router = useRouter();
+  const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const bottomPad = Math.max(insets.bottom, 8);
   const [authChecked, setAuthChecked] = useState(false);
   const [authorized, setAuthorized] = useState(false);
+
+  const { data: myJobs = [] } = useQuery({
+    queryKey: ["worker", "jobs", "my"],
+    queryFn: fetchMyWorkerJobs,
+    enabled: authorized,
+  });
+
+  useEffect(() => {
+    if (!authorized || myJobs.length === 0) return;
+    const isOnJobScreen = pathname.includes("/jobs/");
+    const isOnChat = pathname.includes("/chat");
+    if (isOnJobScreen || isOnChat) return;
+
+    const activeLiveJob = myJobs.find((j) =>
+      LIVE_JOURNEY_STATUSES.has((j.status || "").toUpperCase())
+    );
+    if (activeLiveJob) {
+      router.replace(`/(worker)/jobs/${activeLiveJob.id}`);
+    }
+  }, [authorized, myJobs, pathname, router]);
 
   useEffect(() => {
     const token = getAccessToken("WORKER");
@@ -42,6 +77,7 @@ export default function WorkerTabsLayout() {
 
   return (
     <Tabs
+      backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: "#0F8B8D",
