@@ -32,6 +32,7 @@ import { Button } from "@/components/ui/button";
 import {
   fetchWorkerJobDetail,
   resolveWorkerMediaUrl,
+  startWorkerVisit,
   submitWorkerOffer,
   withdrawWorkerOffer,
   type WorkerJobItem,
@@ -178,10 +179,11 @@ export function JobRequestModal({
       if (handledOutcomeRef.current) return;
       handledOutcomeRef.current = true;
       setAcceptedSuccess(true);
+      void startWorkerVisit(jobId, true).catch(() => {});
       setTimeout(() => {
         onCloseRef.current();
-        router.push(`/(worker)/jobs/${jobId}`);
-      }, 800);
+        router.replace(`/(worker)/jobs/${jobId}`);
+      }, 600);
     };
     const onDeclined = (payload: { jobId?: string }) => {
       if (payload?.jobId && payload.jobId !== jobId) return;
@@ -268,7 +270,7 @@ export function JobRequestModal({
         setActiveOffer(offer);
       } else {
         onClose();
-        router.push(`/(worker)/jobs/${job.id}`);
+        router.replace("/(worker)/jobs");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to submit offer");

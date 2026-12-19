@@ -738,7 +738,12 @@ export async function fetchWorkerConversations(): Promise<WorkerConversation[]> 
   return unwrapRows<WorkerConversation>(res);
 }
 
-export async function fetchWorkerChatMessages(conversationOrJobId: string, page = 1, limit = 40): Promise<WorkerChatMessage[]> {
+export async function fetchWorkerChatMessages(
+  conversationOrJobId: string,
+  page = 1,
+  limit = 40,
+  isJobId = false
+): Promise<WorkerChatMessage[]> {
   const normalizeRows = (res: unknown): WorkerChatMessage[] =>
     unwrapRows<WorkerChatMessage & { text?: string }>(res)
       .map((m) => ({
@@ -746,6 +751,11 @@ export async function fetchWorkerChatMessages(conversationOrJobId: string, page 
         content: m.content ?? m.text,
       }))
       .reverse();
+
+  if (isJobId) {
+    const res = await http.get<unknown>(`/chat/${conversationOrJobId}`, WORKER_OPT);
+    return normalizeRows(res);
+  }
 
   try {
     const res = await http.get<unknown>(
@@ -761,12 +771,31 @@ export async function fetchWorkerChatMessages(conversationOrJobId: string, page 
 
 export async function sendWorkerChatMessage(
   conversationOrJobId: string,
-  payload: { text?: string; content?: string; imageUrl?: string; imageKey?: string; messageType?: string }
-): Promise<WorkerChatMessage> {
+  payload: {
+    text?: string;
+    content?: string;
+    imageUrl?: string;
+    imageKey?: string;
+    messageType?: string;
+    isJobId?: boolean;
+  }
+): Promise<WorkerChatMessage & { conversationId?: string }> {
   const body: Record<string, unknown> = {};
   const textVal = (payload.text ?? payload.content)?.trim();
   if (textVal) body.text = textVal;
   if (payload.imageKey) body.imageKey = payload.imageKey;
   if (payload.imageUrl && !payload.imageKey) body.imageUrl = payload.imageUrl;
-  return http.post<WorkerChatMessage>(`/chat/${conversationOrJobId}/messages`, body, WORKER_OPT);
+
+  if (payload.isJobId) {
+    return http.post<WorkerChatMessage & { conversationId?: string }>(
+      "/chat/send",
+      { jobId: conversationOrJobId, ...body },
+      WORKER_OPT
+    );
+  }
+  return http.post<WorkerChatMessage & { conversationId?: string }>(
+    `/chat/${conversationOrJobId}/messages`,
+    body,
+    WORKER_OPT
+  );
 }

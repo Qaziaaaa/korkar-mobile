@@ -151,15 +151,14 @@ export default function WorkerSignInScreen() {
                 alignItems: "center",
                 borderRadius: 999,
                 backgroundColor: "#E2E8F0",
-                padding: 4,
+                overflow: "hidden",
               }}
             >
               <View
                 style={{
                   flex: 1,
-                  borderRadius: 999,
                   backgroundColor: "#0F766E",
-                  paddingVertical: 7,
+                  paddingVertical: 9,
                   alignItems: "center",
                 }}
               >
@@ -171,8 +170,7 @@ export default function WorkerSignInScreen() {
                 onPress={() => router.replace("/(auth)/worker/sign-up")}
                 style={{
                   flex: 1,
-                  borderRadius: 999,
-                  paddingVertical: 7,
+                  paddingVertical: 9,
                   alignItems: "center",
                 }}
               >

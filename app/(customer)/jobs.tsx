@@ -306,14 +306,12 @@ export default function CustomerMyBookingsScreen() {
 
       {/* 3 Segmented Tabs Bar */}
       <View className="px-4 pt-1 pb-3 gap-3">
-        <View className="bg-slate-100 p-1 rounded-2xl flex-row items-center gap-1 border border-slate-200/80">
+        <View className="bg-slate-100 rounded-2xl flex-row items-center border border-slate-200/80 overflow-hidden">
           {/* Tab 1: Scheduled */}
           <Pressable
             onPress={() => setSelectedFilter("scheduled")}
-            className={`flex-1 py-2 px-2 rounded-xl flex-row items-center justify-center gap-1.5 ${
-              selectedFilter === "scheduled"
-                ? "bg-white border border-slate-200/60"
-                : ""
+            className={`flex-1 py-2.5 px-2 flex-row items-center justify-center gap-1.5 ${
+              selectedFilter === "scheduled" ? "bg-white" : ""
             }`}
           >
             <Clock
@@ -347,10 +345,8 @@ export default function CustomerMyBookingsScreen() {
           {/* Tab 2: Offers */}
           <Pressable
             onPress={() => setSelectedFilter("offers")}
-            className={`flex-1 py-2 px-2 rounded-xl flex-row items-center justify-center gap-1.5 ${
-              selectedFilter === "offers"
-                ? "bg-white border border-slate-200/60"
-                : ""
+            className={`flex-1 py-2.5 px-2 flex-row items-center justify-center gap-1.5 ${
+              selectedFilter === "offers" ? "bg-white" : ""
             }`}
           >
             <Tag
@@ -382,10 +378,8 @@ export default function CustomerMyBookingsScreen() {
           {/* Tab 3: Completed */}
           <Pressable
             onPress={() => setSelectedFilter("completed")}
-            className={`flex-1 py-2 px-2 rounded-xl flex-row items-center justify-center gap-1.5 ${
-              selectedFilter === "completed"
-                ? "bg-white border border-slate-200/60"
-                : ""
+            className={`flex-1 py-2.5 px-2 flex-row items-center justify-center gap-1.5 ${
+              selectedFilter === "completed" ? "bg-white" : ""
             }`}
           >
             <CheckCircle2

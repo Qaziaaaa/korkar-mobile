@@ -10,17 +10,18 @@ import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ArrowLeft,
+  Camera,
   Check,
   CheckCheck,
-  Image as ImageIcon,
   Menu,
   MessageSquare,
   Mic,
+  Paperclip,
   Phone,
   Search,
   Send,
   ShieldCheck,
-  Square,
+  Sparkles,
   Trash2,
   Wrench,
   X,
@@ -204,6 +205,7 @@ export default function CustomerChatScreen() {
   const flatListRef = useRef<FlatList<MessageRow>>(null);
   const voiceStartRef = useRef<number>(0);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastTypingEmitRef = useRef<number>(0);
   const recTickRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -316,6 +318,19 @@ export default function CustomerChatScreen() {
     enabled: Boolean(selectedTarget?.id),
   });
 
+  const invertedMessages = useMemo(() => {
+    const seen = new Set<string>();
+    const unique: MessageRow[] = [];
+    for (const m of messages as MessageRow[]) {
+      if (m.id) {
+        if (seen.has(m.id)) continue;
+        seen.add(m.id);
+      }
+      unique.push(m);
+    }
+    return unique.reverse();
+  }, [messages]);
+
   // Global list-view Socket.IO listener for live unread/lastMessage updates
   useEffect(() => {
     if (!isSignedIn) return;
@@ -340,13 +355,35 @@ export default function CustomerChatScreen() {
     socket.emit(CHAT_EVENT.join, { conversationId: convId });
     void markChatRead(convId).catch(() => {});
 
-    const onMessage = () => {
-      void markChatRead(convId).catch(() => {});
-      void queryClient.invalidateQueries({
-        queryKey: ["customer", "messages", convId],
-      });
+    const onMessage = (payload?: {
+      conversationId?: string;
+      jobId?: string;
+      message?: MessageRow;
+    }) => {
       void queryClient.invalidateQueries({
         queryKey: ["customer", "conversations"],
+      });
+      if (
+        payload?.conversationId &&
+        payload.conversationId !== convId &&
+        payload.jobId !== jobId
+      ) {
+        return;
+      }
+      void markChatRead(convId).catch(() => {});
+      if (payload?.message?.id) {
+        const incoming = payload.message;
+        queryClient.setQueryData<MessageRow[]>(
+          ["customer", "messages", convId, msgLimit],
+          (old = []) => {
+            if (old.some((m) => m.id === incoming.id)) return old;
+            return [...old, incoming];
+          }
+        );
+        return;
+      }
+      void queryClient.invalidateQueries({
+        queryKey: ["customer", "messages", convId],
       });
     };
     const onTyping = (payload?: {
@@ -397,7 +434,7 @@ export default function CustomerChatScreen() {
       socket.off(CHAT_EVENT.stopTyping, onStopTyping);
       socket.off("chat:read", onRead);
     };
-  }, [selectedTarget?.id, selectedTarget?.jobId, user?.id, queryClient]);
+  }, [selectedTarget?.id, selectedTarget?.jobId, user?.id, msgLimit, queryClient]);
 
   useEffect(() => {
     return () => {
@@ -423,9 +460,30 @@ export default function CustomerChatScreen() {
 
   const handleSend = async (overrideText?: string) => {
     const rawText = (overrideText ?? draft).trim();
-    if (!selectedTarget || !rawText || sending) return;
+    if (!selectedTarget || !rawText) return;
     if (!overrideText) setDraft("");
-    setSending(true);
+
+    const activeCacheKey = [
+      "customer",
+      "messages",
+      selectedTarget.id,
+      msgLimit,
+    ];
+    const tempId = `opt-${Date.now()}`;
+    const optimisticRow: MessageRow = {
+      id: tempId,
+      senderId: user?.id,
+      text: rawText,
+      content: rawText,
+      createdAt: new Date().toISOString(),
+      isRead: false,
+    };
+    queryClient.setQueryData<MessageRow[]>(activeCacheKey, (old = []) => [
+      ...(Array.isArray(old) ? old : []),
+      optimisticRow,
+    ]);
+    flatListRef.current?.scrollToOffset({ offset: 0, animated: true });
+
     try {
       const socket = getSocket("CUSTOMER");
       if (selectedTarget.id) {
@@ -433,8 +491,70 @@ export default function CustomerChatScreen() {
           conversationId: selectedTarget.id,
         });
       }
-      await sendChatMessage(selectedTarget.id, {
+      const sent = (await sendChatMessage(selectedTarget.id, {
         text: rawText,
+        jobId: selectedTarget.jobId,
+      })) as Partial<MessageRow> & { conversationId?: string };
+      const activeConvId = await bindConversationAfterSend(selectedTarget);
+      const resolvedRow: MessageRow = {
+        ...optimisticRow,
+        ...sent,
+        text: sent?.text ?? sent?.content ?? rawText,
+        content: sent?.content ?? sent?.text ?? rawText,
+      };
+      const mergeResolved = (list: MessageRow[]) => {
+        const alreadyFromSocket =
+          resolvedRow.id &&
+          resolvedRow.id !== tempId &&
+          list.some((m) => m.id === resolvedRow.id);
+        if (alreadyFromSocket) {
+          return list
+            .filter((m) => m.id !== tempId)
+            .map((m) => (m.id === resolvedRow.id ? { ...m, ...resolvedRow } : m));
+        }
+        return list.map((m) => (m.id === tempId ? resolvedRow : m));
+      };
+      if (!selectedTarget.id && activeConvId) {
+        const currentList =
+          queryClient.getQueryData<MessageRow[]>(activeCacheKey) || [optimisticRow];
+        queryClient.setQueryData<MessageRow[]>(
+          ["customer", "messages", activeConvId, msgLimit],
+          mergeResolved(currentList)
+        );
+      } else {
+        queryClient.setQueryData<MessageRow[]>(activeCacheKey, (old = []) =>
+          mergeResolved(old)
+        );
+      }
+      void queryClient.invalidateQueries({
+        queryKey: ["customer", "conversations"],
+      });
+    } catch (err) {
+      queryClient.setQueryData<unknown[]>(activeCacheKey, (old = []) =>
+        Array.isArray(old)
+          ? old.filter((m) => (m as { id?: string })?.id !== tempId)
+          : []
+      );
+      if (!overrideText) setDraft(rawText);
+      Alert.alert(
+        "Message Not Sent",
+        err instanceof Error ? err.message : "Could not send message."
+      );
+    }
+  };
+
+  const sendImageUri = async (uri: string) => {
+    if (!selectedTarget || sending) return;
+    setSending(true);
+    try {
+      const imageKey = await uploadChatImage(uri);
+      if (!imageKey) {
+        Alert.alert("Upload Failed", "Could not upload image.");
+        return;
+      }
+      await sendChatMessage(selectedTarget.id, {
+        text: "",
+        imageKey,
         jobId: selectedTarget.jobId,
       });
       const activeConvId = await bindConversationAfterSend(selectedTarget);
@@ -447,10 +567,9 @@ export default function CustomerChatScreen() {
         queryKey: ["customer", "conversations"],
       });
     } catch (err) {
-      if (!overrideText) setDraft(rawText);
       Alert.alert(
-        "Message Not Sent",
-        err instanceof Error ? err.message : "Could not send message."
+        "Send Failed",
+        err instanceof Error ? err.message : "Could not send image."
       );
     } finally {
       setSending(false);
@@ -472,35 +591,26 @@ export default function CustomerChatScreen() {
       quality: 0.75,
     });
     if (!res.canceled && res.assets[0]) {
-      setSending(true);
-      try {
-        const imageKey = await uploadChatImage(res.assets[0].uri);
-        if (!imageKey) {
-          Alert.alert("Upload Failed", "Could not upload image.");
-          return;
-        }
-        await sendChatMessage(selectedTarget.id, {
-          text: "",
-          imageKey,
-          jobId: selectedTarget.jobId,
-        });
-        const activeConvId = await bindConversationAfterSend(selectedTarget);
-        if (activeConvId) {
-          await queryClient.invalidateQueries({
-            queryKey: ["customer", "messages", activeConvId],
-          });
-        }
-        void queryClient.invalidateQueries({
-          queryKey: ["customer", "conversations"],
-        });
-      } catch (err) {
-        Alert.alert(
-          "Send Failed",
-          err instanceof Error ? err.message : "Could not send image."
-        );
-      } finally {
-        setSending(false);
-      }
+      await sendImageUri(res.assets[0].uri);
+    }
+  };
+
+  const handleTakePhoto = async () => {
+    if (!selectedTarget || sending) return;
+    const perm = await ImagePicker.requestCameraPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(
+        "Permission Required",
+        "Allow camera access to take photos."
+      );
+      return;
+    }
+    const res = await ImagePicker.launchCameraAsync({
+      mediaTypes: ["images"],
+      quality: 0.75,
+    });
+    if (!res.canceled && res.assets[0]) {
+      await sendImageUri(res.assets[0].uri);
     }
   };
 
@@ -604,47 +714,44 @@ export default function CustomerChatScreen() {
     const shortOrder = selectedTarget.jobId.slice(-6).toUpperCase();
     return (
       <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
-        {/* Thread Header */}
-        <View className="border-b border-slate-200 bg-white px-4 py-3 gap-2">
-          <View className="flex-row items-center justify-between gap-2">
+        {/* Thread Header (100% Web Parity) */}
+        <View className="border-b border-slate-200 bg-white">
+          <View className="flex-row items-center justify-between gap-2 px-4 py-3">
             <View className="flex-row items-center gap-2.5 flex-1">
               <Pressable
                 onPress={() => {
                   setSelectedTarget(null);
                   setIsOtherTyping(false);
                 }}
-                className="h-9 w-9 items-center justify-center rounded-full bg-slate-100"
+                hitSlop={8}
+                className="p-1"
               >
-                <ArrowLeft size={18} color="#123B5D" />
+                <ArrowLeft size={20} color="#334155" />
               </Pressable>
               <View className="relative">
                 <Avatar
                   uri={selectedTarget.technicianAvatar}
                   name={selectedTarget.technicianName}
-                  size={38}
+                  size={40}
                 />
                 <View className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 border-2 border-white" />
               </View>
               <View className="flex-1">
-                <View className="flex-row items-center gap-1.5">
-                  <Text
-                    className="text-sm font-extrabold text-[#123B5D]"
-                    numberOfLines={1}
-                  >
-                    {selectedTarget.technicianName}
-                  </Text>
-                  <View className="px-1.5 py-0.5 rounded-full bg-emerald-50">
-                    <Text className="text-[9px] font-bold text-emerald-700">
-                      Online
-                    </Text>
-                  </View>
-                </View>
                 <Text
-                  className="text-[11px] font-medium text-slate-500"
+                  className="text-sm font-extrabold text-[#0F172A]"
                   numberOfLines={1}
                 >
-                  Order #{shortOrder}
+                  {selectedTarget.technicianName}
                 </Text>
+                <View className="flex-row items-center gap-1 mt-0.5">
+                  <ShieldCheck size={12} color="#0F8B8D" />
+                  <Text
+                    className="text-[11px] font-medium text-slate-500 flex-1"
+                    numberOfLines={1}
+                  >
+                    Verified Technician · Order #{shortOrder}
+                  </Text>
+                </View>
               </View>
             </View>
 
@@ -654,27 +761,25 @@ export default function CustomerChatScreen() {
                   onPress={() =>
                     Linking.openURL(`tel:${selectedTarget.technicianPhone}`)
                   }
-                  className="h-9 w-9 items-center justify-center rounded-full bg-[#0F766E]/10"
+                  className="h-9 w-9 items-center justify-center rounded-full bg-[#ECFDF5] border border-[#BBF7D0]"
                 >
-                  <Phone size={16} color="#0F766E" />
+                  <Phone size={16} color="#16A34A" />
                 </Pressable>
               ) : null}
             </View>
           </View>
 
           {/* Secondary Job Info Sub-Bar */}
-          <View className="flex-row items-center justify-between bg-teal-50/70 border border-teal-100 rounded-xl px-3 py-1.5">
-            <View className="flex-row items-center gap-1.5 flex-1 pr-2">
-              <Wrench size={12} color="#0F766E" />
-              <Text
-                className="text-[11px] font-bold text-[#123B5D] flex-1"
-                numberOfLines={1}
-              >
-                {selectedTarget.jobTitle}
-              </Text>
-            </View>
-            <View className={`px-2 py-0.5 rounded-full ${pill.bg}`}>
-              <Text className={`text-[10px] font-bold ${pill.text}`}>
+          <View className="flex-row items-center justify-between bg-[#F0FDFA] border-t border-[#CCFBF1] px-4 py-2 gap-2">
+            <Text
+              className="text-xs font-bold text-[#0F8B8D] flex-1"
+              numberOfLines={1}
+            >
+              {selectedTarget.jobTitle}
+            </Text>
+            <View className={`flex-row items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-amber-200 ${pill.bg}`}>
+              <View className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+              <Text className={`text-[10.5px] font-bold ${pill.text}`}>
                 {pill.label}
               </Text>
             </View>
@@ -685,35 +790,35 @@ export default function CustomerChatScreen() {
           className="flex-1"
           behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
-          <FlatList
-            ref={flatListRef}
-            data={messages as MessageRow[]}
-            keyExtractor={(item) => item.id}
-            contentContainerClassName="p-4 gap-2.5"
-            onContentSizeChange={() =>
-              flatListRef.current?.scrollToEnd({ animated: true })
-            }
-            ListHeaderComponent={
-              messages.length >= msgLimit ? (
-                <Pressable
-                  onPress={() => setMsgLimit((prev) => prev + 50)}
-                  className="self-center px-3 py-1.5 rounded-full bg-white border border-slate-200 mb-2"
-                >
-                  <Text className="text-[11px] font-bold text-[#0F8B8D]">
-                    Load older messages
-                  </Text>
-                </Pressable>
-              ) : undefined
-            }
-            ListEmptyComponent={
-              <View className="items-center justify-center py-16">
-                <MessageSquare size={28} color="#CBD5E1" />
-                <Text className="mt-2 text-xs font-semibold text-slate-400">
-                  Start the conversation with {selectedTarget.technicianName}
-                </Text>
-              </View>
-            }
-            renderItem={({ item }) => {
+          {invertedMessages.length === 0 ? (
+            <View className="flex-1 items-center justify-center py-16">
+              <MessageSquare size={28} color="#CBD5E1" />
+              <Text className="mt-2 text-xs font-semibold text-slate-400">
+                Start the conversation with {selectedTarget.technicianName}
+              </Text>
+            </View>
+          ) : (
+            <FlatList
+              ref={flatListRef}
+              data={invertedMessages}
+              inverted
+              keyboardShouldPersistTaps="handled"
+              removeClippedSubviews={false}
+              keyExtractor={(item, idx) => item.id || String(idx)}
+              contentContainerClassName="p-4 gap-2.5"
+              ListFooterComponent={
+                messages.length >= msgLimit ? (
+                  <Pressable
+                    onPress={() => setMsgLimit((prev) => prev + 50)}
+                    className="self-center px-3 py-1.5 rounded-full bg-white border border-slate-200 mb-2"
+                  >
+                    <Text className="text-[11px] font-bold text-[#0F8B8D]">
+                      Load older messages
+                    </Text>
+                  </Pressable>
+                ) : undefined
+              }
+              renderItem={({ item }) => {
               const isMine = item.senderId === user?.id;
               const body = item.text || item.content || "";
               const voiceData = parseVoicePayload(body);
@@ -722,6 +827,33 @@ export default function CustomerChatScreen() {
                 Boolean(body.trim()) &&
                 !voiceData &&
                 body.trim() !== "[Photo]";
+              const timeLabel = formatTime(item.createdAt);
+
+              if (voiceData && !resolvedImg) {
+                return (
+                  <View
+                    className={`max-w-[84%] ${isMine ? "self-end" : "self-start"}`}
+                  >
+                    <VoiceNotePlayer
+                      uri={voiceData.audioUrl}
+                      durationSeconds={voiceData.durationSeconds}
+                      isMine={isMine}
+                      avatarUri={
+                        isMine
+                          ? resolveMediaUrl(user?.avatarUrl)
+                          : selectedTarget.technicianAvatar
+                      }
+                      avatarName={
+                        isMine
+                          ? user?.name || "Me"
+                          : selectedTarget.technicianName || "Technician"
+                      }
+                      timestamp={timeLabel}
+                      isRead={Boolean(item.isRead)}
+                    />
+                  </View>
+                );
+              }
 
               return (
                 <View
@@ -743,6 +875,7 @@ export default function CustomerChatScreen() {
                       uri={voiceData.audioUrl}
                       durationSeconds={voiceData.durationSeconds}
                       isMine={isMine}
+                      showMeta={false}
                     />
                   ) : showText ? (
                     <Text
@@ -759,7 +892,7 @@ export default function CustomerChatScreen() {
                         isMine ? "text-slate-300" : "text-slate-400"
                       }`}
                     >
-                      {formatTime(item.createdAt)}
+                      {timeLabel}
                     </Text>
                     {isMine ? (
                       item.isRead ? (
@@ -772,7 +905,8 @@ export default function CustomerChatScreen() {
                 </View>
               );
             }}
-          />
+            />
+          )}
 
           {isOtherTyping ? (
             <View className="px-4 pb-1.5 flex-row items-center gap-1.5">
@@ -789,21 +923,27 @@ export default function CustomerChatScreen() {
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
-              className="max-h-10 bg-white border-t border-slate-100"
+              className="max-h-11 bg-white border-t border-slate-100"
               contentContainerStyle={{
                 paddingHorizontal: 12,
-                paddingVertical: 6,
-                gap: 6,
+                paddingVertical: 7,
+                gap: 8,
                 alignItems: "center",
               }}
             >
+              <View className="flex-row items-center gap-1">
+                <Sparkles size={13} color="#0F8B8D" />
+                <Text className="text-[11.5px] font-bold text-[#0F8B8D]">
+                  Quick Reply:
+                </Text>
+              </View>
               {QUICK_REPLIES.map((qr) => (
                 <Pressable
                   key={qr}
                   onPress={() => void handleSend(qr)}
-                  className="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200"
+                  className="px-3 py-1.5 rounded-full bg-white border border-slate-200"
                 >
-                  <Text className="text-[11px] font-semibold text-[#123B5D]">
+                  <Text className="text-[11.5px] font-medium text-slate-700">
                     {qr}
                   </Text>
                 </Pressable>
@@ -813,87 +953,113 @@ export default function CustomerChatScreen() {
 
           {/* Input Bar / Recording Bar */}
           {isRecordingVoice ? (
-            <View className="flex-row items-center justify-between gap-2 border-t border-red-200 bg-rose-50 px-3 py-2.5">
-              <View className="flex-row items-center gap-2">
-                <View className="h-2.5 w-2.5 rounded-full bg-red-600" />
-                <Text className="text-xs font-bold text-red-700">
-                  Recording {formatSecs(recElapsed)}
-                </Text>
-              </View>
-              <View className="flex-row items-center gap-2">
+            <View className="flex-row items-center gap-2 bg-[#F8FAFC] border-t border-slate-200 px-2.5 py-2">
+              <View className="flex-1 flex-row items-center justify-between bg-white rounded-[26px] border border-slate-200 px-3.5 h-[46px]">
+                <View className="flex-row items-center gap-2">
+                  <View className="h-2.5 w-2.5 rounded-full bg-red-500" />
+                  <Text className="text-sm font-bold text-[#0F172A]">
+                    {formatSecs(recElapsed)}
+                  </Text>
+                  <Text className="text-xs text-slate-500">
+                    Recording voice...
+                  </Text>
+                </View>
                 <Pressable
                   onPress={handleDiscardVoice}
-                  className="flex-row items-center gap-1 px-3 py-2 rounded-xl bg-white border border-red-200"
+                  hitSlop={8}
+                  className="h-8 w-8 items-center justify-center"
                 >
-                  <Trash2 size={13} color="#DC2626" />
-                  <Text className="text-xs font-bold text-red-600">Discard</Text>
-                </Pressable>
-                <Pressable
-                  onPress={handleToggleVoice}
-                  className="flex-row items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600"
-                >
-                  <Square size={12} color="#FFFFFF" />
-                  <Text className="text-xs font-bold text-white">Send Voice</Text>
+                  <Trash2 size={18} color="#DC2626" />
                 </Pressable>
               </View>
-            </View>
-          ) : (
-            <View className="flex-row items-center gap-2 border-t border-slate-200 bg-white px-3 py-2.5">
-              <Pressable
-                onPress={handlePickImage}
-                disabled={sending}
-                className="h-10 w-10 items-center justify-center rounded-full bg-slate-100"
-              >
-                <ImageIcon size={18} color="#0F8B8D" />
-              </Pressable>
               <Pressable
                 onPress={handleToggleVoice}
-                disabled={sending}
-                className="h-10 w-10 items-center justify-center rounded-full bg-slate-100"
+                style={{
+                  height: 46,
+                  width: 46,
+                  borderRadius: 999,
+                  backgroundColor: "#0F8B8D",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
-                <Mic size={18} color="#0F8B8D" />
+                <Send size={19} color="#FFFFFF" />
               </Pressable>
-              <TextInput
-                value={draft}
-                onChangeText={(t) => {
-                  setDraft(t);
-                  if (selectedTarget?.id) {
-                    const socket = getSocket("CUSTOMER");
-                    if (t.trim()) {
-                      socket.emit(CHAT_EVENT.typing, {
-                        conversationId: selectedTarget.id,
-                      });
-                      if (typingTimerRef.current)
-                        clearTimeout(typingTimerRef.current);
-                      typingTimerRef.current = setTimeout(() => {
+            </View>
+          ) : (
+            <View className="flex-row items-end gap-2 bg-[#F8FAFC] border-t border-slate-200 px-2.5 py-2">
+              <View className="flex-1 flex-row items-end bg-white rounded-[26px] border border-slate-200 px-3.5 py-1 min-h-[46px]">
+                <TextInput
+                  value={draft}
+                  onChangeText={(t) => {
+                    setDraft(t);
+                    if (selectedTarget?.id) {
+                      const socket = getSocket("CUSTOMER");
+                      if (t.trim()) {
+                        const now = Date.now();
+                        if (now - lastTypingEmitRef.current > 1500) {
+                          lastTypingEmitRef.current = now;
+                          socket.emit(CHAT_EVENT.typing, {
+                            conversationId: selectedTarget.id,
+                          });
+                        }
+                        if (typingTimerRef.current)
+                          clearTimeout(typingTimerRef.current);
+                        typingTimerRef.current = setTimeout(() => {
+                          socket.emit(CHAT_EVENT.stopTyping, {
+                            conversationId: selectedTarget.id,
+                          });
+                        }, 2500);
+                      } else {
+                        if (typingTimerRef.current)
+                          clearTimeout(typingTimerRef.current);
                         socket.emit(CHAT_EVENT.stopTyping, {
                           conversationId: selectedTarget.id,
                         });
-                      }, 2500);
-                    } else {
-                      if (typingTimerRef.current)
-                        clearTimeout(typingTimerRef.current);
-                      socket.emit(CHAT_EVENT.stopTyping, {
-                        conversationId: selectedTarget.id,
-                      });
+                      }
                     }
-                  }
-                }}
-                placeholder="Type a message..."
-                placeholderTextColor="#94A3B8"
-                className="h-10 flex-1 rounded-full border border-slate-200 bg-[#F8FAFC] px-4 text-sm text-[#123B5D]"
-              />
-              <Pressable
-                disabled={!draft.trim() || sending}
-                onPress={() => void handleSend()}
-                className={`h-10 w-10 items-center justify-center rounded-full ${
-                  draft.trim() && !sending ? "bg-[#0F8B8D]" : "bg-slate-200"
-                }`}
-              >
-                <Send
-                  size={17}
-                  color={draft.trim() && !sending ? "#FFFFFF" : "#94A3B8"}
+                  }}
+                  placeholder="Message"
+                  placeholderTextColor="#94A3B8"
+                  multiline
+                  className="flex-1 max-h-[110px] px-1.5 py-1.5 text-[15px] text-[#0F172A]"
                 />
+                <Pressable
+                  onPress={handlePickImage}
+                  disabled={sending}
+                  hitSlop={6}
+                  className="h-9 w-8 items-center justify-center"
+                >
+                  <Paperclip size={20} color="#64748B" />
+                </Pressable>
+                <Pressable
+                  onPress={handleTakePhoto}
+                  disabled={sending}
+                  hitSlop={6}
+                  className="h-9 w-8 items-center justify-center"
+                >
+                  <Camera size={20} color="#64748B" />
+                </Pressable>
+              </View>
+              <Pressable
+                onPress={() =>
+                  draft.trim() ? void handleSend() : void handleToggleVoice()
+                }
+                disabled={!draft.trim() && sending}
+                style={{
+                  height: 46,
+                  width: 46,
+                  borderRadius: 999,
+                  backgroundColor: "#0F8B8D",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {draft.trim() ? (
+                  <Send size={19} color="#FFFFFF" />
+                ) : (
+                  <Mic size={20} color="#FFFFFF" />
+                )}
               </Pressable>
             </View>
           )}
