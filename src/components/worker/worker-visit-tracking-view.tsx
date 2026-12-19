@@ -20,6 +20,7 @@ import {
   Modal,
   Pressable,
   Text,
+  TextInput,
   View,
 } from "react-native";
 import MapView, { Marker, Polyline } from "react-native-maps";
@@ -78,6 +79,7 @@ export function WorkerVisitTrackingView({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
+  const [cancelError, setCancelError] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
 
   // Real-time GPS tracking every 5 seconds
@@ -197,14 +199,20 @@ export function WorkerVisitTrackingView({
   };
 
   const handleConfirmCancel = async () => {
-    if (!cancelReason.trim()) return;
+    const trimmed = cancelReason.trim();
+    if (!trimmed) {
+      setCancelError("Please select a quick reason or enter why you need to cancel.");
+      return;
+    }
+    setCancelError(null);
     setCancelling(true);
     try {
-      await cancelWorkerJob(job.id, cancelReason.trim());
+      await cancelWorkerJob(job.id, trimmed);
       setCancelOpen(false);
+      setCancelReason("");
       onCancelled();
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Failed to cancel visit");
+      setCancelError(err instanceof Error ? err.message : "Failed to cancel visit");
     } finally {
       setCancelling(false);
     }
@@ -673,10 +681,12 @@ export function WorkerVisitTrackingView({
       <Modal
         visible={cancelOpen}
         transparent
+        statusBarTranslucent
         animationType="fade"
         onRequestClose={() => setCancelOpen(false)}
       >
-        <View
+        <Pressable
+          onPress={() => setCancelOpen(false)}
           style={{
             flex: 1,
             alignItems: "center",
@@ -685,49 +695,218 @@ export function WorkerVisitTrackingView({
             padding: 20,
           }}
         >
-          <View
+          <Pressable
+            onPress={(e) => e.stopPropagation()}
             style={{
               width: "100%",
-              maxWidth: 380,
-              borderRadius: 20,
+              maxWidth: 370,
+              borderRadius: 24,
+              borderWidth: 1,
+              borderColor: "#E2E8F0",
               backgroundColor: "#FFFFFF",
               padding: 20,
-              gap: 12,
+              gap: 14,
+              shadowColor: "#0F172A",
+              shadowOffset: { width: 0, height: 12 },
+              shadowOpacity: 0.22,
+              shadowRadius: 24,
+              elevation: 14,
             }}
           >
-            <View className="flex-row items-center justify-between">
-              <Text style={{ fontSize: 16, fontWeight: "800", color: "#0F172A" }}>
-                Cancel Visit
-              </Text>
-              <Pressable onPress={() => setCancelOpen(false)}>
-                <X size={18} color="#64748B" />
+            {/* Header */}
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "flex-start",
+                justifyContent: "space-between",
+                gap: 10,
+              }}
+            >
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+                <View
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 12,
+                    backgroundColor: "#FEF2F2",
+                    borderWidth: 1,
+                    borderColor: "#FECACA",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <AlertTriangle size={19} color="#DC2626" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 16, fontWeight: "800", color: "#123B5D" }}>
+                    Cancel Visit
+                  </Text>
+                  <Text style={{ fontSize: 11.5, color: "#64748B", marginTop: 1 }}>
+                    Customer will be notified immediately.
+                  </Text>
+                </View>
+              </View>
+              <Pressable
+                onPress={() => setCancelOpen(false)}
+                hitSlop={8}
+                style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: 999,
+                  backgroundColor: "#F1F5F9",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <X size={16} color="#64748B" />
               </Pressable>
             </View>
-            <Input
-              label="Reason for cancellation"
-              placeholder="Explain why you need to cancel"
-              value={cancelReason}
-              onChangeText={setCancelReason}
-            />
-            <View className="flex-row gap-2 pt-1">
-              <Button
-                variant="outline"
-                className="flex-1"
-                onPress={() => setCancelOpen(false)}
-              >
-                Keep Visit
-              </Button>
-              <Button
-                variant="destructive"
-                className="flex-1"
-                loading={cancelling}
-                onPress={() => void handleConfirmCancel()}
-              >
-                Confirm Cancel
-              </Button>
+
+            {/* Quick Reason Chips */}
+            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 6 }}>
+              {[
+                "Traffic / Vehicle issue",
+                "Customer unreachable",
+                "Personal emergency",
+                "Wrong address",
+              ].map((chip) => {
+                const selected = cancelReason === chip;
+                return (
+                  <Pressable
+                    key={chip}
+                    onPress={() => {
+                      setCancelReason(chip);
+                      setCancelError(null);
+                    }}
+                    style={{
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: selected ? "#0F766E" : "#E2E8F0",
+                      backgroundColor: selected ? "#E6F4F1" : "#F8FAFC",
+                      paddingHorizontal: 10,
+                      paddingVertical: 5,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 11,
+                        fontWeight: selected ? "700" : "600",
+                        color: selected ? "#0F766E" : "#475569",
+                      }}
+                    >
+                      {chip}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </View>
-          </View>
-        </View>
+
+            {/* Reason Input */}
+            <View style={{ gap: 6 }}>
+              <Text
+                style={{
+                  fontSize: 11.5,
+                  fontWeight: "700",
+                  color: "#123B5D",
+                  marginLeft: 2,
+                }}
+              >
+                Reason for cancellation
+              </Text>
+              <TextInput
+                placeholder="Explain why you need to cancel..."
+                placeholderTextColor="#94A3B8"
+                value={cancelReason}
+                onChangeText={(val) => {
+                  setCancelReason(val);
+                  if (cancelError) setCancelError(null);
+                }}
+                multiline
+                style={{
+                  minHeight: 74,
+                  borderRadius: 14,
+                  borderWidth: 1,
+                  borderColor: "#E2E8F0",
+                  backgroundColor: "#F8FAFC",
+                  paddingHorizontal: 12,
+                  paddingVertical: 10,
+                  fontSize: 13,
+                  color: "#0F172A",
+                  textAlignVertical: "top",
+                }}
+              />
+            </View>
+
+            {cancelError ? (
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  borderRadius: 10,
+                  borderWidth: 1,
+                  borderColor: "#FECACA",
+                  backgroundColor: "#FEF2F2",
+                  paddingHorizontal: 10,
+                  paddingVertical: 8,
+                }}
+              >
+                <AlertTriangle size={14} color="#DC2626" />
+                <Text style={{ flex: 1, fontSize: 11.5, fontWeight: "600", color: "#DC2626" }}>
+                  {cancelError}
+                </Text>
+              </View>
+            ) : null}
+
+            {/* Pill Actions */}
+            <View style={{ flexDirection: "row", gap: 10, paddingTop: 2 }}>
+              <Pressable
+                onPress={() => setCancelOpen(false)}
+                style={{
+                  flex: 1,
+                  height: 46,
+                  borderRadius: 999,
+                  borderWidth: 1,
+                  borderColor: "#E2E8F0",
+                  backgroundColor: "#FFFFFF",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#123B5D" }}>
+                  Keep Visit
+                </Text>
+              </Pressable>
+
+              <Pressable
+                onPress={() => void handleConfirmCancel()}
+                disabled={cancelling}
+                style={{
+                  flex: 1,
+                  height: 46,
+                  borderRadius: 999,
+                  backgroundColor: "#DC2626",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  opacity: cancelling ? 0.7 : 1,
+                  shadowColor: "#DC2626",
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.22,
+                  shadowRadius: 8,
+                  elevation: 4,
+                }}
+              >
+                {cancelling ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#FFFFFF" }}>
+                    Confirm Cancel
+                  </Text>
+                )}
+              </Pressable>
+            </View>
+          </Pressable>
+        </Pressable>
       </Modal>
     </View>
   );

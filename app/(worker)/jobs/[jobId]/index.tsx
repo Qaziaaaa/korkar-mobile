@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
 import * as Linking from "expo-linking";
 import * as Location from "expo-location";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import {
   AlertCircle,
   Camera,
@@ -17,7 +17,7 @@ import {
   Wrench,
   XCircle,
 } from "lucide-react-native";
-import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Alert, BackHandler, Image, Platform, Pressable, ScrollView, Text, ToastAndroid, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { VoiceNotePlayer } from "@/components/shared/voice-note";
 import { Avatar } from "@/components/ui/avatar";
@@ -45,6 +45,7 @@ import {
   submitWorkerOffer,
   trackWorkerLocation,
   uploadInspectionPhoto,
+  type WorkerJobItem,
 } from "@/features/worker/worker-api";
 import { formatRs } from "@/lib/money";
 import { getSocket } from "@/lib/socket";
@@ -78,6 +79,19 @@ export default function WorkerJobDetailScreen() {
     queryKey: ["worker", "job", jobId],
     queryFn: () => fetchWorkerJobDetail(jobId!),
     enabled: Boolean(jobId),
+    initialData: () => {
+      if (!jobId) return undefined;
+      const pools = [
+        queryClient.getQueryData<WorkerJobItem[]>(["worker", "jobs", "my"]),
+        queryClient.getQueryData<WorkerJobItem[]>(["worker", "jobs", "available"]),
+        queryClient.getQueryData<WorkerJobItem[]>(["worker", "jobs", "history"]),
+      ];
+      for (const list of pools) {
+        const hit = list?.find((item) => item.id === jobId);
+        if (hit) return hit;
+      }
+      return undefined;
+    },
   });
 
   // Real-time Socket.IO sync
@@ -105,6 +119,39 @@ export default function WorkerJobDetailScreen() {
   // GPS tracking while En Route
   const statusUpper = (job?.status || "").toUpperCase();
   const isEnRoute = statusUpper === "VISIT_IN_PROGRESS" || statusUpper === "EN_ROUTE";
+  const isLockedJourney = [
+    "VISIT_IN_PROGRESS",
+    "EN_ROUTE",
+    "ARRIVED",
+    "VISIT_COMPLETED",
+    "INSPECTION_DONE",
+    "REPAIR_NEGOTIATING",
+    "REPAIR_APPROVED",
+    "REPAIR_DECLINED",
+    "IN_PROGRESS",
+    "COMPLETED",
+  ].includes(statusUpper);
+
+  const lastBackPressRef = useRef<number>(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!isLockedJourney) return;
+      const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+        const now = Date.now();
+        if (now - lastBackPressRef.current < 2000) {
+          BackHandler.exitApp();
+          return true;
+        }
+        lastBackPressRef.current = now;
+        if (Platform.OS === "android") {
+          ToastAndroid.show("Press back again to exit", ToastAndroid.SHORT);
+        }
+        return true;
+      });
+      return () => sub.remove();
+    }, [isLockedJourney])
+  );
 
   useEffect(() => {
     if (!jobId || !isEnRoute) return;
@@ -127,9 +174,47 @@ export default function WorkerJobDetailScreen() {
 
   if (isLoading || !job) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
-        <ScreenHeader title="Job Workspace" showBack />
-        <LoadingState label="Loading job details..." />
+      <SafeAreaView className="flex-1 bg-[#F1F5F9]" edges={["top", "bottom"]}>
+        {/* Top Floating Skeleton Pills */}
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            paddingHorizontal: 16,
+            paddingTop: 12,
+          }}
+        >
+          <View style={{ width: 96, height: 34, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+          <View style={{ width: 38, height: 38, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+        </View>
+
+        {/* Center Skeleton Area */}
+        <View style={{ flex: 1, justifyContent: "flex-end" }}>
+          <View
+            style={{
+              backgroundColor: "#FFFFFF",
+              borderTopLeftRadius: 24,
+              borderTopRightRadius: 24,
+              padding: 20,
+              gap: 16,
+              borderTopWidth: 1,
+              borderColor: "#E2E8F0",
+            }}
+          >
+            <View style={{ alignSelf: "center", width: 40, height: 4, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
+              <View style={{ width: 52, height: 52, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+              <View style={{ flex: 1, gap: 8 }}>
+                <View style={{ width: "60%", height: 14, borderRadius: 6, backgroundColor: "#E2E8F0" }} />
+                <View style={{ width: "42%", height: 11, borderRadius: 6, backgroundColor: "#F1F5F9" }} />
+                <View style={{ width: "50%", height: 11, borderRadius: 6, backgroundColor: "#F1F5F9" }} />
+              </View>
+            </View>
+            <View style={{ height: 1, backgroundColor: "#F1F5F9" }} />
+            <View style={{ width: "55%", height: 16, borderRadius: 6, backgroundColor: "#E2E8F0" }} />
+            <View style={{ width: "100%", height: 50, borderRadius: 14, backgroundColor: "#E2E8F0" }} />
+          </View>
+        </View>
       </SafeAreaView>
     );
   }
