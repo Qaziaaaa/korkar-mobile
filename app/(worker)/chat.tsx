@@ -216,6 +216,21 @@ export default function WorkerChatScreen() {
             : activeThreadId;
         const targetKey = ["worker", "chat", "messages", targetId];
 
+        const mergeIncoming = (old: WorkerChatMessage[]) => {
+          if (old.some((m) => m.id === incomingMsg.id)) return old;
+          const inText = (incomingMsg.content || "").trim();
+          const optIdx = old.findIndex(
+            (m) =>
+              m.id?.startsWith("opt-") &&
+              (m.senderId === incomingMsg.senderId || !m.senderId) &&
+              (m.content || "").trim() === inText
+          );
+          if (optIdx !== -1) {
+            return old.map((m, i) => (i === optIdx ? { ...m, ...incomingMsg } : m));
+          }
+          return [...old, incomingMsg];
+        };
+
         if (isJobOnlyThread && payload.conversationId) {
           const prevList =
             queryClient.getQueryData<WorkerChatMessage[]>([
@@ -224,19 +239,17 @@ export default function WorkerChatScreen() {
               "messages",
               activeThreadId,
             ]) || [];
-          const exists = prevList.some((m) => m.id === incomingMsg.id);
           queryClient.setQueryData<WorkerChatMessage[]>(
             targetKey,
-            exists ? prevList : [...prevList, incomingMsg]
+            mergeIncoming(prevList)
           );
           setSelectedConv((prev) =>
             prev ? { ...prev, id: payload.conversationId! } : prev
           );
         } else {
-          queryClient.setQueryData<WorkerChatMessage[]>(targetKey, (old = []) => {
-            if (old.some((m) => m.id === incomingMsg.id)) return old;
-            return [...old, incomingMsg];
-          });
+          queryClient.setQueryData<WorkerChatMessage[]>(targetKey, (old = []) =>
+            mergeIncoming(old)
+          );
         }
         return;
       }
