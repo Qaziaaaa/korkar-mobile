@@ -7,7 +7,10 @@ import type {
 import { HUNAR_CONFIG } from "./config";
 
 export function getMaxNegotiationRounds(): number {
-  const configured = Number(process.env.NEXT_PUBLIC_MAX_NEGOTIATION_ROUNDS);
+  const configured = Number(
+    process.env.EXPO_PUBLIC_MAX_NEGOTIATION_ROUNDS ||
+      process.env.NEXT_PUBLIC_MAX_NEGOTIATION_ROUNDS
+  );
   return Number.isFinite(configured) && configured > 0
     ? configured
     : HUNAR_CONFIG.defaultMaxNegotiationRounds;
