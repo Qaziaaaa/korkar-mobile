@@ -123,7 +123,7 @@ export function CustomerDrawer({
                     style={{ width: 30, height: 30, borderRadius: 8 }}
                     resizeMode="cover"
                   />
-                  <Text className="text-base font-extrabold text-[#123B5D]">
+                  <Text className="text-base font-extrabold text-[#002018]">
                     Korkar
                   </Text>
                 </View>
@@ -136,7 +136,7 @@ export function CustomerDrawer({
                 onPress={onClose}
                 className="h-8 w-8 rounded-full bg-slate-100 items-center justify-center"
               >
-                <X size={16} color="#475569" />
+                <X size={16} color="#404945" />
               </Pressable>
             </View>
 
@@ -150,13 +150,13 @@ export function CustomerDrawer({
                       key={item.path}
                       onPress={() => go(item.path)}
                       className={`flex-row items-center justify-between px-3 py-2.5 rounded-lg ${
-                        item.isActive ? "bg-[#0F8B8D]" : "bg-transparent active:bg-slate-50"
+                        item.isActive ? "bg-[#00372c]" : "bg-transparent active:bg-slate-50"
                       }`}
                     >
                       <View className="flex-row items-center gap-3">
                         <Icon
                           size={18}
-                          color={item.isActive ? "#FFFFFF" : "#475569"}
+                          color={item.isActive ? "#FFFFFF" : "#404945"}
                         />
                         <Text
                           className={`text-xs font-semibold ${
@@ -169,12 +169,12 @@ export function CustomerDrawer({
                       {item.badge ? (
                         <View
                           className={`px-2 py-0.5 rounded-full ${
-                            item.isActive ? "bg-white/20" : "bg-[#0F8B8D]/10"
+                            item.isActive ? "bg-white/20" : "bg-[#00372c]/10"
                           }`}
                         >
                           <Text
                             className={`text-[10px] font-bold ${
-                              item.isActive ? "text-white" : "text-[#0F8B8D]"
+                              item.isActive ? "text-white" : "text-[#00372c]"
                             }`}
                           >
                             {item.badge}
@@ -191,10 +191,10 @@ export function CustomerDrawer({
           {/* Bottom Trust Card, Language Switcher & User Info */}
           <View className="p-4 border-t border-slate-100 gap-2.5">
             {/* Navy Verified Badge Card */}
-            <View className="bg-[#123B5D] p-3.5 rounded-xl gap-1.5">
+            <View className="bg-[#002018] p-3.5 rounded-xl gap-1.5">
               <View className="flex-row items-center gap-2">
-                <ShieldCheck size={15} color="#0F8B8D" />
-                <Text className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F8B8D]">
+                <ShieldCheck size={15} color="#00372c" />
+                <Text className="text-[11px] font-extrabold uppercase tracking-wider text-[#00372c]">
                   KORKAR VERIFIED
                 </Text>
               </View>
@@ -206,8 +206,8 @@ export function CustomerDrawer({
             {/* Language Switcher */}
             <View className="flex-row items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200">
               <View className="flex-row items-center gap-2">
-                <Globe size={15} color="#0F766E" />
-                <Text className="text-xs font-bold text-[#123B5D]">
+                <Globe size={15} color="#00372c" />
+                <Text className="text-xs font-bold text-[#002018]">
                   Language
                 </Text>
               </View>
@@ -217,7 +217,7 @@ export function CustomerDrawer({
                 }
                 className="px-2.5 py-1 rounded-lg bg-white border border-slate-200"
               >
-                <Text className="text-xs font-bold text-[#0F766E]">
+                <Text className="text-xs font-bold text-[#00372c]">
                   اردو (Urdu)
                 </Text>
               </Pressable>
@@ -230,7 +230,7 @@ export function CustomerDrawer({
                   onPress={() => go("/(customer)/profile")}
                   className={`flex-1 flex-row items-center justify-between gap-2 p-2 rounded-xl border ${
                     pathname.includes("/profile")
-                      ? "border-[#0F8B8D]/40 bg-[#0F8B8D]/10"
+                      ? "border-[#00372c]/40 bg-[#00372c]/10"
                       : "border-slate-100 bg-slate-50"
                   }`}
                 >
@@ -255,14 +255,14 @@ export function CustomerDrawer({
                       </Text>
                     </View>
                   </View>
-                  <ChevronRight size={15} color="#94A3B8" />
+                  <ChevronRight size={15} color="#707975" />
                 </Pressable>
 
                 <Pressable
                   onPress={handleLogout}
                   className="h-9 w-9 rounded-xl border border-slate-200 bg-slate-50 items-center justify-center"
                 >
-                  <LogOut size={15} color="#94A3B8" />
+                  <LogOut size={15} color="#707975" />
                 </Pressable>
               </View>
             ) : (
@@ -276,7 +276,7 @@ export function CustomerDrawer({
                       width: 34,
                       height: 34,
                       borderRadius: 999,
-                      backgroundColor: "#123B5D",
+                      backgroundColor: "#002018",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
@@ -286,13 +286,13 @@ export function CustomerDrawer({
                     </Text>
                   </View>
                   <View className="flex-1">
-                    <Text className="text-xs font-extrabold text-[#123B5D]">Guest</Text>
+                    <Text className="text-xs font-extrabold text-[#002018]">Guest</Text>
                     <Text className="text-[11px] font-medium text-slate-500">
                       Sign In
                     </Text>
                   </View>
                 </View>
-                <ChevronRight size={15} color="#94A3B8" />
+                <ChevronRight size={15} color="#707975" />
               </Pressable>
             )}
           </View>

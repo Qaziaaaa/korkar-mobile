@@ -6,6 +6,7 @@ import {
   View,
   type PressableProps,
 } from "react-native";
+import { Colors, Shadows } from "@/theme/colors";
 
 export interface ButtonProps extends Omit<PressableProps, "children"> {
   children: React.ReactNode;
@@ -60,13 +61,22 @@ export function Button({
   return (
     <Pressable
       disabled={isDisabled}
+      style={
+        variant === "default" || variant === "navy"
+          ? Shadows.primaryButton
+          : undefined
+      }
       className={`flex-row items-center justify-center gap-2 ${SIZE_CLASSES[size]} ${VARIANT_CLASSES[variant]} ${isDisabled ? "opacity-50" : ""} ${className}`}
       {...props}
     >
       {loading ? (
         <ActivityIndicator
           size="small"
-          color={variant === "outline" || variant === "ghost" ? "#0F766E" : "#FFFFFF"}
+          color={
+            variant === "outline" || variant === "ghost"
+              ? Colors.primaryContainer
+              : Colors.onPrimary
+          }
         />
       ) : null}
       {isPrimitiveText ? (

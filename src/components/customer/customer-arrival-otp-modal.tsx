@@ -4,6 +4,7 @@ import { LockKeyhole, ShieldCheck, X } from "lucide-react-native";
 import { Modal, Pressable, Text, TextInput, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { verifyArrivalOtp } from "@/features/customer/customer-api";
+import { Shadows } from "@/theme/colors";
 
 export function CustomerArrivalOtpModal({
   visible,
@@ -86,14 +87,14 @@ export function CustomerArrivalOtpModal({
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View className="flex-1 items-center justify-center bg-slate-900/60 px-5">
-        <View className="w-full max-w-sm bg-white rounded-3xl p-6 gap-4">
+        <View style={Shadows.modalSheet} className="w-full max-w-sm bg-white rounded-3xl p-6 gap-4">
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-2">
-              <View className="h-9 w-9 rounded-xl bg-[#0F766E]/10 items-center justify-center">
-                <LockKeyhole size={18} color="#0F766E" />
+              <View className="h-9 w-9 rounded-xl bg-[#00372c]/10 items-center justify-center">
+                <LockKeyhole size={18} color="#00372c" />
               </View>
               <View>
-                <Text className="text-base font-extrabold text-[#123B5D]">
+                <Text className="text-base font-extrabold text-[#002018]">
                   {canVerify ? "Verify Arrival OTP" : "Doorstep Arrival PIN"}
                 </Text>
                 {jobId ? (
@@ -107,12 +108,12 @@ export function CustomerArrivalOtpModal({
               onPress={onClose}
               className="h-8 w-8 rounded-full bg-slate-100 items-center justify-center"
             >
-              <X size={15} color="#475569" />
+              <X size={15} color="#404945" />
             </Pressable>
           </View>
 
           <Text className="text-xs text-slate-600 leading-relaxed">
-            <Text className="font-bold text-[#123B5D]">{workerName}</Text> has
+            <Text className="font-bold text-[#002018]">{workerName}</Text> has
             arrived for <Text className="font-bold">{jobTitle}</Text>.{" "}
             {canVerify
               ? "Enter the 4-digit arrival OTP to confirm technician arrival:"
@@ -128,7 +129,7 @@ export function CustomerArrivalOtpModal({
                     ref={(el) => {
                       inputRefs.current[idx] = el;
                     }}
-                    className="h-14 w-13 rounded-2xl bg-slate-50 border border-slate-200 text-center text-2xl font-black text-[#0F766E]"
+                    className="h-14 w-13 rounded-2xl bg-slate-50 border border-slate-200 text-center text-2xl font-black text-[#00372c]"
                     keyboardType="number-pad"
                     maxLength={4}
                     value={d}
@@ -148,15 +149,15 @@ export function CustomerArrivalOtpModal({
               ) : null}
             </View>
           ) : (
-            <View className="items-center justify-center rounded-2xl bg-[#0F766E]/10 border border-[#0F766E]/25 py-5">
-              <Text className="text-3xl font-black tracking-[8px] text-[#0F766E]">
+            <View className="items-center justify-center rounded-2xl bg-[#00372c]/10 border border-[#00372c]/25 py-5">
+              <Text className="text-3xl font-black tracking-[8px] text-[#00372c]">
                 {otp}
               </Text>
             </View>
           )}
 
           <View className="flex-row items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3">
-            <ShieldCheck size={16} color="#D97706" />
+            <ShieldCheck size={16} color="#855400" />
             <Text className="flex-1 text-[11px] text-amber-800 font-medium">
               Do not share or verify this PIN before the technician physically arrives.
             </Text>
@@ -166,12 +167,12 @@ export function CustomerArrivalOtpModal({
             <Button
               onPress={() => void handleVerify()}
               loading={verifying}
-              className="bg-[#0F766E]"
+              className="bg-[#00372c]"
             >
               Verify Arrival
             </Button>
           ) : (
-            <Button onPress={onClose} className="bg-[#0F766E]">
+            <Button onPress={onClose} className="bg-[#00372c]">
               Got It
             </Button>
           )}

@@ -350,7 +350,7 @@ export function JobRequestModal({
                       width: 64,
                       height: 64,
                       borderRadius: 999,
-                      backgroundColor: "#10B981",
+                      backgroundColor: "#38675a",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
@@ -450,7 +450,7 @@ export function JobRequestModal({
                 style={{
                   width: "100%",
                   height: 4,
-                  backgroundColor: "#F1F5F9",
+                  backgroundColor: "#f4f4f2",
                   overflow: "hidden",
                 }}
               >
@@ -458,7 +458,7 @@ export function JobRequestModal({
                   style={{
                     height: "100%",
                     width: `${Math.max(0, Math.min(100, remainingProgress * 100))}%`,
-                    backgroundColor: acceptedSuccess ? "#10B981" : "#123B5D",
+                    backgroundColor: acceptedSuccess ? "#38675a" : "#002018",
                   }}
                 />
               </View>
@@ -470,7 +470,7 @@ export function JobRequestModal({
                     width: 40,
                     height: 4,
                     borderRadius: 999,
-                    backgroundColor: "#E2E8F0",
+                    backgroundColor: "#c0c8c4",
                   }}
                 />
               </View>
@@ -485,9 +485,9 @@ export function JobRequestModal({
                         width: 48,
                         height: 48,
                         borderRadius: 999,
-                        backgroundColor: "#F1F5F9",
+                        backgroundColor: "#f4f4f2",
                         borderWidth: 1,
-                        borderColor: "#E2E8F0",
+                        borderColor: "#c0c8c4",
                         alignItems: "center",
                         justifyContent: "center",
                         overflow: "hidden",
@@ -504,7 +504,7 @@ export function JobRequestModal({
                           style={{
                             fontSize: 14,
                             fontWeight: "900",
-                            color: "#123B5D",
+                            color: "#002018",
                           }}
                         >
                           {custInitials}
@@ -516,7 +516,7 @@ export function JobRequestModal({
                       style={{
                         fontSize: 12,
                         fontWeight: "800",
-                        color: "#0F172A",
+                        color: "#1a1c1b",
                         marginTop: 4,
                         textAlign: "center",
                       }}
@@ -531,17 +531,17 @@ export function JobRequestModal({
                         marginTop: 2,
                       }}
                     >
-                      <Star size={10} color="#F59E0B" fill="#F59E0B" />
+                      <Star size={10} color="#fcaa33" fill="#fcaa33" />
                       <Text
                         style={{
                           fontSize: 10,
                           fontWeight: "700",
-                          color: "#D97706",
+                          color: "#855400",
                         }}
                       >
                         {custRating}
                       </Text>
-                      <Text style={{ fontSize: 10, color: "#94A3B8" }}>
+                      <Text style={{ fontSize: 10, color: "#707975" }}>
                         ({custOrders})
                       </Text>
                     </View>
@@ -555,15 +555,15 @@ export function JobRequestModal({
                           width: 24,
                           height: 24,
                           borderRadius: 8,
-                          backgroundColor: "#F0FDFA",
+                          backgroundColor: "#bbeddc",
                           borderWidth: 1,
-                          borderColor: "#99F6E4",
+                          borderColor: "#9fd1c1",
                           alignItems: "center",
                           justifyContent: "center",
                           marginTop: 2,
                         }}
                       >
-                        <MapPin size={14} color="#0F8B8D" />
+                        <MapPin size={14} color="#00372c" />
                       </View>
                       <View style={{ flex: 1 }}>
                         <Text
@@ -571,7 +571,7 @@ export function JobRequestModal({
                           style={{
                             fontSize: 13.5,
                             fontWeight: "800",
-                            color: "#0F172A",
+                            color: "#1a1c1b",
                           }}
                         >
                           {job.area || job.address || "Peshawar"}
@@ -581,7 +581,7 @@ export function JobRequestModal({
                           style={{
                             fontSize: 11,
                             fontWeight: "500",
-                            color: "#64748B",
+                            color: "#404945",
                             marginTop: 2,
                           }}
                         >
@@ -601,26 +601,26 @@ export function JobRequestModal({
                     >
                       <Navigation
                         size={11}
-                        color="#0F8B8D"
-                        fill="#0F8B8D"
+                        color="#00372c"
+                        fill="#00372c"
                         style={{ transform: [{ rotate: "45deg" }] }}
                       />
                       <Text
                         style={{
                           fontSize: 11,
                           fontWeight: "700",
-                          color: "#0F8B8D",
+                          color: "#00372c",
                         }}
                       >
                         {distanceLower}
                       </Text>
-                      <Text style={{ fontSize: 11, color: "#64748B" }}>·</Text>
+                      <Text style={{ fontSize: 11, color: "#404945" }}>·</Text>
                       <Text
                         numberOfLines={1}
                         style={{
                           fontSize: 11,
                           fontWeight: "500",
-                          color: "#475569",
+                          color: "#404945",
                           flex: 1,
                         }}
                       >
@@ -639,7 +639,7 @@ export function JobRequestModal({
                     paddingTop: 10,
                     marginTop: 12,
                     borderTopWidth: 1,
-                    borderTopColor: "#F1F5F9",
+                    borderTopColor: "#f4f4f2",
                   }}
                 >
                   <View
@@ -647,9 +647,9 @@ export function JobRequestModal({
                       width: 24,
                       height: 24,
                       borderRadius: 999,
-                      backgroundColor: "#F0FDFA",
+                      backgroundColor: "#bbeddc",
                       borderWidth: 1,
-                      borderColor: "#99F6E4",
+                      borderColor: "#9fd1c1",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
@@ -658,7 +658,7 @@ export function JobRequestModal({
                       style={{
                         fontSize: 10,
                         fontWeight: "900",
-                        color: "#0F8B8D",
+                        color: "#00372c",
                       }}
                     >
                       Rs
@@ -668,7 +668,7 @@ export function JobRequestModal({
                     style={{
                       fontSize: 15,
                       fontWeight: "900",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     PKR {visitCharge}{" "}
@@ -676,7 +676,7 @@ export function JobRequestModal({
                       style={{
                         fontSize: 12,
                         fontWeight: "500",
-                        color: "#94A3B8",
+                        color: "#707975",
                       }}
                     >
                       · Offered Visit Fee
@@ -720,13 +720,13 @@ export function JobRequestModal({
                       justifyContent: "center",
                     }}
                   >
-                    <Wrench size={14} color="#0F8B8D" />
+                    <Wrench size={14} color="#00372c" />
                   </View>
                   <Text
                     style={{
                       fontSize: 12,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                       letterSpacing: 0.6,
                     }}
                   >
@@ -746,8 +746,8 @@ export function JobRequestModal({
                         paddingVertical: 2,
                       }}
                     >
-                      <Sparkles size={11} color="#B45309" />
-                      <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#B45309" }}>
+                      <Sparkles size={11} color="#6b4200" />
+                      <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#6b4200" }}>
                         Urgent
                       </Text>
                     </View>
@@ -760,12 +760,12 @@ export function JobRequestModal({
                     width: 32,
                     height: 32,
                     borderRadius: 999,
-                    backgroundColor: "#F1F5F9",
+                    backgroundColor: "#f4f4f2",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
                 >
-                  <X size={16} color="#64748B" />
+                  <X size={16} color="#404945" />
                 </Pressable>
               </View>
 
@@ -807,7 +807,7 @@ export function JobRequestModal({
                           size={52}
                         />
                       ) : (
-                        <Text style={{ fontSize: 18, fontWeight: "900", color: "#123B5D" }}>
+                        <Text style={{ fontSize: 18, fontWeight: "900", color: "#002018" }}>
                           {custName.trim().charAt(0).toUpperCase() || "C"}
                         </Text>
                       )}
@@ -815,20 +815,20 @@ export function JobRequestModal({
 
                     <View style={{ flex: 1, gap: 3 }}>
                       <Text
-                        style={{ fontSize: 15, fontWeight: "800", color: "#123B5D" }}
+                        style={{ fontSize: 15, fontWeight: "800", color: "#002018" }}
                         numberOfLines={1}
                       >
                         {custName}
                       </Text>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 5, flexWrap: "wrap" }}>
                         <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
-                          <Star size={12} color="#F59E0B" fill="#F59E0B" />
-                          <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#F59E0B" }}>
+                          <Star size={12} color="#fcaa33" fill="#fcaa33" />
+                          <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#fcaa33" }}>
                             {(job.customer?.rating ?? 5).toFixed(1)}
                           </Text>
                         </View>
-                        <Text style={{ color: "#CBD5E1", fontWeight: "700" }}>·</Text>
-                        <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#123B5D" }}>
+                        <Text style={{ color: "#c0c8c4", fontWeight: "700" }}>·</Text>
+                        <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#002018" }}>
                           {custOrders} {custOrders === 1 ? "Order" : "Orders"} Completed
                         </Text>
                       </View>
@@ -843,7 +843,7 @@ export function JobRequestModal({
                       paddingVertical: 4,
                     }}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: "600", color: "#475569" }}>
+                    <Text style={{ fontSize: 11, fontWeight: "600", color: "#404945" }}>
                       {formatRelativeAgo(job.createdAt)}
                     </Text>
                   </View>
@@ -851,7 +851,7 @@ export function JobRequestModal({
 
                 {/* SECTION 2: Title + Area/Sector + Preferred Visit Window */}
                 <View style={{ gap: 14 }}>
-                  <Text style={{ fontSize: 20, fontWeight: "900", color: "#123B5D" }}>
+                  <Text style={{ fontSize: 20, fontWeight: "900", color: "#002018" }}>
                     {job.title}
                   </Text>
 
@@ -867,14 +867,14 @@ export function JobRequestModal({
                         marginTop: 2,
                       }}
                     >
-                      <MapPin size={17} color="#0F8B8D" />
+                      <MapPin size={17} color="#00372c" />
                     </View>
                     <View style={{ flex: 1 }}>
                       <Text
                         style={{
                           fontSize: 11,
                           fontWeight: "800",
-                          color: "#475569",
+                          color: "#404945",
                           letterSpacing: 0.4,
                         }}
                       >
@@ -884,7 +884,7 @@ export function JobRequestModal({
                         style={{
                           fontSize: 14.5,
                           fontWeight: "800",
-                          color: "#123B5D",
+                          color: "#002018",
                           marginTop: 2,
                         }}
                       >
@@ -900,7 +900,7 @@ export function JobRequestModal({
                         height: 36,
                         borderRadius: 12,
                         backgroundColor: isUrgent
-                          ? "#FEF3C7"
+                          ? "#ffddb7"
                           : "rgba(245, 158, 11, 0.14)",
                         alignItems: "center",
                         justifyContent: "center",
@@ -908,9 +908,9 @@ export function JobRequestModal({
                       }}
                     >
                       {isUrgent ? (
-                        <Zap size={17} color="#D97706" fill="#D97706" />
+                        <Zap size={17} color="#855400" fill="#855400" />
                       ) : (
-                        <Calendar size={17} color="#F59E0B" />
+                        <Calendar size={17} color="#fcaa33" />
                       )}
                     </View>
                     <View style={{ flex: 1 }}>
@@ -918,7 +918,7 @@ export function JobRequestModal({
                         style={{
                           fontSize: 11,
                           fontWeight: "800",
-                          color: "#475569",
+                          color: "#404945",
                           letterSpacing: 0.4,
                         }}
                       >
@@ -928,7 +928,7 @@ export function JobRequestModal({
                         style={{
                           fontSize: 14.5,
                           fontWeight: "800",
-                          color: isUrgent ? "#92400E" : "#123B5D",
+                          color: isUrgent ? "#653e00" : "#002018",
                           marginTop: 2,
                           lineHeight: 20,
                         }}
@@ -942,13 +942,13 @@ export function JobRequestModal({
                 {/* SECTION 3: Detailed Description */}
                 {job.description ? (
                   <View style={{ gap: 6 }}>
-                    <Text style={{ fontSize: 14, fontWeight: "800", color: "#123B5D" }}>
+                    <Text style={{ fontSize: 14, fontWeight: "800", color: "#002018" }}>
                       Detailed Description
                     </Text>
                     <Text
                       style={{
                         fontSize: 14,
-                        color: "#0F172A",
+                        color: "#1a1c1b",
                         lineHeight: 21,
                       }}
                     >
@@ -961,13 +961,13 @@ export function JobRequestModal({
                 {(images.length > 0 || voiceUrl) ? (
                   <View style={{ gap: 10 }}>
                     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-                      <Text style={{ fontSize: 14, fontWeight: "800", color: "#123B5D" }}>
+                      <Text style={{ fontSize: 14, fontWeight: "800", color: "#002018" }}>
                         Attached Media & Voice Note
                       </Text>
                       {voiceUrl ? (
                         <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                          <Volume2 size={13} color="#0F8B8D" />
-                          <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F8B8D" }}>
+                          <Volume2 size={13} color="#00372c" />
+                          <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                             Voice Note
                           </Text>
                         </View>
@@ -986,7 +986,7 @@ export function JobRequestModal({
                                 height: 96,
                                 borderRadius: 12,
                                 borderWidth: 1,
-                                borderColor: "#E2E8F0",
+                                borderColor: "#c0c8c4",
                               }}
                               resizeMode="cover"
                             />
@@ -1016,7 +1016,7 @@ export function JobRequestModal({
               >
                 {error ? (
                   <View className="flex-row items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2">
-                    <AlertCircle size={15} color="#DC2626" />
+                    <AlertCircle size={15} color="#ba1a1a" />
                     <Text className="flex-1 text-xs font-bold text-rose-700">{error}</Text>
                   </View>
                 ) : null}
@@ -1042,14 +1042,14 @@ export function JobRequestModal({
                     onPress={onClose}
                     style={{
                       borderRadius: 999,
-                      backgroundColor: "#F1F5F9",
+                      backgroundColor: "#f4f4f2",
                       paddingHorizontal: 20,
                       height: 40,
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
-                    <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#475569" }}>
+                    <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#404945" }}>
                       Close
                     </Text>
                   </Pressable>
@@ -1062,7 +1062,7 @@ export function JobRequestModal({
                         alignItems: "center",
                         gap: 6,
                         borderRadius: 999,
-                        backgroundColor: "#0F8B8D",
+                        backgroundColor: "#00372c",
                         paddingHorizontal: 22,
                         height: 40,
                       }}
@@ -1081,7 +1081,7 @@ export function JobRequestModal({
                         alignItems: "center",
                         gap: 6,
                         borderRadius: 999,
-                        backgroundColor: "#0F8B8D",
+                        backgroundColor: "#00372c",
                         paddingHorizontal: 22,
                         height: 40,
                         opacity: submitting || hasActivePendingOfferElsewhere ? 0.6 : 1,

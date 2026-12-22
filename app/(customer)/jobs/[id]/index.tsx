@@ -40,6 +40,7 @@ import {
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 export default function CustomerJobDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -101,7 +102,7 @@ export default function CustomerJobDetailScreen() {
 
   if (isLoading || !job) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+      <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
         <LoadingState label="Loading job details..." />
       </SafeAreaView>
     );
@@ -138,7 +139,7 @@ export default function CustomerJobDetailScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <ScrollView
         contentContainerClassName="p-4 gap-4 pb-12"
         refreshControl={
@@ -156,7 +157,7 @@ export default function CustomerJobDetailScreen() {
             onPress={() => router.back()}
             className="flex-row items-center gap-1.5 py-1"
           >
-            <ArrowLeft size={16} color="#64748B" />
+            <ArrowLeft size={16} color="#404945" />
             <Text className="text-xs font-semibold text-slate-500">
               Back to Bookings
             </Text>
@@ -169,15 +170,15 @@ export default function CustomerJobDetailScreen() {
         {/* Main Title & Status Hero */}
         <View className="bg-white rounded-3xl p-5 border border-slate-200/60 gap-3">
           <View className="flex-row flex-wrap items-center gap-2">
-            <View className="flex-row items-center gap-1 px-3 py-1 rounded-full bg-[#0F766E]/10">
-              <Wrench size={12} color="#0F766E" />
-              <Text className="text-xs font-bold text-[#0F766E]">
+            <View className="flex-row items-center gap-1 px-3 py-1 rounded-full bg-[#00372c]/10">
+              <Wrench size={12} color="#00372c" />
+              <Text className="text-xs font-bold text-[#00372c]">
                 {job.category?.name || "Service Request"}
               </Text>
             </View>
 
             <View className="flex-row items-center gap-1 px-3 py-1 rounded-full bg-slate-100">
-              <MapPin size={12} color="#0F766E" />
+              <MapPin size={12} color="#00372c" />
               <Text className="text-xs font-medium text-slate-600">
                 {job.area || "On Location"}
               </Text>
@@ -187,21 +188,21 @@ export default function CustomerJobDetailScreen() {
               className={`flex-row items-center gap-1.5 px-3 py-1 rounded-full ${
                 isReceivingOffers || isInProgress || isCompleted
                   ? "bg-emerald-50"
-                  : "bg-[#F59E0B]/10"
+                  : "bg-[#fcaa33]/10"
               }`}
             >
               <View
                 className={`h-2 w-2 rounded-full ${
                   isReceivingOffers || isInProgress || isCompleted
                     ? "bg-emerald-500"
-                    : "bg-[#F59E0B]"
+                    : "bg-[#fcaa33]"
                 }`}
               />
               <Text
                 className={`text-xs font-bold ${
                   isReceivingOffers || isInProgress || isCompleted
                     ? "text-emerald-700"
-                    : "text-[#F59E0B]"
+                    : "text-[#fcaa33]"
                 }`}
               >
                 {isReceivingOffers
@@ -215,7 +216,7 @@ export default function CustomerJobDetailScreen() {
             </View>
           </View>
 
-          <Text className="text-xl font-extrabold text-[#123B5D]">
+          <Text className="text-xl font-extrabold text-[#002018]">
             {job.title}
           </Text>
 
@@ -240,7 +241,7 @@ export default function CustomerJobDetailScreen() {
           ) : null}
 
           {job.voiceNoteUrl ? (
-            <View className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+            <View style={Shadows.innerCard} className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
               <VoiceNotePlayer uri={job.voiceNoteUrl} />
             </View>
           ) : null}
@@ -258,12 +259,12 @@ export default function CustomerJobDetailScreen() {
                   Tap to approve, counter, or decline
                 </Text>
               </View>
-              <Text className="text-xs font-bold text-[#0F766E]">Review →</Text>
+              <Text className="text-xs font-bold text-[#00372c]">Review →</Text>
             </Pressable>
           ) : null}
 
           <View className="flex-row items-center gap-1.5 pt-2 border-t border-slate-100">
-            <MapPin size={13} color="#64748B" />
+            <MapPin size={13} color="#404945" />
             <Text className="flex-1 text-xs text-slate-500">
               {job.address || job.area || "Address on file"}
             </Text>
@@ -272,7 +273,7 @@ export default function CustomerJobDetailScreen() {
           {isCompleted && !job.hasReviewed ? (
             <Pressable
               onPress={() => setReviewModalOpen(true)}
-              className="flex-row items-center justify-center gap-1.5 rounded-xl bg-[#F59E0B] py-2.5"
+              className="flex-row items-center justify-center gap-1.5 rounded-xl bg-[#fcaa33] py-2.5"
             >
               <Star size={14} color="#FFFFFF" />
               <Text className="text-xs font-bold text-white">Rate & Review Technician</Text>
@@ -292,7 +293,7 @@ export default function CustomerJobDetailScreen() {
             <View className="flex-row gap-2.5 pt-1">
               <Pressable
                 onPress={() => router.push(`/(customer)/jobs/${job.id}/tracking`)}
-                className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl bg-[#123B5D] py-2.5"
+                className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl bg-[#002018] py-2.5"
               >
                 <Navigation size={14} color="#FFFFFF" />
                 <Text className="text-xs font-bold text-white">Track Worker</Text>
@@ -304,25 +305,25 @@ export default function CustomerJobDetailScreen() {
                     params: { jobId: job.id },
                   })
                 }
-                className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl border border-[#0F766E]/30 bg-[#0F766E]/10 py-2.5"
+                className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl border border-[#00372c]/30 bg-[#00372c]/10 py-2.5"
               >
-                <MessageSquare size={14} color="#0F766E" />
-                <Text className="text-xs font-bold text-[#0F766E]">Open Chat</Text>
+                <MessageSquare size={14} color="#00372c" />
+                <Text className="text-xs font-bold text-[#00372c]">Open Chat</Text>
               </Pressable>
             </View>
           ) : null}
         </View>
 
         {/* Job Status Timeline Card */}
-        <View className="bg-white rounded-3xl p-5 border border-slate-200/60 gap-4">
+        <View style={Shadows.subtleCard} className="bg-white rounded-3xl p-5 border border-slate-200/60 gap-4">
           <Text className="text-xs uppercase font-bold tracking-wider text-slate-400">
             Job Status Timeline
           </Text>
 
-          <View className="pl-5 border-l-2 border-[#0F766E] gap-4">
+          <View className="pl-5 border-l-2 border-[#00372c] gap-4">
             <View className="relative">
-              <View className="absolute -left-[27px] top-0.5 h-3.5 w-3.5 rounded-full bg-[#0F766E] border-2 border-white" />
-              <Text className="text-xs font-bold text-[#123B5D]">
+              <View className="absolute -left-[27px] top-0.5 h-3.5 w-3.5 rounded-full bg-[#00372c] border-2 border-white" />
+              <Text className="text-xs font-bold text-[#002018]">
                 Job Published
               </Text>
               <Text className="text-[11px] text-slate-400">
@@ -331,8 +332,8 @@ export default function CustomerJobDetailScreen() {
             </View>
 
             <View className="relative">
-              <View className="absolute -left-[27px] top-0.5 h-3.5 w-3.5 rounded-full bg-[#0F766E] border-2 border-white" />
-              <Text className="text-xs font-bold text-[#0F766E]">
+              <View className="absolute -left-[27px] top-0.5 h-3.5 w-3.5 rounded-full bg-[#00372c] border-2 border-white" />
+              <Text className="text-xs font-bold text-[#00372c]">
                 Receiving Verified Pro Offers
               </Text>
               <Text className="text-[11px] text-slate-400">
@@ -343,10 +344,10 @@ export default function CustomerJobDetailScreen() {
             <View className={`relative ${isReceivingOffers ? "opacity-40" : ""}`}>
               <View
                 className={`absolute -left-[27px] top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white ${
-                  isReceivingOffers ? "bg-slate-300" : "bg-[#0F766E]"
+                  isReceivingOffers ? "bg-slate-300" : "bg-[#00372c]"
                 }`}
               />
-              <Text className="text-xs font-bold text-[#123B5D]">
+              <Text className="text-xs font-bold text-[#002018]">
                 Technician Confirmed
               </Text>
               <Text className="text-[11px] text-slate-400">
@@ -360,7 +361,7 @@ export default function CustomerJobDetailScreen() {
 
         {/* Worker Offers Section */}
         <View className="gap-3">
-          <Text className="text-base font-extrabold text-[#123B5D]">
+          <Text className="text-base font-extrabold text-[#002018]">
             Verified Pro Offers ({offers.length})
           </Text>
 
@@ -389,24 +390,24 @@ export default function CustomerJobDetailScreen() {
                           name={workerName}
                           size={52}
                         />
-                        <View className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-[#16A34A] items-center justify-center border-2 border-white">
+                        <View className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-[#2a6959] items-center justify-center border-2 border-white">
                           <CheckCircle2 size={10} color="#FFFFFF" />
                         </View>
                       </View>
 
                       <View className="flex-1 gap-1">
-                        <Text className="text-sm font-bold text-[#123B5D]">
+                        <Text className="text-sm font-bold text-[#002018]">
                           {workerName}
                         </Text>
-                        <View className="flex-row items-center gap-1 self-start px-2 py-0.5 rounded-full bg-[#0F766E]/10">
-                          <ShieldCheck size={11} color="#0F766E" />
-                          <Text className="text-[10px] font-bold text-[#0F766E]">
+                        <View className="flex-row items-center gap-1 self-start px-2 py-0.5 rounded-full bg-[#00372c]/10">
+                          <ShieldCheck size={11} color="#00372c" />
+                          <Text className="text-[10px] font-bold text-[#00372c]">
                             Verified Pro
                           </Text>
                         </View>
                         <View className="flex-row items-center gap-1.5 mt-0.5 flex-wrap">
-                          <Star size={12} color="#F59E0B" />
-                          <Text className="text-xs font-bold text-[#F59E0B]">
+                          <Star size={12} color="#fcaa33" />
+                          <Text className="text-xs font-bold text-[#fcaa33]">
                             {offer.worker?.rating
                               ? offer.worker.rating.toFixed(1)
                               : "New"}
@@ -417,7 +418,7 @@ export default function CustomerJobDetailScreen() {
                           </Text>
                           {Number(offer.distanceKm) > 0 ? (
                             <View className="flex-row items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-100">
-                              <MapPin size={10} color="#0F766E" />
+                              <MapPin size={10} color="#00372c" />
                               <Text className="text-[10px] font-semibold text-slate-600">
                                 {offer.distanceKm} km
                               </Text>
@@ -431,7 +432,7 @@ export default function CustomerJobDetailScreen() {
                       <Text className="text-[10px] font-medium text-slate-400">
                         Visit & Diagnostic Fee
                       </Text>
-                      <Text className="text-lg font-extrabold text-[#0F766E]">
+                      <Text className="text-lg font-extrabold text-[#00372c]">
                         {formatRs(fee)}
                       </Text>
                     </View>
@@ -440,7 +441,7 @@ export default function CustomerJobDetailScreen() {
                   {offer.message ? (
                     <View className="p-2.5 rounded-xl bg-slate-50">
                       <Text className="text-xs text-slate-600">
-                        <Text className="font-semibold text-[#123B5D]">
+                        <Text className="font-semibold text-[#002018]">
                           Pro Note:{" "}
                         </Text>
                         {offer.message}
@@ -455,7 +456,7 @@ export default function CustomerJobDetailScreen() {
                         onPress={() => setProfileOffer(offer)}
                         className="py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 flex-row items-center justify-center gap-1"
                       >
-                        <User size={14} color="#64748B" />
+                        <User size={14} color="#404945" />
                         <Text className="text-xs font-semibold text-slate-700">
                           Profile
                         </Text>
@@ -483,7 +484,7 @@ export default function CustomerJobDetailScreen() {
                         onPress={() =>
                           handleConfirmBooking(offer.id, workerName)
                         }
-                        className="flex-1 py-2.5 px-3 rounded-xl bg-[#0F766E] flex-row items-center justify-center gap-1.5"
+                        className="flex-1 py-2.5 px-3 rounded-xl bg-[#00372c] flex-row items-center justify-center gap-1.5"
                       >
                         {isConfirming ? (
                           <ActivityIndicator size="small" color="#FFFFFF" />

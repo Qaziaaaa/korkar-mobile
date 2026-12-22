@@ -51,21 +51,21 @@ export function NotificationsModal({
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
+      <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top", "bottom"]}>
         <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
           <View className="flex-row items-center gap-2">
-            <Bell size={18} color="#0F766E" />
-            <Text className="text-base font-extrabold text-[#123B5D]">
+            <Bell size={18} color="#00372c" />
+            <Text className="text-base font-extrabold text-[#002018]">
               Notifications
             </Text>
           </View>
           <View className="flex-row items-center gap-2">
             <Pressable
               onPress={() => markAll.mutate()}
-              className="flex-row items-center gap-1 rounded-lg bg-[#0F766E]/10 px-2.5 py-1.5"
+              className="flex-row items-center gap-1 rounded-lg bg-[#00372c]/10 px-2.5 py-1.5"
             >
-              <CheckCheck size={14} color="#0F766E" />
-              <Text className="text-xs font-bold text-[#0F766E]">
+              <CheckCheck size={14} color="#00372c" />
+              <Text className="text-xs font-bold text-[#00372c]">
                 Mark all read
               </Text>
             </Pressable>
@@ -73,15 +73,15 @@ export function NotificationsModal({
               onPress={onClose}
               className="h-8 w-8 rounded-full bg-slate-100 items-center justify-center"
             >
-              <X size={16} color="#475569" />
+              <X size={16} color="#404945" />
             </Pressable>
           </View>
         </View>
 
         {!isSignedIn ? (
           <View className="flex-1 items-center justify-center p-6 gap-3">
-            <Bell size={34} color="#CBD5E1" />
-            <Text className="text-base font-extrabold text-[#123B5D]">
+            <Bell size={34} color="#c0c8c4" />
+            <Text className="text-base font-extrabold text-[#002018]">
               Sign in to view notifications
             </Text>
             <Text className="text-xs text-slate-500 text-center">
@@ -92,7 +92,7 @@ export function NotificationsModal({
                 onClose();
                 router.push("/(auth)/customer/sign-in");
               }}
-              className="mt-1 px-6 py-3 rounded-full bg-[#0F8B8D]"
+              className="mt-1 px-6 py-3 rounded-full bg-[#00372c]"
             >
               <Text className="text-xs font-bold text-white">Sign In</Text>
             </Pressable>
@@ -104,7 +104,7 @@ export function NotificationsModal({
           contentContainerClassName="p-4 gap-2.5"
           ListEmptyComponent={
             <View className="items-center justify-center py-16">
-              <Bell size={32} color="#CBD5E1" />
+              <Bell size={32} color="#c0c8c4" />
               <Text className="mt-2 text-sm font-bold text-slate-500">
                 {isLoading ? "Loading notifications..." : "No notifications yet"}
               </Text>
@@ -131,17 +131,17 @@ export function NotificationsModal({
                 }}
                 className={`rounded-2xl border p-3.5 gap-1 ${
                   unread
-                    ? "bg-[#0F766E]/5 border-[#0F766E]/25"
+                    ? "bg-[#00372c]/5 border-[#00372c]/25"
                     : "bg-white border-slate-200"
                 }`}
               >
                 <View className="flex-row items-center justify-between gap-2">
-                  <Text className="text-sm font-bold text-[#123B5D] flex-1">
+                  <Text className="text-sm font-bold text-[#002018] flex-1">
                     {item.title}
                   </Text>
                   {item.createdAt ? (
                     <View className="flex-row items-center gap-1">
-                      <Clock size={11} color="#94A3B8" />
+                      <Clock size={11} color="#707975" />
                       <Text className="text-[10px] text-slate-400">
                         {formatTimeAgo(item.createdAt)}
                       </Text>

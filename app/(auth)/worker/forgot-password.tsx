@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { requestPasswordResetOtp, resetPassword } from "@/features/auth/auth-api";
 import { normalizePkPhone } from "@/features/auth/phone";
+import { Shadows } from "@/theme/colors";
 
 export default function WorkerForgotPasswordScreen() {
   const router = useRouter();
@@ -93,7 +94,7 @@ export default function WorkerForgotPasswordScreen() {
     <AuthShell>
       <View className="items-center">
         <View className="flex-row items-center gap-1.5 rounded-full border border-teal/20 bg-teal/10 px-3 py-1">
-          <Wrench size={12} color="#0F766E" />
+          <Wrench size={12} color="#00372c" />
           <Text className="text-[10px] font-bold uppercase tracking-wider text-teal">
             Worker Support
           </Text>
@@ -115,7 +116,7 @@ export default function WorkerForgotPasswordScreen() {
               keyboardType="phone-pad"
               value={phone}
               onChangeText={setPhone}
-              leftIcon={<Phone size={16} color="#94A3B8" />}
+              leftIcon={<Phone size={16} color="#707975" />}
             />
             <Button size="lg" loading={loading} onPress={handleRequest}>
               Send Reset Code
@@ -132,13 +133,13 @@ export default function WorkerForgotPasswordScreen() {
               }}
               className="flex-row items-center gap-1 self-start"
             >
-              <ArrowLeft size={14} color="#0F766E" />
+              <ArrowLeft size={14} color="#00372c" />
               <Text className="text-xs font-semibold text-teal">Change phone</Text>
             </Pressable>
 
             {devOtpHint ? (
               <View className="flex-row items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3">
-                <CheckCircle2 size={16} color="#0F766E" />
+                <CheckCircle2 size={16} color="#00372c" />
                 <Text className="text-xs font-semibold text-teal">
                   Dev OTP: {devOtpHint}
                 </Text>
@@ -166,7 +167,7 @@ export default function WorkerForgotPasswordScreen() {
               isPassword
               value={newPassword}
               onChangeText={setNewPassword}
-              leftIcon={<Lock size={16} color="#94A3B8" />}
+              leftIcon={<Lock size={16} color="#707975" />}
             />
             <Input
               label="Confirm New Password"
@@ -174,17 +175,17 @@ export default function WorkerForgotPasswordScreen() {
               isPassword
               value={confirmPassword}
               onChangeText={setConfirmPassword}
-              leftIcon={<Lock size={16} color="#94A3B8" />}
+              leftIcon={<Lock size={16} color="#707975" />}
             />
-            <View className="gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <View style={Shadows.innerCard} className="gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
               <View className="flex-row items-center gap-2">
-                <CheckCircle2 size={14} color={hasMinLen ? "#16A34A" : "#94A3B8"} />
+                <CheckCircle2 size={14} color={hasMinLen ? "#2a6959" : "#707975"} />
                 <Text className="text-xs text-slate-600">At least 8 characters</Text>
               </View>
               <View className="flex-row items-center gap-2">
                 <CheckCircle2
                   size={14}
-                  color={hasLetterAndNum ? "#16A34A" : "#94A3B8"}
+                  color={hasLetterAndNum ? "#2a6959" : "#707975"}
                 />
                 <Text className="text-xs text-slate-600">
                   Contains a letter & a number
@@ -193,7 +194,7 @@ export default function WorkerForgotPasswordScreen() {
               <View className="flex-row items-center gap-2">
                 <CheckCircle2
                   size={14}
-                  color={passwordsMatch ? "#16A34A" : "#94A3B8"}
+                  color={passwordsMatch ? "#2a6959" : "#707975"}
                 />
                 <Text className="text-xs text-slate-600">Passwords match</Text>
               </View>
@@ -206,7 +207,7 @@ export default function WorkerForgotPasswordScreen() {
 
         {step === "done" ? (
           <View className="items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
-            <CheckCircle2 size={32} color="#16A34A" />
+            <CheckCircle2 size={32} color="#2a6959" />
             <Text className="text-center text-base font-bold text-navy">
               Password Updated
             </Text>
@@ -225,7 +226,7 @@ export default function WorkerForgotPasswordScreen() {
 
         {error ? (
           <View className="flex-row items-center gap-2 rounded-xl border border-error/20 bg-error/10 p-3">
-            <AlertCircle size={16} color="#DC2626" />
+            <AlertCircle size={16} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-medium text-error">
               {error}
             </Text>

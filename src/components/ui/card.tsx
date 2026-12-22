@@ -1,14 +1,17 @@
 import React from "react";
 import { Text, View, type ViewProps } from "react-native";
+import { Shadows } from "@/theme/colors";
 
 export function Card({
   className = "",
+  style,
   children,
   ...props
 }: ViewProps & { className?: string }) {
   return (
     <View
-      className={`rounded-2xl border border-border bg-card p-4 shadow-sm ${className}`}
+      style={[Shadows.subtleCard, style]}
+      className={`rounded-2xl border border-border bg-card p-4 ${className}`}
       {...props}
     >
       {children}

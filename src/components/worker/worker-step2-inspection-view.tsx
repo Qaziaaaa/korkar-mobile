@@ -38,6 +38,7 @@ import {
 } from "@/features/worker/worker-api";
 import { WORKERFIX_CONFIG } from "@/lib/config";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 export function WorkerStep2InspectionView({
   job,
@@ -145,7 +146,7 @@ export function WorkerStep2InspectionView({
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top", "bottom"]}>
       {/* 1. TOP HEADER (Cancel visit | ● 2/3 Diagnosis & Quote | Headphones) */}
       <View
         style={{
@@ -154,7 +155,7 @@ export function WorkerStep2InspectionView({
           justifyContent: "space-between",
           backgroundColor: "#FFFFFF",
           borderBottomWidth: 1,
-          borderBottomColor: "#E2E8F0",
+          borderBottomColor: "#c0c8c4",
           paddingHorizontal: 14,
           paddingVertical: 10,
         }}
@@ -162,15 +163,15 @@ export function WorkerStep2InspectionView({
         <Pressable
           onPress={() => setCancelOpen(true)}
           style={{
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "#f9f9f7",
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             borderRadius: 999,
             paddingHorizontal: 14,
             paddingVertical: 7,
           }}
         >
-          <Text style={{ fontSize: 12, fontWeight: "700", color: "#1E293B" }}>
+          <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>
             Cancel visit
           </Text>
         </Pressable>
@@ -180,7 +181,7 @@ export function WorkerStep2InspectionView({
             flexDirection: "row",
             alignItems: "center",
             gap: 6,
-            backgroundColor: "#F1F5F9",
+            backgroundColor: "#f4f4f2",
             borderWidth: 1,
             borderColor: "rgba(226, 232, 240, 0.85)",
             borderRadius: 999,
@@ -193,10 +194,10 @@ export function WorkerStep2InspectionView({
               width: 8,
               height: 8,
               borderRadius: 999,
-              backgroundColor: "#0F8B8D",
+              backgroundColor: "#00372c",
             }}
           />
-          <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#123B5D" }}>
+          <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#002018" }}>
             2/3 Diagnosis & Quote
           </Text>
         </View>
@@ -209,14 +210,14 @@ export function WorkerStep2InspectionView({
             width: 36,
             height: 36,
             borderRadius: 999,
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "#f9f9f7",
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Headphones size={17} color="#123B5D" />
+          <Headphones size={17} color="#002018" />
         </Pressable>
       </View>
 
@@ -228,7 +229,7 @@ export function WorkerStep2InspectionView({
           justifyContent: "space-between",
           backgroundColor: "#FFFFFF",
           borderBottomWidth: 1,
-          borderBottomColor: "#F1F5F9",
+          borderBottomColor: "#f4f4f2",
           paddingHorizontal: 14,
           paddingVertical: 10,
           gap: 10,
@@ -240,9 +241,9 @@ export function WorkerStep2InspectionView({
               width: 38,
               height: 38,
               borderRadius: 999,
-              backgroundColor: "#F1F5F9",
+              backgroundColor: "#f4f4f2",
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               alignItems: "center",
               justifyContent: "center",
               overflow: "hidden",
@@ -255,19 +256,19 @@ export function WorkerStep2InspectionView({
                 size={38}
               />
             ) : (
-              <Text style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}>
+              <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
                 {customerName.slice(0, 2).toUpperCase()}
               </Text>
             )}
           </View>
           <View style={{ flex: 1 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-              <Text style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }} numberOfLines={1}>
+              <Text style={{ fontSize: 13, fontWeight: "800", color: "#002018" }} numberOfLines={1}>
                 {customerName}
               </Text>
-              <ShieldCheck size={14} color="#16A34A" />
+              <ShieldCheck size={14} color="#2a6959" />
             </View>
-            <Text style={{ fontSize: 11, color: "#64748B" }} numberOfLines={1}>
+            <Text style={{ fontSize: 11, color: "#404945" }} numberOfLines={1}>
               {areaCity}
             </Text>
           </View>
@@ -282,14 +283,14 @@ export function WorkerStep2InspectionView({
               width: 34,
               height: 34,
               borderRadius: 999,
-              backgroundColor: "#ECFDF5",
+              backgroundColor: "#bbeddc",
               borderWidth: 1,
               borderColor: "#A7F3D0",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Phone size={15} color="#16A34A" />
+            <Phone size={15} color="#2a6959" />
           </Pressable>
           <Pressable
             onPress={() => router.push(`/(worker)/chat?jobId=${job.id}`)}
@@ -297,14 +298,14 @@ export function WorkerStep2InspectionView({
               width: 34,
               height: 34,
               borderRadius: 999,
-              backgroundColor: "#F0FDFA",
+              backgroundColor: "#bbeddc",
               borderWidth: 1,
-              borderColor: "#99F6E4",
+              borderColor: "#9fd1c1",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <MessageCircle size={15} color="#0F8B8D" />
+            <MessageCircle size={15} color="#00372c" />
           </Pressable>
         </View>
       </View>
@@ -312,14 +313,17 @@ export function WorkerStep2InspectionView({
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 36 }}>
         {/* Main Diagnostic White Card */}
         <View
-          style={{
-            borderRadius: 24,
-            borderWidth: 1,
-            borderColor: "rgba(226, 232, 240, 0.9)",
-            backgroundColor: "#FFFFFF",
-            padding: 18,
-            gap: 18,
-          }}
+          style={[
+            {
+              borderRadius: 24,
+              borderWidth: 1,
+              borderColor: "rgba(226, 232, 240, 0.9)",
+              backgroundColor: "#FFFFFF",
+              padding: 18,
+              gap: 18,
+            },
+            Shadows.subtleCard,
+          ]}
         >
           {/* Field 1: Fault Diagnosis & Findings */}
           <View style={{ gap: 8 }}>
@@ -329,16 +333,16 @@ export function WorkerStep2InspectionView({
                   width: 22,
                   height: 22,
                   borderRadius: 6,
-                  backgroundColor: "#F0FDFA",
+                  backgroundColor: "#bbeddc",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Text style={{ fontSize: 11.5, fontWeight: "900", color: "#0F8B8D" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "900", color: "#00372c" }}>
                   1
                 </Text>
               </View>
-              <Text style={{ fontSize: 13, fontWeight: "900", color: "#1E293B" }}>
+              <Text style={{ fontSize: 13, fontWeight: "900", color: "#1a1c1b" }}>
                 Fault Diagnosis & Findings
               </Text>
             </View>
@@ -350,16 +354,16 @@ export function WorkerStep2InspectionView({
               numberOfLines={4}
               textAlignVertical="top"
               placeholder="Describe root cause of fault (e.g., burnt circuit breaker, loose wiring joint, motor capacitor failure)..."
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor="#707975"
               style={{
                 minHeight: 96,
                 borderRadius: 12,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 padding: 12,
                 fontSize: 13,
-                color: "#1E293B",
+                color: "#1a1c1b",
               }}
             />
           </View>
@@ -370,7 +374,7 @@ export function WorkerStep2InspectionView({
               gap: 8,
               paddingTop: 12,
               borderTopWidth: 1,
-              borderTopColor: "#F1F5F9",
+              borderTopColor: "#f4f4f2",
             }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -379,16 +383,16 @@ export function WorkerStep2InspectionView({
                   width: 22,
                   height: 22,
                   borderRadius: 6,
-                  backgroundColor: "#F0FDFA",
+                  backgroundColor: "#bbeddc",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Text style={{ fontSize: 11.5, fontWeight: "900", color: "#0F8B8D" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "900", color: "#00372c" }}>
                   2
                 </Text>
               </View>
-              <Text style={{ fontSize: 13, fontWeight: "900", color: "#1E293B" }}>
+              <Text style={{ fontSize: 13, fontWeight: "900", color: "#1a1c1b" }}>
                 Proposed Repair Cost (Rs.)
               </Text>
             </View>
@@ -398,15 +402,15 @@ export function WorkerStep2InspectionView({
                 flexDirection: "row",
                 alignItems: "center",
                 borderRadius: 12,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 paddingHorizontal: 14,
                 height: 48,
                 gap: 8,
               }}
             >
-              <Text style={{ fontSize: 14, fontWeight: "900", color: "#94A3B8" }}>
+              <Text style={{ fontSize: 14, fontWeight: "900", color: "#707975" }}>
                 Rs
               </Text>
               <TextInput
@@ -414,12 +418,12 @@ export function WorkerStep2InspectionView({
                 onChangeText={(t) => setRepairPrice(t.replace(/[^0-9]/g, ""))}
                 keyboardType="number-pad"
                 placeholder="1500"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor="#707975"
                 style={{
                   flex: 1,
                   fontSize: 15,
                   fontWeight: "900",
-                  color: "#123B5D",
+                  color: "#002018",
                 }}
               />
             </View>
@@ -431,7 +435,7 @@ export function WorkerStep2InspectionView({
               gap: 10,
               paddingTop: 12,
               borderTopWidth: 1,
-              borderTopColor: "#F1F5F9",
+              borderTopColor: "#f4f4f2",
             }}
           >
             <View
@@ -447,21 +451,21 @@ export function WorkerStep2InspectionView({
                     width: 22,
                     height: 22,
                     borderRadius: 6,
-                    backgroundColor: "#F0FDFA",
+                    backgroundColor: "#bbeddc",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
                 >
-                  <Text style={{ fontSize: 11.5, fontWeight: "900", color: "#0F8B8D" }}>
+                  <Text style={{ fontSize: 11.5, fontWeight: "900", color: "#00372c" }}>
                     3
                   </Text>
                 </View>
-                <Text style={{ fontSize: 13, fontWeight: "900", color: "#1E293B" }}>
+                <Text style={{ fontSize: 13, fontWeight: "900", color: "#1a1c1b" }}>
                   Fault Photo Evidence
                 </Text>
               </View>
 
-              <Text style={{ fontSize: 12, fontWeight: "700", color: "#64748B" }}>
+              <Text style={{ fontSize: 12, fontWeight: "700", color: "#404945" }}>
                 {photos.length} {photos.length === 1 ? "photo" : "photos"}
               </Text>
             </View>
@@ -476,7 +480,7 @@ export function WorkerStep2InspectionView({
                     borderRadius: 12,
                     overflow: "hidden",
                     borderWidth: 1,
-                    borderColor: "#E2E8F0",
+                    borderColor: "#c0c8c4",
                     position: "relative",
                   }}
                 >
@@ -515,8 +519,8 @@ export function WorkerStep2InspectionView({
                   borderRadius: 12,
                   borderWidth: 2,
                   borderStyle: "dashed",
-                  borderColor: "#CBD5E1",
-                  backgroundColor: "#F8FAFC",
+                  borderColor: "#c0c8c4",
+                  backgroundColor: "#f9f9f7",
                   alignItems: "center",
                   justifyContent: "center",
                   padding: 6,
@@ -529,23 +533,23 @@ export function WorkerStep2InspectionView({
                     borderRadius: 999,
                     backgroundColor: "#FFFFFF",
                     borderWidth: 1,
-                    borderColor: "#E2E8F0",
+                    borderColor: "#c0c8c4",
                     alignItems: "center",
                     justifyContent: "center",
                     marginBottom: 4,
                   }}
                 >
                   {uploading ? (
-                    <ActivityIndicator size="small" color="#0F8B8D" />
+                    <ActivityIndicator size="small" color="#00372c" />
                   ) : (
-                    <Camera size={16} color="#0F8B8D" />
+                    <Camera size={16} color="#00372c" />
                   )}
                 </View>
                 <Text
                   style={{
                     fontSize: 10.5,
                     fontWeight: "700",
-                    color: "#64748B",
+                    color: "#404945",
                     textAlign: "center",
                   }}
                 >
@@ -556,7 +560,7 @@ export function WorkerStep2InspectionView({
 
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
               <CheckCircle2 size={14} color="#059669" />
-              <Text style={{ flex: 1, fontSize: 11.5, color: "#64748B" }}>
+              <Text style={{ flex: 1, fontSize: 11.5, color: "#404945" }}>
                 Clear photos help customer approve quote instantly.
               </Text>
             </View>
@@ -564,13 +568,14 @@ export function WorkerStep2InspectionView({
         </View>
 
         {/* ON-SITE DIAGNOSTIC Gradient Card */}
-        <View
-          style={{
-            borderRadius: 24,
-            overflow: "hidden",
-            backgroundColor: "#123B5D",
-          }}
-        >
+        <View style={[{ borderRadius: 24 }, Shadows.elevatedCard]}>
+          <View
+            style={{
+              borderRadius: 24,
+              overflow: "hidden",
+              backgroundColor: "#002018",
+            }}
+          >
           <Svg
             width="100%"
             height="100%"
@@ -578,8 +583,8 @@ export function WorkerStep2InspectionView({
           >
             <Defs>
               <LinearGradient id="diagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <Stop offset="0%" stopColor="#123B5D" />
-                <Stop offset="100%" stopColor="#0F8B8D" />
+                <Stop offset="0%" stopColor="#002018" />
+                <Stop offset="100%" stopColor="#00372c" />
               </LinearGradient>
             </Defs>
             <Rect x="0" y="0" width="100%" height="100%" fill="url(#diagGrad)" />
@@ -597,7 +602,7 @@ export function WorkerStep2InspectionView({
                 style={{
                   fontSize: 11,
                   fontWeight: "800",
-                  color: "#99F6E4",
+                  color: "#9fd1c1",
                   letterSpacing: 0.6,
                 }}
               >
@@ -630,7 +635,7 @@ export function WorkerStep2InspectionView({
                 justifyContent: "space-between",
               }}
             >
-              <Text style={{ fontSize: 12, color: "#CCFBF1" }}>
+              <Text style={{ fontSize: 12, color: "#bbeddc" }}>
                 Agreed Visit Fee:
               </Text>
               <Text style={{ fontSize: 12.5, fontWeight: "900", color: "#FFFFFF" }}>
@@ -639,46 +644,50 @@ export function WorkerStep2InspectionView({
             </View>
           </View>
         </View>
+        </View>
 
         {/* Total Quotation Summary Box */}
         <View
-          style={{
-            borderRadius: 16,
-            backgroundColor: "#F8FAFC",
-            borderWidth: 1,
-            borderColor: "rgba(226, 232, 240, 0.9)",
-            padding: 16,
-            gap: 10,
-          }}
+          style={[
+            {
+              borderRadius: 16,
+              backgroundColor: "#f9f9f7",
+              borderWidth: 1,
+              borderColor: "rgba(226, 232, 240, 0.9)",
+              padding: 16,
+              gap: 10,
+            },
+            Shadows.innerCard,
+          ]}
         >
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <Text style={{ fontSize: 12.5, color: "#475569" }}>Agreed Visit Fee:</Text>
-            <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#1E293B" }}>
+            <Text style={{ fontSize: 12.5, color: "#404945" }}>Agreed Visit Fee:</Text>
+            <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#1a1c1b" }}>
               {formatRs(agreedVisitFee)}
             </Text>
           </View>
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <Text style={{ fontSize: 12.5, color: "#475569" }}>
+            <Text style={{ fontSize: 12.5, color: "#404945" }}>
               Proposed Repair Estimate:
             </Text>
-            <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#1E293B" }}>
+            <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#1a1c1b" }}>
               {formatRs(numRepairPrice)}
             </Text>
           </View>
           <View
             style={{
               borderTopWidth: 1,
-              borderTopColor: "#E2E8F0",
+              borderTopColor: "#c0c8c4",
               paddingTop: 10,
               flexDirection: "row",
               justifyContent: "space-between",
               alignItems: "center",
             }}
           >
-            <Text style={{ fontSize: 14, fontWeight: "900", color: "#123B5D" }}>
+            <Text style={{ fontSize: 14, fontWeight: "900", color: "#002018" }}>
               Total Job Value:
             </Text>
-            <Text style={{ fontSize: 17, fontWeight: "900", color: "#0F8B8D" }}>
+            <Text style={{ fontSize: 17, fontWeight: "900", color: "#00372c" }}>
               {formatRs(agreedVisitFee + numRepairPrice)}
             </Text>
           </View>
@@ -686,48 +695,50 @@ export function WorkerStep2InspectionView({
 
         {error ? (
           <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-            <AlertCircle size={15} color="#DC2626" />
+            <AlertCircle size={15} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-medium text-rose-700">{error}</Text>
           </View>
         ) : null}
 
         {/* Submit Quotation CTA */}
-        <Pressable
-          disabled={submitting}
-          onPress={() => void handleSubmit()}
-          style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            height: 54,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "#123B5D",
-            opacity: submitting ? 0.8 : 1,
-          }}
-        >
-          <Svg
-            width="100%"
-            height="100%"
-            style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+        <View style={[{ borderRadius: 16 }, Shadows.primaryButton]}>
+          <Pressable
+            disabled={submitting}
+            onPress={() => void handleSubmit()}
+            style={{
+              borderRadius: 16,
+              overflow: "hidden",
+              height: 54,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: "#002018",
+              opacity: submitting ? 0.8 : 1,
+            }}
           >
-            <Defs>
-              <LinearGradient id="submitQuoteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <Stop offset="0%" stopColor="#123B5D" />
-                <Stop offset="100%" stopColor="#0F8B8D" />
-              </LinearGradient>
-            </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#submitQuoteGrad)" />
-          </Svg>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {submitting ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
-            ) : null}
-            <Text style={{ fontSize: 15, fontWeight: "800", color: "#FFFFFF" }}>
-              {submitting ? "Submitting Quotation..." : "Submit Quotation to Customer"}
-            </Text>
-            {!submitting ? <ArrowRight size={16} color="#FFFFFF" /> : null}
-          </View>
-        </Pressable>
+            <Svg
+              width="100%"
+              height="100%"
+              style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+            >
+              <Defs>
+                <LinearGradient id="submitQuoteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <Stop offset="0%" stopColor="#002018" />
+                  <Stop offset="100%" stopColor="#00372c" />
+                </LinearGradient>
+              </Defs>
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#submitQuoteGrad)" />
+            </Svg>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {submitting ? (
+                <ActivityIndicator size="small" color="#FFFFFF" />
+              ) : null}
+              <Text style={{ fontSize: 15, fontWeight: "800", color: "#FFFFFF" }}>
+                {submitting ? "Submitting Quotation..." : "Submit Quotation to Customer"}
+              </Text>
+              {!submitting ? <ArrowRight size={16} color="#FFFFFF" /> : null}
+            </View>
+          </Pressable>
+        </View>
       </ScrollView>
 
       {/* Cancel Visit Modal */}
@@ -757,11 +768,11 @@ export function WorkerStep2InspectionView({
             }}
           >
             <View className="flex-row items-center justify-between">
-              <Text style={{ fontSize: 16, fontWeight: "800", color: "#0F172A" }}>
+              <Text style={{ fontSize: 16, fontWeight: "800", color: "#1a1c1b" }}>
                 Cancel Visit
               </Text>
               <Pressable onPress={() => setCancelOpen(false)}>
-                <X size={18} color="#64748B" />
+                <X size={18} color="#404945" />
               </Pressable>
             </View>
             <Input

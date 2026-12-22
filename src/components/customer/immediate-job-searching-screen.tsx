@@ -35,6 +35,7 @@ import {
 import { formatRs } from "@/lib/money";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 const URGENT_OFFER_TTL_SECONDS = 50;
 
@@ -314,14 +315,14 @@ export function ImmediateJobSearchingScreen({
     >
       <StatusBar barStyle="dark-content" />
       <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
-        <View className="flex-1 bg-[#F8FAFC]">
+        <View className="flex-1 bg-[#f9f9f7]">
         {/* Top Bar */}
         <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
           <View className="flex-row items-center gap-2">
-            <View className="h-7 w-7 rounded-lg bg-[#0F8B8D] items-center justify-center">
+            <View className="h-7 w-7 rounded-lg bg-[#00372c] items-center justify-center">
               <Zap size={15} color="#FFFFFF" />
             </View>
-            <Text className="text-base font-extrabold text-[#123B5D]">
+            <Text className="text-base font-extrabold text-[#002018]">
               Urgent Dispatch
             </Text>
           </View>
@@ -330,7 +331,7 @@ export function ImmediateJobSearchingScreen({
             disabled={cancelling}
             className="flex-row items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-3 py-1"
           >
-            <X size={13} color="#DC2626" />
+            <X size={13} color="#ba1a1a" />
             <Text className="text-xs font-bold text-rose-600">Cancel</Text>
           </Pressable>
         </View>
@@ -338,15 +339,15 @@ export function ImmediateJobSearchingScreen({
         <ScrollView contentContainerClassName="p-4 gap-5 pb-10">
           {acceptedPin ? (
             <View className="bg-emerald-50 border border-emerald-200 rounded-3xl p-6 items-center gap-2">
-              <CheckCircle2 size={36} color="#16A34A" />
-              <Text className="text-lg font-extrabold text-[#123B5D]">
+              <CheckCircle2 size={36} color="#2a6959" />
+              <Text className="text-lg font-extrabold text-[#002018]">
                 Technician Booked!
               </Text>
               <Text className="text-xs font-medium text-slate-600 text-center">
                 Share this doorstep PIN upon arrival:
               </Text>
               <View className="px-5 py-2 rounded-2xl bg-white border border-emerald-200 mt-1">
-                <Text className="text-2xl font-extrabold tracking-widest text-[#0F8B8D]">
+                <Text className="text-2xl font-extrabold tracking-widest text-[#00372c]">
                   {acceptedPin}
                 </Text>
               </View>
@@ -354,32 +355,35 @@ export function ImmediateJobSearchingScreen({
           ) : null}
 
           {/* Radar Searching Hero */}
-          <View className="bg-white rounded-3xl border border-slate-200 p-6 items-center gap-3">
+          <View style={Shadows.subtleCard} className="bg-white rounded-3xl border border-slate-200 p-6 items-center gap-3">
             <View className="h-24 w-24 items-center justify-center">
               <Animated.View
                 style={{
                   transform: [{ scale: ringScale }],
                   opacity: ringOpacity,
                 }}
-                className="absolute h-16 w-16 rounded-full bg-[#0F8B8D]"
+                className="absolute h-16 w-16 rounded-full bg-[#bbeddc]"
               />
-              <View className="h-16 w-16 rounded-full bg-[#0F8B8D] items-center justify-center shadow-lg">
+              <View
+                style={Shadows.radarGlow}
+                className="h-16 w-16 rounded-full bg-[#00372c] items-center justify-center"
+              >
                 <Radio size={28} color="#FFFFFF" />
               </View>
             </View>
 
             <View className="flex-row items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200">
-              <Zap size={12} color="#D97706" />
+              <Zap size={12} color="#855400" />
               <Text className="text-[11px] font-bold text-amber-700">
                 Searching Nearby Verified Pros
               </Text>
             </View>
 
-            <Text className="text-xl font-extrabold text-[#123B5D] text-center">
+            <Text className="text-xl font-extrabold text-[#002018] text-center">
               Finding {categoryName || "a Technician"} Now
             </Text>
             <View className="flex-row items-center gap-1">
-              <MapPin size={13} color="#0F8B8D" />
+              <MapPin size={13} color="#00372c" />
               <Text className="text-xs font-semibold text-slate-500">
                 Broadcasting in {area || "Peshawar"}
               </Text>
@@ -388,7 +392,7 @@ export function ImmediateJobSearchingScreen({
 
           {error ? (
             <View className="flex-row items-center gap-2 rounded-xl bg-error/10 p-3">
-              <AlertCircle size={15} color="#DC2626" />
+              <AlertCircle size={15} color="#ba1a1a" />
               <Text className="flex-1 text-xs font-medium text-error">
                 {error}
               </Text>
@@ -398,12 +402,12 @@ export function ImmediateJobSearchingScreen({
           {/* Live Incoming Offers */}
           <View className="gap-3">
             <View className="flex-row items-center justify-between">
-              <Text className="text-base font-extrabold text-[#123B5D]">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Live Incoming Offers ({visibleOffers.length})
               </Text>
               <View className="flex-row items-center gap-1.5">
-                <ActivityIndicator size="small" color="#0F8B8D" />
-                <Text className="text-[11px] font-semibold text-[#0F8B8D]">
+                <ActivityIndicator size="small" color="#00372c" />
+                <Text className="text-[11px] font-semibold text-[#00372c]">
                   Live
                 </Text>
               </View>
@@ -411,8 +415,8 @@ export function ImmediateJobSearchingScreen({
 
             {visibleOffers.length === 0 ? (
               <View className="bg-white rounded-2xl border border-dashed border-slate-300 p-6 items-center gap-2">
-                <Clock size={24} color="#94A3B8" />
-                <Text className="text-sm font-bold text-[#123B5D]">
+                <Clock size={24} color="#707975" />
+                <Text className="text-sm font-bold text-[#002018]">
                   Waiting for technicians to respond...
                 </Text>
                 <Text className="text-xs text-slate-500 text-center">
@@ -433,7 +437,8 @@ export function ImmediateJobSearchingScreen({
                 return (
                   <View
                     key={offer.id}
-                    className="bg-white rounded-2xl border border-[#0F8B8D]/30 p-4 gap-3 shadow-sm"
+                    style={Shadows.elevatedCard}
+                    className="bg-white rounded-2xl border border-[#00372c]/30 p-4 gap-3"
                   >
                     <View className="flex-row items-center justify-between gap-3">
                       <View className="flex-row items-center gap-3 flex-1">
@@ -443,20 +448,20 @@ export function ImmediateJobSearchingScreen({
                           size={48}
                         />
                         <View className="flex-1">
-                          <Text className="text-sm font-bold text-[#123B5D]">
+                          <Text className="text-sm font-bold text-[#002018]">
                             {name}
                           </Text>
                           <View className="flex-row items-center gap-2 mt-0.5">
                             <View className="flex-row items-center gap-0.5">
-                              <Star size={12} color="#F59E0B" />
-                              <Text className="text-xs font-bold text-[#F59E0B]">
+                              <Star size={12} color="#fcaa33" />
+                              <Text className="text-xs font-bold text-[#fcaa33]">
                                 {offer.worker?.rating
                                   ? offer.worker.rating.toFixed(1)
                                   : "New"}
                               </Text>
                             </View>
                             <View className="flex-row items-center gap-0.5">
-                              <ShieldCheck size={12} color="#16A34A" />
+                              <ShieldCheck size={12} color="#2a6959" />
                               <Text className="text-[11px] font-semibold text-emerald-700">
                                 Verified
                               </Text>
@@ -471,7 +476,7 @@ export function ImmediateJobSearchingScreen({
                             {remaining}s left
                           </Text>
                         </View>
-                        <Text className="text-lg font-extrabold text-[#0F766E]">
+                        <Text className="text-lg font-extrabold text-[#00372c]">
                           {formatRs(fee)}
                         </Text>
                       </View>
@@ -479,7 +484,7 @@ export function ImmediateJobSearchingScreen({
 
                     <View className="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
                       <View
-                        className="h-full bg-[#0F8B8D]"
+                        className="h-full bg-[#00372c]"
                         style={{ width: `${pct}%` }}
                       />
                     </View>
@@ -499,7 +504,7 @@ export function ImmediateJobSearchingScreen({
                         Decline
                       </Button>
                       <Button
-                        className="flex-1 bg-[#0F766E]"
+                        className="flex-1 bg-[#00372c]"
                         loading={isAccepting}
                         onPress={() => handleAccept(offer)}
                       >

@@ -42,7 +42,7 @@ export default function WorkerRepairScreen() {
 
   if (loadingJob || !job) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+      <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
         <ScreenHeader title="Repair Execution" showBack />
         <LoadingState label="Loading repair workspace..." />
       </SafeAreaView>
@@ -92,16 +92,16 @@ export default function WorkerRepairScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <ScreenHeader title="Repair Execution" showBack />
       <ScrollView contentContainerClassName="p-4 gap-4 pb-10">
         <Card className="gap-4 py-5">
           <View className="items-center gap-2">
             <View className="h-14 w-14 items-center justify-center rounded-full bg-teal/10">
-              <Wrench size={26} color="#0F766E" />
+              <Wrench size={26} color="#00372c" />
             </View>
             <Badge label={jobStatus} tone={isDeclined ? "orange" : "teal"} dot />
-            <Text className="text-center text-lg font-extrabold text-[#123B5D]">
+            <Text className="text-center text-lg font-extrabold text-[#002018]">
               {isDeclined
                 ? "Repair Declined · Visit-Only Settlement"
                 : isInProgress
@@ -113,24 +113,24 @@ export default function WorkerRepairScreen() {
           <View className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 gap-2">
             <View className="flex-row items-center justify-between">
               <Text className="text-xs text-slate-600">Diagnostic Visit Fee</Text>
-              <Text className="text-xs font-bold text-[#123B5D]">
+              <Text className="text-xs font-bold text-[#002018]">
                 {formatRs(visitFee)}
               </Text>
             </View>
             {!isDeclined ? (
               <View className="flex-row items-center justify-between">
                 <Text className="text-xs text-slate-600">Agreed Repair Amount</Text>
-                <Text className="text-xs font-bold text-[#123B5D]">
+                <Text className="text-xs font-bold text-[#002018]">
                   {formatRs(repairFee)}
                 </Text>
               </View>
             ) : null}
             <View className="my-1 h-px bg-slate-200" />
             <View className="flex-row items-center justify-between">
-              <Text className="text-xs font-extrabold text-[#123B5D]">
+              <Text className="text-xs font-extrabold text-[#002018]">
                 Total Settlement
               </Text>
-              <Text className="text-base font-extrabold text-[#0F8B8D]">
+              <Text className="text-base font-extrabold text-[#00372c]">
                 {formatRs(isDeclined ? visitFee : visitFee + repairFee)}
               </Text>
             </View>
@@ -138,7 +138,7 @@ export default function WorkerRepairScreen() {
 
           {error ? (
             <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-              <AlertCircle size={15} color="#DC2626" />
+              <AlertCircle size={15} color="#ba1a1a" />
               <Text className="flex-1 text-xs font-medium text-rose-700">
                 {error}
               </Text>

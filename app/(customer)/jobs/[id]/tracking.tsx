@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
+  ArrowLeft,
   Bell,
   Calendar,
   Check,
@@ -45,6 +46,7 @@ import { formatRs } from "@/lib/money";
 import { formatOrderCode } from "@/lib/order-code";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 type StepStatus = "completed" | "current" | "pending";
 
@@ -258,8 +260,8 @@ export default function CustomerJobTrackingScreen() {
         explanation:
           "Your technician has completed the visit. Review the summary or leave feedback below.",
         nextStep: "Service complete. You can rate your technician anytime from My Bookings.",
-        dotColor: "#16A34A",
-        barColor: "#16A34A",
+        dotColor: "#2a6959",
+        barColor: "#2a6959",
       };
     }
     if (isInspection) {
@@ -269,8 +271,8 @@ export default function CustomerJobTrackingScreen() {
           "Doorstep PIN verified. The technician is inside inspecting the fault and preparing next steps.",
         nextStep:
           "Wait for the diagnostic findings or repair quote approval prompt if repairs are needed.",
-        dotColor: "#16A34A",
-        barColor: "#0F766E",
+        dotColor: "#2a6959",
+        barColor: "#00372c",
       };
     }
     if (isArrived) {
@@ -279,8 +281,8 @@ export default function CustomerJobTrackingScreen() {
         explanation:
           "Your technician is outside. Ask for their 4-digit Doorstep PIN before allowing entry.",
         nextStep: "Verify the 4-digit Doorstep PIN to begin the on-site inspection.",
-        dotColor: "#F59E0B",
-        barColor: "#F59E0B",
+        dotColor: "#fcaa33",
+        barColor: "#fcaa33",
       };
     }
     if (isEnRoute) {
@@ -289,8 +291,8 @@ export default function CustomerJobTrackingScreen() {
         explanation:
           "Your assigned technician has started the trip and is sharing live GPS location updates.",
         nextStep: "Once the technician arrives, you will receive a Doorstep PIN verification prompt.",
-        dotColor: "#16A34A",
-        barColor: "#0F766E",
+        dotColor: "#2a6959",
+        barColor: "#00372c",
       };
     }
     return {
@@ -298,8 +300,8 @@ export default function CustomerJobTrackingScreen() {
       explanation:
         "Your visit is confirmed. The technician will begin travel to your location at the scheduled time.",
       nextStep: "Live tracking will activate as soon as the technician begins traveling.",
-      dotColor: "#0F766E",
-      barColor: "#123B5D",
+      dotColor: "#00372c",
+      barColor: "#002018",
     };
   }, [isArrived, isCompleted, isEnRoute, isInspection]);
 
@@ -353,7 +355,7 @@ export default function CustomerJobTrackingScreen() {
     workerCoords.longitude !== 0;
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       <CustomerArrivalOtpModal
@@ -394,32 +396,6 @@ export default function CustomerJobTrackingScreen() {
         />
       ) : null}
 
-      {/* Top Bar matching CustomerHeader */}
-      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#F8FAFC]">
-        <Pressable
-          onPress={() => setDrawerOpen(true)}
-          hitSlop={8}
-          className="h-10 w-10 items-center justify-center rounded-xl"
-        >
-          <Menu size={22} color="#123B5D" />
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push("/(customer)/notifications")}
-          hitSlop={8}
-          className="relative h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
-        >
-          <Bell size={18} color="#123B5D" />
-          {unreadCount > 0 ? (
-            <View className="absolute -top-1 -right-1 h-4 min-w-[16px] px-1 rounded-full bg-rose-500 items-center justify-center">
-              <Text className="text-[9px] font-extrabold text-white">
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </Text>
-            </View>
-          ) : null}
-        </Pressable>
-      </View>
-
       <ScrollView
         contentContainerStyle={{ paddingBottom: 32 }}
         refreshControl={
@@ -429,38 +405,183 @@ export default function CustomerJobTrackingScreen() {
               void refetchJob();
               void refetchVisits();
             }}
-            tintColor="#0F766E"
+            tintColor="#00372c"
           />
         }
       >
-        {/* A. PAGE HEADER */}
-        <View className="px-4 pt-4 pb-4 border-b border-slate-200 bg-[#F8FAFC] gap-2.5">
-          <View className="flex-row items-center gap-2 flex-wrap">
-            <View className="px-2.5 py-0.5 rounded-full bg-[#123B5D]/5 border border-[#123B5D]/10">
-              <Text className="text-xs font-bold text-[#123B5D]">{orderCode}</Text>
-            </View>
-            <View className="px-2.5 py-0.5 rounded-full bg-[#0F766E]/10 border border-[#0F766E]/20">
-              <Text className="text-xs font-semibold text-[#0F766E]">
-                {categoryName}
+        {/* Map-First Full-Bleed Upper View */}
+        <View style={{ height: 310, width: "100%", position: "relative", backgroundColor: "#eeeeec" }}>
+          <MapView
+            ref={mapRef}
+            style={{ width: "100%", height: 310 }}
+            mapType="standard"
+            region={{
+              latitude: isEnRoute && hasWorkerCoords ? workerCoords.latitude! : custLat,
+              longitude: isEnRoute && hasWorkerCoords ? workerCoords.longitude! : custLng,
+              latitudeDelta: 0.02,
+              longitudeDelta: 0.02,
+            }}
+          >
+            <Marker
+              coordinate={{ latitude: custLat, longitude: custLng }}
+              title="Service Address"
+            >
+              <View className="h-9 w-9 rounded-full bg-[#002018] border-2 border-white items-center justify-center">
+                <MapPin size={16} color="#FFFFFF" />
+              </View>
+            </Marker>
+            {isEnRoute && hasWorkerCoords ? (
+              <>
+                <Marker
+                  coordinate={{
+                    latitude: workerCoords.latitude!,
+                    longitude: workerCoords.longitude!,
+                  }}
+                  title={techName}
+                >
+                  <View className="h-9 w-9 rounded-full bg-[#00372c] border-2 border-white items-center justify-center">
+                    <Navigation size={15} color="#FFFFFF" />
+                  </View>
+                </Marker>
+                <Polyline
+                  coordinates={[
+                    {
+                      latitude: workerCoords.latitude!,
+                      longitude: workerCoords.longitude!,
+                    },
+                    { latitude: custLat, longitude: custLng },
+                  ]}
+                  strokeColor="#00372c"
+                  strokeWidth={3.5}
+                  lineDashPattern={[6, 6]}
+                />
+              </>
+            ) : null}
+          </MapView>
+
+          {/* Floating Top Overlay Controls */}
+          <View
+            style={{
+              position: "absolute",
+              top: 12,
+              left: 14,
+              right: 14,
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <Pressable
+              onPress={() => router.replace("/(customer)/jobs")}
+              style={[
+                {
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  backgroundColor: "#FFFFFF",
+                  paddingHorizontal: 12,
+                  paddingVertical: 8,
+                  borderRadius: 999,
+                },
+                Shadows.elevatedCard,
+              ]}
+            >
+              <ArrowLeft size={16} color="#002018" />
+              <Text className="text-xs font-extrabold text-[#002018]">
+                My Bookings
               </Text>
+            </Pressable>
+
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              <View
+                style={[
+                  {
+                    flexDirection: "row",
+                    alignItems: "center",
+                    gap: 6,
+                    backgroundColor: "#002018",
+                    paddingHorizontal: 12,
+                    paddingVertical: 8,
+                    borderRadius: 999,
+                  },
+                  Shadows.elevatedCard,
+                ]}
+              >
+                <View
+                  style={{
+                    width: 7,
+                    height: 7,
+                    borderRadius: 999,
+                    backgroundColor: isEnRoute ? "#fcaa33" : "#9fd1c1",
+                  }}
+                />
+                <Text className="text-[11px] font-extrabold text-white">
+                  {orderCode} · {isEnRoute ? "En Route" : isArrived ? "Arrived" : isCompleted ? "Done" : categoryName}
+                </Text>
+              </View>
+
+              <Pressable
+                onPress={() =>
+                  mapRef.current?.animateToRegion(
+                    {
+                      latitude: isEnRoute && hasWorkerCoords ? workerCoords.latitude! : custLat,
+                      longitude: isEnRoute && hasWorkerCoords ? workerCoords.longitude! : custLng,
+                      latitudeDelta: 0.02,
+                      longitudeDelta: 0.02,
+                    },
+                    350
+                  )
+                }
+                style={[
+                  {
+                    width: 36,
+                    height: 36,
+                    borderRadius: 999,
+                    backgroundColor: "#FFFFFF",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  },
+                  Shadows.elevatedCard,
+                ]}
+              >
+                <Crosshair size={16} color="#002018" />
+              </Pressable>
             </View>
           </View>
-
-          <Text className="text-2xl font-extrabold text-[#123B5D] tracking-tight">
-            Track Your Visit
-          </Text>
-
-          <Pressable
-            onPress={() => router.replace("/(customer)/jobs")}
-            className="self-start px-4 py-2 rounded-xl bg-[#123B5D]"
-          >
-            <Text className="text-xs font-bold text-white">My Bookings</Text>
-          </Pressable>
         </View>
 
-        <View className="px-4 pt-4 gap-4">
+        {/* Native Rounded Sheet Body */}
+        <View
+          style={[
+            {
+              marginTop: -24,
+              borderTopLeftRadius: 28,
+              borderTopRightRadius: 28,
+              backgroundColor: "#f9f9f7",
+              paddingTop: 10,
+              paddingHorizontal: 16,
+              gap: 14,
+            },
+            Shadows.modalSheet,
+          ]}
+        >
+          {/* Sheet Drag Handle */}
+          <View style={{ alignItems: "center", paddingBottom: 2 }}>
+            <View
+              style={{
+                width: 40,
+                height: 4,
+                borderRadius: 999,
+                backgroundColor: "#c0c8c4",
+              }}
+            />
+          </View>
+
           {/* B. MAIN TRACKING & TIMELINE CARD */}
-          <View className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+          <View
+            style={Shadows.subtleCard}
+            className="bg-white rounded-3xl overflow-hidden"
+          >
             {/* Top Status Accent Bar */}
             <View style={{ height: 6, width: "100%", backgroundColor: stageMeta.barColor }} />
 
@@ -489,7 +610,7 @@ export default function CustomerJobTrackingScreen() {
                     </View>
                   </View>
                   {displayOtp ? (
-                    <Text className="text-xl font-black tracking-widest text-[#0F766E]">
+                    <Text className="text-xl font-black tracking-widest text-[#00372c]">
                       {displayOtp}
                     </Text>
                   ) : (
@@ -516,7 +637,7 @@ export default function CustomerJobTrackingScreen() {
                       Tap to approve, decline, or send a counter-offer.
                     </Text>
                   </View>
-                  <View className="px-3 py-1.5 rounded-xl bg-[#0F766E]">
+                  <View className="px-3 py-1.5 rounded-xl bg-[#00372c]">
                     <Text className="text-[11px] font-bold text-white">Review</Text>
                   </View>
                 </Pressable>
@@ -533,7 +654,7 @@ export default function CustomerJobTrackingScreen() {
                       <Star size={18} color="#FFFFFF" fill="#FFFFFF" />
                     </View>
                     <View className="flex-1">
-                      <Text className="text-xs font-extrabold text-[#123B5D]">
+                      <Text className="text-xs font-extrabold text-[#002018]">
                         Job Completed! Rate Technician
                       </Text>
                       <Text className="text-[11px] text-slate-600 mt-0.5">
@@ -542,7 +663,7 @@ export default function CustomerJobTrackingScreen() {
                     </View>
                   </View>
                   <View className="px-3 py-1.5 rounded-xl bg-amber-500">
-                    <Text className="text-[11px] font-bold text-[#0F172A]">
+                    <Text className="text-[11px] font-bold text-[#1a1c1b]">
                       Rate Now
                     </Text>
                   </View>
@@ -560,7 +681,7 @@ export default function CustomerJobTrackingScreen() {
                       backgroundColor: stageMeta.dotColor,
                     }}
                   />
-                  <Text className="text-base font-extrabold text-[#123B5D] flex-1">
+                  <Text className="text-base font-extrabold text-[#002018] flex-1">
                     {stageMeta.headline}
                   </Text>
                 </View>
@@ -598,7 +719,7 @@ export default function CustomerJobTrackingScreen() {
                             top: 36,
                             bottom: 0,
                             width: 2,
-                            backgroundColor: isStepDone ? "#16A34A" : "#E2E8F0",
+                            backgroundColor: isStepDone ? "#2a6959" : "#c0c8c4",
                           }}
                         />
                       ) : null}
@@ -612,12 +733,12 @@ export default function CustomerJobTrackingScreen() {
                           alignItems: "center",
                           justifyContent: "center",
                           backgroundColor: isStepDone
-                            ? "#16A34A"
+                            ? "#2a6959"
                             : isStepCurrent
-                            ? "#0F766E"
+                            ? "#00372c"
                             : "#FFFFFF",
                           borderWidth: isStepDone || isStepCurrent ? 0 : 1.5,
-                          borderColor: "#CBD5E1",
+                          borderColor: "#c0c8c4",
                           zIndex: 1,
                         }}
                       >
@@ -638,24 +759,24 @@ export default function CustomerJobTrackingScreen() {
                           <Text
                             className={`text-xs ${
                               isStepCurrent
-                                ? "font-extrabold text-[#0F766E]"
+                                ? "font-extrabold text-[#00372c]"
                                 : isStepDone
-                                ? "font-bold text-[#123B5D]"
+                                ? "font-bold text-[#002018]"
                                 : "font-medium text-slate-400"
                             }`}
                           >
                             {step.label}
                           </Text>
                           {isStepCurrent ? (
-                            <View className="flex-row items-center gap-1 px-2 py-0.5 rounded-full bg-[#0F766E]/10 border border-[#0F766E]/20">
-                              <View className="h-1.5 w-1.5 rounded-full bg-[#0F766E]" />
-                              <Text className="text-[10px] font-bold text-[#0F766E]">
+                            <View className="flex-row items-center gap-1 px-2 py-0.5 rounded-full bg-[#00372c]/10 border border-[#00372c]/20">
+                              <View className="h-1.5 w-1.5 rounded-full bg-[#00372c]" />
+                              <Text className="text-[10px] font-bold text-[#00372c]">
                                 Current
                               </Text>
                             </View>
                           ) : isStepDone ? (
-                            <View className="px-2 py-0.5 rounded-full bg-[#16A34A]/10">
-                              <Text className="text-[10px] font-semibold text-[#16A34A]">
+                            <View className="px-2 py-0.5 rounded-full bg-[#2a6959]/10">
+                              <Text className="text-[10px] font-semibold text-[#2a6959]">
                                 Done
                               </Text>
                             </View>
@@ -681,8 +802,8 @@ export default function CustomerJobTrackingScreen() {
 
               {/* What to Expect Next */}
               <View className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex-row items-start gap-3">
-                <View className="h-8 w-8 rounded-xl bg-[#0F766E]/10 items-center justify-center mt-0.5">
-                  <Clock size={16} color="#0F766E" />
+                <View className="h-8 w-8 rounded-xl bg-[#00372c]/10 items-center justify-center mt-0.5">
+                  <Clock size={16} color="#00372c" />
                 </View>
                 <View className="flex-1 gap-0.5">
                   <Text className="text-[10.5px] font-bold text-slate-400 uppercase tracking-wider">
@@ -696,149 +817,15 @@ export default function CustomerJobTrackingScreen() {
             </View>
           </View>
 
-          {/* C. LOCATION & LIVE TRACKING MAP CARD */}
-          <View className="bg-white rounded-3xl border border-slate-200 p-5 gap-4 shadow-xs">
-            <View className="flex-row items-center justify-between">
-              <View className="flex-row items-center gap-2.5">
-                <View className="h-8 w-8 rounded-xl bg-[#0F766E]/10 items-center justify-center">
-                  <MapPin size={16} color="#0F766E" />
-                </View>
-                <View>
-                  <Text className="text-sm font-bold text-[#123B5D]">
-                    Location & Live Tracking
-                  </Text>
-                  <Text className="text-[11px] text-slate-500">
-                    {isEnRoute
-                      ? "Live GPS approach updates"
-                      : "Confirmed service address"}
-                  </Text>
-                </View>
-              </View>
-
-              {isEnRoute ? (
-                <View className="flex-row items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#16A34A]/10">
-                  <View className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
-                  <Text className="text-[11px] font-bold text-[#16A34A]">
-                    Active Trip
-                  </Text>
-                </View>
-              ) : null}
-            </View>
-
-            {/* Native Map */}
-            <View
-              style={{
-                borderRadius: 16,
-                borderWidth: 1,
-                borderColor: "#E2E8F0",
-                backgroundColor: "#F1F5F9",
-              }}
-            >
-              <View style={{ height: 260, width: "100%", position: "relative" }}>
-                <MapView
-                  ref={mapRef}
-                  style={{ width: "100%", height: 260 }}
-                  mapType="standard"
-                  region={{
-                    latitude: isEnRoute && hasWorkerCoords ? workerCoords.latitude! : custLat,
-                    longitude: isEnRoute && hasWorkerCoords ? workerCoords.longitude! : custLng,
-                    latitudeDelta: 0.02,
-                    longitudeDelta: 0.02,
-                  }}
-                >
-                  <Marker
-                    coordinate={{ latitude: custLat, longitude: custLng }}
-                    title="Service Address"
-                  >
-                    <View className="h-9 w-9 rounded-full bg-[#123B5D] border-2 border-white items-center justify-center shadow">
-                      <MapPin size={16} color="#FFFFFF" />
-                    </View>
-                  </Marker>
-                  {isEnRoute && hasWorkerCoords ? (
-                    <>
-                      <Marker
-                        coordinate={{
-                          latitude: workerCoords.latitude!,
-                          longitude: workerCoords.longitude!,
-                        }}
-                        title={techName}
-                      >
-                        <View className="h-9 w-9 rounded-full bg-[#0F766E] border-2 border-white items-center justify-center shadow">
-                          <Navigation size={15} color="#FFFFFF" />
-                        </View>
-                      </Marker>
-                      <Polyline
-                        coordinates={[
-                          {
-                            latitude: workerCoords.latitude!,
-                            longitude: workerCoords.longitude!,
-                          },
-                          { latitude: custLat, longitude: custLng },
-                        ]}
-                        strokeColor="#0F766E"
-                        strokeWidth={3.5}
-                        lineDashPattern={[6, 6]}
-                      />
-                    </>
-                  ) : null}
-                </MapView>
-
-                {/* Top-Left Floating Status Pill */}
-                <View className="absolute top-3 left-3 flex-row items-center gap-1.5 bg-white/95 border border-slate-200 rounded-full px-3 py-1.5 shadow-xs">
-                  <MapPin size={12} color="#0F766E" />
-                  <Text className="text-[11px] font-bold text-[#123B5D]">
-                    {isEnRoute ? "Technician En Route" : "Confirmed Service Address"}
-                  </Text>
-                </View>
-
-                {/* Top-Right Recenter Button */}
-                <Pressable
-                  onPress={() =>
-                    mapRef.current?.animateToRegion(
-                      {
-                        latitude: isEnRoute && hasWorkerCoords ? workerCoords.latitude! : custLat,
-                        longitude: isEnRoute && hasWorkerCoords ? workerCoords.longitude! : custLng,
-                        latitudeDelta: 0.02,
-                        longitudeDelta: 0.02,
-                      },
-                      350
-                    )
-                  }
-                  className="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/95 border border-slate-200 items-center justify-center shadow-xs"
-                >
-                  <Crosshair size={15} color="#123B5D" />
-                </Pressable>
-              </View>
-
-              {/* Map Bottom Address Bar */}
-              <View className="flex-row items-center justify-between gap-2 bg-white px-3 py-2.5 border-t border-slate-200">
-                <View className="flex-row items-center gap-1.5 flex-1">
-                  <MapPin size={13} color="#0F766E" />
-                  <Text
-                    className="text-[11px] font-semibold text-slate-700 flex-1"
-                    numberOfLines={1}
-                  >
-                    {job?.address || job?.area || "Service address"}
-                  </Text>
-                </View>
-                <View className="px-2.5 py-0.5 rounded-full bg-[#0F766E]/10">
-                  <Text className="text-[10.5px] font-bold text-[#0F766E]">
-                    Service Address
-                  </Text>
-                </View>
-              </View>
-            </View>
-          </View>
-
-          {/* D. ASSIGNED TECHNICIAN CARD */}
-          <View className="bg-white rounded-3xl border border-slate-200 p-5 gap-4 shadow-xs">
+          {/* C. ASSIGNED TECHNICIAN CARD */}
+          <View style={Shadows.subtleCard} className="bg-white rounded-3xl p-5 gap-4">
             <View className="flex-row items-center justify-between pb-3 border-b border-slate-100">
               <Text className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                 Assigned Technician
               </Text>
-              <View className="flex-row items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0F766E]/10">
-                <UserCheck size={12} color="#0F766E" />
-                <Text className="text-[11px] font-bold text-[#0F766E]">
+              <View className="flex-row items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00372c]/10">
+                <UserCheck size={12} color="#00372c" />
+                <Text className="text-[11px] font-bold text-[#00372c]">
                   Confirmed
                 </Text>
               </View>
@@ -848,12 +835,12 @@ export default function CustomerJobTrackingScreen() {
               <Avatar uri={techAvatar} name={techName} size={54} />
               <View className="flex-1 gap-0.5">
                 <View className="flex-row items-center gap-1.5 flex-wrap">
-                  <Text className="text-sm font-extrabold text-[#123B5D]">
+                  <Text className="text-sm font-extrabold text-[#002018]">
                     {techName}
                   </Text>
-                  <View className="flex-row items-center gap-1 px-2 py-0.5 rounded bg-[#0F766E]/10">
-                    <ShieldCheck size={11} color="#0F766E" />
-                    <Text className="text-[10px] font-bold text-[#0F766E]">
+                  <View className="flex-row items-center gap-1 px-2 py-0.5 rounded bg-[#00372c]/10">
+                    <ShieldCheck size={11} color="#00372c" />
+                    <Text className="text-[10px] font-bold text-[#00372c]">
                       Verified Pro
                     </Text>
                   </View>
@@ -863,7 +850,7 @@ export default function CustomerJobTrackingScreen() {
                 </Text>
                 {techRating && techRating > 0 ? (
                   <View className="flex-row items-center gap-1 pt-0.5">
-                    <Star size={13} color="#F59E0B" fill="#F59E0B" />
+                    <Star size={13} color="#fcaa33" fill="#fcaa33" />
                     <Text className="text-xs font-bold text-amber-600">
                       {techRating.toFixed(1)}
                     </Text>
@@ -876,7 +863,7 @@ export default function CustomerJobTrackingScreen() {
               {techPhone ? (
                 <Pressable
                   onPress={() => void Linking.openURL(`tel:${techPhone}`)}
-                  className="flex-1 flex-row items-center justify-center gap-2 py-3 rounded-xl bg-[#16A34A]"
+                  className="flex-1 flex-row items-center justify-center gap-2 py-3 rounded-xl bg-[#2a6959]"
                 >
                   <Phone size={15} color="#FFFFFF" />
                   <Text className="text-xs font-bold text-white">Call</Text>
@@ -889,44 +876,44 @@ export default function CustomerJobTrackingScreen() {
                     params: { jobId: job?.id || id },
                   })
                 }
-                className="flex-1 flex-row items-center justify-center gap-2 py-3 rounded-xl bg-white border border-[#0F766E]"
+                className="flex-1 flex-row items-center justify-center gap-2 py-3 rounded-xl bg-white border border-[#00372c]"
               >
-                <MessageSquare size={15} color="#0F766E" />
-                <Text className="text-xs font-bold text-[#0F766E]">Message</Text>
+                <MessageSquare size={15} color="#00372c" />
+                <Text className="text-xs font-bold text-[#00372c]">Message</Text>
               </Pressable>
             </View>
           </View>
 
-          {/* E. VISIT DETAILS CARD */}
-          <View className="bg-white rounded-3xl border border-slate-200 p-5 gap-4 shadow-xs">
+          {/* D. VISIT DETAILS CARD */}
+          <View style={Shadows.subtleCard} className="bg-white rounded-3xl p-5 gap-4">
             <Text className="text-xs font-bold text-slate-400 uppercase tracking-wider pb-3 border-b border-slate-100">
               Visit Details
             </Text>
 
             <View className="gap-3.5">
               <View className="flex-row items-start gap-3">
-                <View className="h-8 w-8 rounded-xl bg-[#0F766E]/10 items-center justify-center">
-                  <Wrench size={15} color="#0F766E" />
+                <View className="h-8 w-8 rounded-xl bg-[#00372c]/10 items-center justify-center">
+                  <Wrench size={15} color="#00372c" />
                 </View>
                 <View className="flex-1">
                   <Text className="text-[11px] font-medium text-slate-400">
                     Service Requested
                   </Text>
-                  <Text className="text-xs font-bold text-[#123B5D] mt-0.5">
+                  <Text className="text-xs font-bold text-[#002018] mt-0.5">
                     {job?.title || "Service Request"}
                   </Text>
                 </View>
               </View>
 
               <View className="flex-row items-start gap-3">
-                <View className="h-8 w-8 rounded-xl bg-[#0F766E]/10 items-center justify-center">
-                  <Calendar size={15} color="#0F766E" />
+                <View className="h-8 w-8 rounded-xl bg-[#00372c]/10 items-center justify-center">
+                  <Calendar size={15} color="#00372c" />
                 </View>
                 <View className="flex-1">
                   <Text className="text-[11px] font-medium text-slate-400">
                     Scheduled Date & Time
                   </Text>
-                  <Text className="text-xs font-bold text-[#123B5D] mt-0.5">
+                  <Text className="text-xs font-bold text-[#002018] mt-0.5">
                     {dateStr} • {isImmediate ? "⚡ Immediate" : scheduledTimeLabel || "Scheduled"}
                   </Text>
                 </View>
@@ -940,7 +927,7 @@ export default function CustomerJobTrackingScreen() {
                   <Text className="text-[11px] font-medium text-slate-400">
                     Agreed Visit Charge
                   </Text>
-                  <Text className="text-sm font-extrabold text-[#0F766E] mt-0.5">
+                  <Text className="text-sm font-extrabold text-[#00372c] mt-0.5">
                     {formatRs(visitCharge)}
                   </Text>
                 </View>
@@ -949,13 +936,13 @@ export default function CustomerJobTrackingScreen() {
               {job?.address ? (
                 <View className="flex-row items-start gap-3 pt-3 border-t border-slate-100">
                   <View className="h-8 w-8 rounded-xl bg-slate-100 items-center justify-center">
-                    <MapPin size={15} color="#0F766E" />
+                    <MapPin size={15} color="#00372c" />
                   </View>
                   <View className="flex-1">
                     <Text className="text-[11px] font-medium text-slate-400">
                       Service Address
                     </Text>
-                    <Text className="text-xs font-semibold text-[#123B5D] leading-5 mt-0.5">
+                    <Text className="text-xs font-semibold text-[#002018] leading-5 mt-0.5">
                       {job.address}
                     </Text>
                   </View>
@@ -964,14 +951,14 @@ export default function CustomerJobTrackingScreen() {
             </View>
           </View>
 
-          {/* F. DOORSTEP SAFETY CHECKLIST CARD */}
-          <View className="bg-white rounded-3xl border border-slate-200 p-5 gap-3.5 shadow-xs">
+          {/* E. DOORSTEP SAFETY CHECKLIST CARD */}
+          <View style={Shadows.subtleCard} className="bg-white rounded-3xl p-5 gap-3.5">
             <View className="flex-row items-center gap-3 pb-3 border-b border-slate-100">
-              <View className="h-9 w-9 rounded-2xl bg-[#0F766E]/10 items-center justify-center">
-                <ShieldCheck size={18} color="#0F766E" />
+              <View className="h-9 w-9 rounded-2xl bg-[#00372c]/10 items-center justify-center">
+                <ShieldCheck size={18} color="#00372c" />
               </View>
               <View className="flex-1">
-                <Text className="text-xs font-bold text-[#123B5D]">
+                <Text className="text-xs font-bold text-[#002018]">
                   Doorstep Safety Checklist
                 </Text>
                 <Text className="text-[11px] text-slate-500">
@@ -996,11 +983,12 @@ export default function CustomerJobTrackingScreen() {
             ].map((item) => (
               <View
                 key={item.title}
+                style={Shadows.innerCard}
                 className="flex-row items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200"
               >
-                <CheckCircle2 size={16} color="#0F766E" className="mt-0.5" />
+                <CheckCircle2 size={16} color="#00372c" className="mt-0.5" />
                 <View className="flex-1 gap-0.5">
-                  <Text className="text-xs font-bold text-[#123B5D]">
+                  <Text className="text-xs font-bold text-[#002018]">
                     {item.title}
                   </Text>
                   <Text className="text-[11px] text-slate-500 leading-4">

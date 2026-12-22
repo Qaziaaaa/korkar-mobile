@@ -4,7 +4,7 @@ import { ActivityIndicator, Text, View } from "react-native";
 export function LoadingState({ label = "Loading..." }: { label?: string }) {
   return (
     <View className="flex-1 items-center justify-center py-12">
-      <ActivityIndicator size="large" color="#0F766E" />
+      <ActivityIndicator size="large" color="#00372c" />
       <Text className="mt-3 text-xs font-medium text-muted-foreground">
         {label}
       </Text>

@@ -42,8 +42,8 @@ export default function WorkerVerificationStatusScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-[#F8FAFC]" edges={["top"]}>
-        <ActivityIndicator size="large" color="#0F8B8D" />
+      <SafeAreaView className="flex-1 items-center justify-center bg-[#f9f9f7]" edges={["top"]}>
+        <ActivityIndicator size="large" color="#00372c" />
       </SafeAreaView>
     );
   }
@@ -68,13 +68,13 @@ export default function WorkerVerificationStatusScreen() {
             height: 40,
             borderRadius: 999,
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             backgroundColor: "#FFFFFF",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Home size={18} color="#123B5D" />
+          <Home size={18} color="#002018" />
         </Pressable>
 
         <Pressable
@@ -84,13 +84,13 @@ export default function WorkerVerificationStatusScreen() {
             height: 40,
             borderRadius: 999,
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             backgroundColor: "#FFFFFF",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Headphones size={18} color="#123B5D" />
+          <Headphones size={18} color="#002018" />
         </Pressable>
       </View>
 
@@ -98,10 +98,10 @@ export default function WorkerVerificationStatusScreen() {
         {status === "APPROVED" ? (
           <Card className="items-center gap-3 py-7">
             <View className="h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
-              <CheckCircle2 size={36} color="#16A34A" />
+              <CheckCircle2 size={36} color="#2a6959" />
             </View>
             <Badge label="VERIFIED PRO" tone="success" dot />
-            <Text className="text-center text-xl font-extrabold text-[#123B5D]">
+            <Text className="text-center text-xl font-extrabold text-[#002018]">
               You Are Verified!
             </Text>
             <Text className="text-center text-xs leading-5 text-slate-500 px-3">
@@ -129,10 +129,10 @@ export default function WorkerVerificationStatusScreen() {
         {status === "REJECTED" ? (
           <Card className="items-center gap-3 py-7">
             <View className="h-16 w-16 items-center justify-center rounded-full bg-rose-100">
-              <XCircle size={36} color="#DC2626" />
+              <XCircle size={36} color="#ba1a1a" />
             </View>
             <Badge label="REJECTED" tone="danger" dot />
-            <Text className="text-center text-xl font-extrabold text-[#123B5D]">
+            <Text className="text-center text-xl font-extrabold text-[#002018]">
               Application Not Approved
             </Text>
             <View className="w-full rounded-xl border border-rose-200 bg-rose-50 p-3">
@@ -159,10 +159,10 @@ export default function WorkerVerificationStatusScreen() {
         {status === "REQUEST_CHANGES" ? (
           <Card className="items-center gap-3 py-7">
             <View className="h-16 w-16 items-center justify-center rounded-full bg-amber-100">
-              <AlertTriangle size={34} color="#D97706" />
+              <AlertTriangle size={34} color="#855400" />
             </View>
             <Badge label="CHANGES REQUESTED" tone="orange" dot />
-            <Text className="text-center text-xl font-extrabold text-[#123B5D]">
+            <Text className="text-center text-xl font-extrabold text-[#002018]">
               Updates Needed
             </Text>
             <View className="w-full rounded-xl border border-amber-200 bg-amber-50 p-3 gap-1.5">
@@ -201,13 +201,13 @@ export default function WorkerVerificationStatusScreen() {
                   alignItems: "center",
                   gap: 6,
                   borderRadius: 999,
-                  backgroundColor: "#FEF3C7",
+                  backgroundColor: "#ffddb7",
                   paddingHorizontal: 12,
                   paddingVertical: 5,
                 }}
               >
-                <Clock size={12} color="#B45309" />
-                <Text style={{ fontSize: 11, fontWeight: "700", color: "#B45309" }}>
+                <Clock size={12} color="#6b4200" />
+                <Text style={{ fontSize: 11, fontWeight: "700", color: "#6b4200" }}>
                   Under Compliance Review
                 </Text>
               </View>
@@ -217,7 +217,7 @@ export default function WorkerVerificationStatusScreen() {
                   textAlign: "center",
                   fontSize: 22,
                   fontWeight: "800",
-                  color: "#123B5D",
+                  color: "#002018",
                   marginTop: 2,
                 }}
               >
@@ -229,7 +229,7 @@ export default function WorkerVerificationStatusScreen() {
                   textAlign: "center",
                   fontSize: 12.5,
                   lineHeight: 18,
-                  color: "#64748B",
+                  color: "#404945",
                   paddingHorizontal: 8,
                 }}
               >
@@ -245,7 +245,7 @@ export default function WorkerVerificationStatusScreen() {
                   fontSize: 11,
                   fontWeight: "800",
                   letterSpacing: 0.8,
-                  color: "#123B5D",
+                  color: "#002018",
                   textTransform: "uppercase",
                   marginBottom: 10,
                 }}
@@ -261,20 +261,20 @@ export default function WorkerVerificationStatusScreen() {
                       width: 28,
                       height: 28,
                       borderRadius: 999,
-                      backgroundColor: "#16A34A",
+                      backgroundColor: "#2a6959",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
                     <Check size={14} color="#FFFFFF" />
                   </View>
-                  <View style={{ width: 2, height: 28, backgroundColor: "#E2E8F0", marginVertical: 4 }} />
+                  <View style={{ width: 2, height: 28, backgroundColor: "#c0c8c4", marginVertical: 4 }} />
                 </View>
                 <View style={{ flex: 1, paddingTop: 2 }}>
-                  <Text style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }}>
+                  <Text style={{ fontSize: 13, fontWeight: "800", color: "#002018" }}>
                     1. Profile &amp; Documents Submitted
                   </Text>
-                  <Text style={{ fontSize: 11.5, color: "#64748B", marginTop: 2, lineHeight: 16 }}>
+                  <Text style={{ fontSize: 11.5, color: "#404945", marginTop: 2, lineHeight: 16 }}>
                     Portrait photo, service areas, and Smart CNIC attached.
                   </Text>
                 </View>
@@ -289,8 +289,8 @@ export default function WorkerVerificationStatusScreen() {
                       height: 28,
                       borderRadius: 999,
                       borderWidth: 2,
-                      borderColor: "#F59E0B",
-                      backgroundColor: "#FEF3C7",
+                      borderColor: "#fcaa33",
+                      backgroundColor: "#ffddb7",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
@@ -300,31 +300,31 @@ export default function WorkerVerificationStatusScreen() {
                         width: 10,
                         height: 10,
                         borderRadius: 999,
-                        backgroundColor: "#F59E0B",
+                        backgroundColor: "#fcaa33",
                       }}
                     />
                   </View>
-                  <View style={{ width: 2, height: 34, backgroundColor: "#E2E8F0", marginVertical: 4 }} />
+                  <View style={{ width: 2, height: 34, backgroundColor: "#c0c8c4", marginVertical: 4 }} />
                 </View>
                 <View style={{ flex: 1, paddingTop: 2 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                    <Text style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }}>
+                    <Text style={{ fontSize: 13, fontWeight: "800", color: "#002018" }}>
                       2. Document &amp; Identity Verification
                     </Text>
                     <View
                       style={{
                         borderRadius: 999,
-                        backgroundColor: "#FEF3C7",
+                        backgroundColor: "#ffddb7",
                         paddingHorizontal: 8,
                         paddingVertical: 2,
                       }}
                     >
-                      <Text style={{ fontSize: 10, fontWeight: "700", color: "#B45309" }}>
+                      <Text style={{ fontSize: 10, fontWeight: "700", color: "#6b4200" }}>
                         In Progress
                       </Text>
                     </View>
                   </View>
-                  <Text style={{ fontSize: 11.5, color: "#64748B", marginTop: 2, lineHeight: 16 }}>
+                  <Text style={{ fontSize: 11.5, color: "#404945", marginTop: 2, lineHeight: 16 }}>
                     Human compliance officer matching Smart CNIC with verified records.
                   </Text>
                 </View>
@@ -339,20 +339,20 @@ export default function WorkerVerificationStatusScreen() {
                       height: 28,
                       borderRadius: 999,
                       borderWidth: 1.5,
-                      borderColor: "#E2E8F0",
-                      backgroundColor: "#F8FAFC",
+                      borderColor: "#c0c8c4",
+                      backgroundColor: "#f9f9f7",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
-                    <Shield size={13} color="#94A3B8" />
+                    <Shield size={13} color="#707975" />
                   </View>
                 </View>
                 <View style={{ flex: 1, paddingTop: 2 }}>
-                  <Text style={{ fontSize: 13, fontWeight: "700", color: "#94A3B8" }}>
+                  <Text style={{ fontSize: 13, fontWeight: "700", color: "#707975" }}>
                     3. Verified Pro Badge Activation
                   </Text>
-                  <Text style={{ fontSize: 11.5, color: "#94A3B8", marginTop: 2, lineHeight: 16 }}>
+                  <Text style={{ fontSize: 11.5, color: "#707975", marginTop: 2, lineHeight: 16 }}>
                     Worker portal unlocked to receive nearby customer jobs and send offers.
                   </Text>
                 </View>
@@ -364,19 +364,19 @@ export default function WorkerVerificationStatusScreen() {
               style={{
                 borderRadius: 16,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
-                backgroundColor: "#F8FAFC",
+                borderColor: "#c0c8c4",
+                backgroundColor: "#f9f9f7",
                 padding: 14,
                 gap: 6,
               }}
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                <Bell size={14} color="#0F766E" />
-                <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#123B5D" }}>
+                <Bell size={14} color="#00372c" />
+                <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#002018" }}>
                   Expected Review Turnaround:
                 </Text>
               </View>
-              <Text style={{ fontSize: 11.5, lineHeight: 17, color: "#475569" }}>
+              <Text style={{ fontSize: 11.5, lineHeight: 17, color: "#404945" }}>
                 Admin verification typically takes 2 to 24 hours. You will receive an
                 instant SMS notification on {data?.phone || "your registered phone"} once
                 your verified badge is activated.

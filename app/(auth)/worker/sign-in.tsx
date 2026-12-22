@@ -19,6 +19,7 @@ import { workerLogin } from "@/features/auth/auth-api";
 import { normalizePkPhone } from "@/features/auth/phone";
 import { fetchWorkerMe } from "@/features/worker/worker-api";
 import { setTokens } from "@/lib/auth-storage";
+import { Shadows } from "@/theme/colors";
 
 const signInSchema = z.object({
   phone: z
@@ -99,19 +100,19 @@ export default function WorkerSignInScreen() {
                 borderRadius: 999,
                 borderWidth: 1,
                 borderColor: "rgba(15, 118, 110, 0.2)",
-                backgroundColor: "#E6F4F1",
+                backgroundColor: "#bbeddc",
                 paddingHorizontal: 12,
                 paddingVertical: 5,
               }}
             >
-              <Wrench size={12} color="#0F766E" />
+              <Wrench size={12} color="#00372c" />
               <Text
                 style={{
                   fontSize: 10.5,
                   fontWeight: "700",
                   textTransform: "uppercase",
                   letterSpacing: 0.8,
-                  color: "#0F766E",
+                  color: "#00372c",
                 }}
               >
                 WORKER / PRO PORTAL
@@ -124,7 +125,7 @@ export default function WorkerSignInScreen() {
                 textAlign: "center",
                 fontSize: 25,
                 fontWeight: "800",
-                color: "#123B5D",
+                color: "#002018",
               }}
             >
               Welcome back
@@ -135,7 +136,7 @@ export default function WorkerSignInScreen() {
                 textAlign: "center",
                 fontSize: 13.5,
                 fontWeight: "500",
-                color: "#64748B",
+                color: "#404945",
               }}
             >
               Sign in to your worker account.
@@ -150,14 +151,14 @@ export default function WorkerSignInScreen() {
                 flexDirection: "row",
                 alignItems: "center",
                 borderRadius: 999,
-                backgroundColor: "#E2E8F0",
+                backgroundColor: "#c0c8c4",
                 overflow: "hidden",
               }}
             >
               <View
                 style={{
                   flex: 1,
-                  backgroundColor: "#0F766E",
+                  backgroundColor: "#00372c",
                   paddingVertical: 9,
                   alignItems: "center",
                 }}
@@ -174,7 +175,7 @@ export default function WorkerSignInScreen() {
                   alignItems: "center",
                 }}
               >
-                <Text style={{ fontSize: 12.5, fontWeight: "600", color: "#123B5D" }}>
+                <Text style={{ fontSize: 12.5, fontWeight: "600", color: "#002018" }}>
                   Register
                 </Text>
               </Pressable>
@@ -191,7 +192,7 @@ export default function WorkerSignInScreen() {
                   marginBottom: 6,
                   fontSize: 12,
                   fontWeight: "700",
-                  color: "#123B5D",
+                  color: "#002018",
                 }}
               >
                 Phone Number
@@ -207,15 +208,16 @@ export default function WorkerSignInScreen() {
                       height: 50,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: errors.phone ? "#DC2626" : "#E2E8F0",
+                      borderColor: errors.phone ? "#ba1a1a" : "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 16,
+                      ...Shadows.innerCard,
                     }}
                   >
-                    <Phone size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <Phone size={16} color="#707975" style={{ marginRight: 10 }} />
                     <TextInput
                       placeholder="03xx-xxxxxxx"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       keyboardType="phone-pad"
                       autoCapitalize="none"
                       value={value}
@@ -224,7 +226,7 @@ export default function WorkerSignInScreen() {
                       style={{
                         flex: 1,
                         fontSize: 14,
-                        color: "#0F172A",
+                        color: "#1a1c1b",
                       }}
                     />
                   </View>
@@ -232,8 +234,8 @@ export default function WorkerSignInScreen() {
               />
               {errors.phone?.message ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 5, marginLeft: 4 }}>
-                  <AlertCircle size={13} color="#DC2626" />
-                  <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#DC2626" }}>
+                  <AlertCircle size={13} color="#ba1a1a" />
+                  <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#ba1a1a" }}>
                     {errors.phone.message}
                   </Text>
                 </View>
@@ -251,11 +253,11 @@ export default function WorkerSignInScreen() {
                   paddingHorizontal: 4,
                 }}
               >
-                <Text style={{ fontSize: 12, fontWeight: "700", color: "#123B5D" }}>
+                <Text style={{ fontSize: 12, fontWeight: "700", color: "#002018" }}>
                   Password
                 </Text>
                 <Pressable onPress={() => router.push("/(auth)/worker/forgot-password")}>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#00372c" }}>
                     Forgot password?
                   </Text>
                 </Pressable>
@@ -271,15 +273,16 @@ export default function WorkerSignInScreen() {
                       height: 50,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: errors.password ? "#DC2626" : "#E2E8F0",
+                      borderColor: errors.password ? "#ba1a1a" : "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 16,
+                      ...Shadows.innerCard,
                     }}
                   >
-                    <Lock size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <Lock size={16} color="#707975" style={{ marginRight: 10 }} />
                     <TextInput
                       placeholder="Enter your password"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       secureTextEntry={!showPassword}
                       value={value}
                       onChangeText={onChange}
@@ -287,7 +290,7 @@ export default function WorkerSignInScreen() {
                       style={{
                         flex: 1,
                         fontSize: 14,
-                        color: "#0F172A",
+                        color: "#1a1c1b",
                       }}
                     />
                     <Pressable
@@ -296,9 +299,9 @@ export default function WorkerSignInScreen() {
                       style={{ padding: 4, marginLeft: 6 }}
                     >
                       {showPassword ? (
-                        <EyeOff size={17} color="#64748B" />
+                        <EyeOff size={17} color="#404945" />
                       ) : (
-                        <Eye size={17} color="#64748B" />
+                        <Eye size={17} color="#404945" />
                       )}
                     </Pressable>
                   </View>
@@ -306,8 +309,8 @@ export default function WorkerSignInScreen() {
               />
               {errors.password?.message ? (
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 5, marginLeft: 4 }}>
-                  <AlertCircle size={13} color="#DC2626" />
-                  <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#DC2626" }}>
+                  <AlertCircle size={13} color="#ba1a1a" />
+                  <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#ba1a1a" }}>
                     {errors.password.message}
                   </Text>
                 </View>
@@ -328,8 +331,8 @@ export default function WorkerSignInScreen() {
                   paddingVertical: 10,
                 }}
               >
-                <AlertCircle size={15} color="#DC2626" />
-                <Text style={{ flex: 1, fontSize: 12, fontWeight: "500", color: "#DC2626" }}>
+                <AlertCircle size={15} color="#ba1a1a" />
+                <Text style={{ flex: 1, fontSize: 12, fontWeight: "500", color: "#ba1a1a" }}>
                   {submitError}
                 </Text>
               </View>
@@ -342,13 +345,14 @@ export default function WorkerSignInScreen() {
                 alignItems: "center",
                 gap: 8,
                 borderRadius: 12,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 paddingHorizontal: 12,
                 paddingVertical: 9,
+                ...Shadows.innerCard,
               }}
             >
-              <ShieldCheck size={14} color="#0F766E" />
-              <Text style={{ fontSize: 11.5, color: "#64748B" }}>
+              <ShieldCheck size={14} color="#00372c" />
+              <Text style={{ fontSize: 11.5, color: "#404945" }}>
                 30-day secure session with auto-refresh
               </Text>
             </View>
@@ -365,13 +369,13 @@ export default function WorkerSignInScreen() {
             style={{
               height: 54,
               borderRadius: 999,
-              backgroundColor: "#0F766E",
+              backgroundColor: "#00372c",
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
               gap: 8,
               opacity: submitting ? 0.7 : 1,
-              shadowColor: "#0F766E",
+              shadowColor: "#002018",
               shadowOffset: { width: 0, height: 6 },
               shadowOpacity: 0.25,
               shadowRadius: 12,
@@ -399,11 +403,11 @@ export default function WorkerSignInScreen() {
               gap: 4,
             }}
           >
-            <Text style={{ fontSize: 13, color: "#64748B" }}>
+            <Text style={{ fontSize: 13, color: "#404945" }}>
               Don&apos;t have an account?
             </Text>
             <Pressable onPress={() => router.replace("/(auth)/worker/sign-up")}>
-              <Text style={{ fontSize: 13, fontWeight: "700", color: "#0F766E" }}>
+              <Text style={{ fontSize: 13, fontWeight: "700", color: "#00372c" }}>
                 Create one
               </Text>
             </Pressable>

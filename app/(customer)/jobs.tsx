@@ -42,6 +42,7 @@ import { NotificationsModal } from "@/components/customer/notifications-modal";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/states";
+import { Shadows } from "@/theme/colors";
 import {
   cancelCustomerJob,
   fetchCustomerJobsWithMeta,
@@ -73,9 +74,9 @@ function getStatusInfo(job: CustomerJobItem) {
     const count = job.offerCount ?? job.offers?.length ?? 0;
     return {
       label: `${count} Offers Received`,
-      bg: "bg-[#0F766E]/10 border-[#0F766E]/20",
-      text: "text-[#0F766E]",
-      dot: "bg-[#0F766E]",
+      bg: "bg-[#00372c]/10 border-[#00372c]/20",
+      text: "text-[#00372c]",
+      dot: "bg-[#00372c]",
       tab: "offers" as BookingTab,
       canCancel: true,
     };
@@ -89,9 +90,9 @@ function getStatusInfo(job: CustomerJobItem) {
   ) {
     return {
       label: s === "ARRIVED" ? "Technician Arrived" : "Visit Scheduled & PIN Active",
-      bg: "bg-[#F59E0B]/10 border-[#F59E0B]/20",
-      text: "text-[#F59E0B]",
-      dot: "bg-[#F59E0B]",
+      bg: "bg-[#fcaa33]/10 border-[#fcaa33]/20",
+      text: "text-[#fcaa33]",
+      dot: "bg-[#fcaa33]",
       tab: "scheduled" as BookingTab,
       canCancel: s !== "ARRIVED",
     };
@@ -286,14 +287,14 @@ export default function CustomerMyBookingsScreen() {
           onPress={() => setDrawerOpen(true)}
           className="h-10 w-10 items-center justify-center rounded-xl"
         >
-          <Menu size={22} color="#123B5D" />
+          <Menu size={22} color="#002018" />
         </Pressable>
 
         <Pressable
           onPress={() => setNotifOpen(true)}
           className="relative h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
         >
-          <Bell size={18} color="#123B5D" />
+          <Bell size={18} color="#002018" />
           {unreadCount > 0 ? (
             <View className="absolute -top-1 -right-1 h-4 min-w-[16px] px-1 rounded-full bg-rose-500 items-center justify-center">
               <Text className="text-[9px] font-extrabold text-white">
@@ -316,12 +317,12 @@ export default function CustomerMyBookingsScreen() {
           >
             <Clock
               size={14}
-              color={selectedFilter === "scheduled" ? "#0F766E" : "#94A3B8"}
+              color={selectedFilter === "scheduled" ? "#00372c" : "#707975"}
             />
             <Text
               className={`text-xs font-bold ${
                 selectedFilter === "scheduled"
-                  ? "text-[#123B5D]"
+                  ? "text-[#002018]"
                   : "text-slate-600"
               }`}
             >
@@ -329,7 +330,7 @@ export default function CustomerMyBookingsScreen() {
             </Text>
             <View
               className={`px-1.5 py-0.5 rounded-full ${
-                selectedFilter === "scheduled" ? "bg-[#0F766E]" : "bg-slate-200"
+                selectedFilter === "scheduled" ? "bg-[#00372c]" : "bg-slate-200"
               }`}
             >
               <Text
@@ -351,18 +352,18 @@ export default function CustomerMyBookingsScreen() {
           >
             <Tag
               size={14}
-              color={selectedFilter === "offers" ? "#0F766E" : "#94A3B8"}
+              color={selectedFilter === "offers" ? "#00372c" : "#707975"}
             />
             <Text
               className={`text-xs font-bold ${
-                selectedFilter === "offers" ? "text-[#123B5D]" : "text-slate-600"
+                selectedFilter === "offers" ? "text-[#002018]" : "text-slate-600"
               }`}
             >
               Offers
             </Text>
             <View
               className={`px-1.5 py-0.5 rounded-full ${
-                selectedFilter === "offers" ? "bg-[#0F766E]" : "bg-slate-200"
+                selectedFilter === "offers" ? "bg-[#00372c]" : "bg-slate-200"
               }`}
             >
               <Text
@@ -384,12 +385,12 @@ export default function CustomerMyBookingsScreen() {
           >
             <CheckCircle2
               size={14}
-              color={selectedFilter === "completed" ? "#0F766E" : "#94A3B8"}
+              color={selectedFilter === "completed" ? "#00372c" : "#707975"}
             />
             <Text
               className={`text-xs font-bold ${
                 selectedFilter === "completed"
-                  ? "text-[#123B5D]"
+                  ? "text-[#002018]"
                   : "text-slate-600"
               }`}
             >
@@ -397,7 +398,7 @@ export default function CustomerMyBookingsScreen() {
             </Text>
             <View
               className={`px-1.5 py-0.5 rounded-full ${
-                selectedFilter === "completed" ? "bg-[#0F766E]" : "bg-slate-200"
+                selectedFilter === "completed" ? "bg-[#00372c]" : "bg-slate-200"
               }`}
             >
               <Text
@@ -413,17 +414,17 @@ export default function CustomerMyBookingsScreen() {
 
         {/* Search Box */}
         <View className="flex-row items-center h-10 rounded-xl border border-slate-200 bg-white px-3">
-          <Search size={15} color="#94A3B8" />
+          <Search size={15} color="#707975" />
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
             placeholder="Search title, ref ID or area..."
-            placeholderTextColor="#94A3B8"
-            className="flex-1 ml-2 text-xs font-medium text-[#123B5D]"
+            placeholderTextColor="#707975"
+            className="flex-1 ml-2 text-xs font-medium text-[#002018]"
           />
           {searchQuery ? (
             <Pressable onPress={() => setSearchQuery("")}>
-              <X size={14} color="#94A3B8" />
+              <X size={14} color="#707975" />
             </Pressable>
           ) : null}
         </View>
@@ -452,11 +453,11 @@ export default function CustomerMyBookingsScreen() {
             />
           }
           ListEmptyComponent={
-            <View className="bg-white rounded-2xl border border-slate-200 p-8 items-center gap-3 mt-1">
-              <View className="h-12 w-12 rounded-2xl bg-[#0F8B8D]/10 items-center justify-center">
-                <Layers size={24} color="#0F8B8D" />
+            <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-8 items-center gap-3 mt-1">
+              <View className="h-12 w-12 rounded-2xl bg-[#00372c]/10 items-center justify-center">
+                <Layers size={24} color="#00372c" />
               </View>
-              <Text className="text-base font-extrabold text-[#123B5D] text-center">
+              <Text className="text-base font-extrabold text-[#002018] text-center">
                 No service requests found
               </Text>
               <Text className="text-xs text-slate-500 text-center px-2">
@@ -464,7 +465,7 @@ export default function CustomerMyBookingsScreen() {
               </Text>
               <Pressable
                 onPress={() => router.push("/(customer)/post-job")}
-                className="mt-1 flex-row items-center gap-1.5 rounded-full bg-[#0F8B8D] px-6 py-3"
+                className="mt-1 flex-row items-center gap-1.5 rounded-full bg-[#00372c] px-6 py-3"
               >
                 <Plus size={15} color="#FFFFFF" />
                 <Text className="text-xs font-bold text-white">
@@ -510,13 +511,13 @@ export default function CustomerMyBookingsScreen() {
             const reviewRating = item.customerReview?.rating ?? 5;
 
             return (
-              <Pressable
-                onPress={() => router.push(`/(customer)/jobs/${item.id}`)}
-                className="bg-white rounded-2xl border border-[#E2E8F0] p-5 gap-3"
+              <View
+                style={Shadows.subtleCard}
+                className="bg-white rounded-2xl border border-[#c0c8c4] p-5 gap-3"
               >
                 {/* Top Row: Ref + Status Pill */}
                 <View className="flex-row items-center flex-wrap gap-2">
-                  <View className="bg-[#F8FAFC] border border-[#E2E8F0] px-2.5 py-0.5 rounded">
+                  <View className="bg-[#f9f9f7] border border-[#c0c8c4] px-2.5 py-0.5 rounded">
                     <Text className="text-xs font-semibold text-[#1A1A2E]">
                       #{refId}
                     </Text>
@@ -525,7 +526,7 @@ export default function CustomerMyBookingsScreen() {
                     className={`flex-row items-center gap-1.5 px-2.5 py-0.5 rounded-full border ${statusInfo.bg}`}
                   >
                     {isCompletedItem ? (
-                      <CheckCircle2 size={13} color="#15803D" />
+                      <CheckCircle2 size={13} color="#1f4f43" />
                     ) : (
                       <View className={`h-1.5 w-1.5 rounded-full ${statusInfo.dot}`} />
                     )}
@@ -536,45 +537,47 @@ export default function CustomerMyBookingsScreen() {
                 </View>
 
                 {item.createdAt ? (
-                  <Text className="text-xs text-[#64748B]">
+                  <Text className="text-xs text-[#404945]">
                     {formatPostedAgo(item.createdAt)}
                   </Text>
                 ) : null}
 
                 {/* Title & Category */}
                 <View>
-                  <Text className="text-lg font-extrabold text-[#123B5D]">
+                  <Text className="text-lg font-extrabold text-[#002018]">
                     {item.title}
                   </Text>
                   <View className="flex-row items-center gap-1.5 mt-0.5">
-                    <Wrench size={13} color="#0F766E" />
-                    <Text className="text-xs font-semibold text-[#0F766E]">
+                    <Wrench size={13} color="#00372c" />
+                    <Text className="text-xs font-semibold text-[#00372c]">
                       {categoryLabel}
                     </Text>
                   </View>
                 </View>
 
-                {/* Completed Total Paid Card (matching customer-jobs-list-view.tsx) */}
+                {/* Completed Visit Charges Card */}
                 {isCompletedItem ? (
-                  <View className="flex-row items-center justify-between rounded-xl bg-white border border-[#E2E8F0] px-3.5 py-3 gap-2">
+                  <View
+                    style={Shadows.innerCard}
+                    className="flex-row items-center justify-between rounded-xl bg-white border border-[#c0c8c4] px-3.5 py-3 gap-2"
+                  >
                     <View className="flex-row items-center gap-2">
-                      <Text className="text-xs font-medium text-[#64748B]">
-                        Total{"\n"}Paid
-                      </Text>
-                      <ShieldCheck size={18} color="#0F766E" />
-                      <Text className="text-lg font-extrabold text-[#1A1A2E]">
-                        {formatRs(totalPaid)}
+                      <ShieldCheck size={18} color="#00372c" />
+                      <Text className="text-xs font-semibold text-[#404945]">
+                        Visit Charges
                       </Text>
                     </View>
-                    <Text className="text-[10.5px] font-medium text-slate-500 text-right flex-1">
-                      Visit {formatRs(visitFee)}
-                      {repairFee > 0 ? ` + Repair ${formatRs(repairFee)}` : ""}
+                    <Text className="text-lg font-extrabold text-[#1A1A2E]">
+                      {formatRs(visitFee)}
                     </Text>
                   </View>
                 ) : null}
 
                 {/* Pro Info & Location Block (Single white inner card matching Web) */}
-                <View className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 gap-2.5">
+                <View
+                  style={Shadows.innerCard}
+                  className="bg-white border border-[#c0c8c4] rounded-xl p-3.5 gap-2.5"
+                >
                   {assignedWorker ? (
                     <View className="flex-row items-center justify-between gap-2">
                       <View className="flex-row items-center gap-2.5 flex-1">
@@ -588,13 +591,13 @@ export default function CustomerMyBookingsScreen() {
                             <Text className="text-sm font-bold text-[#1A1A2E]" numberOfLines={1}>
                               {assignedWorker.name || "Assigned Technician"}
                             </Text>
-                            <Star size={12} color="#F59E0B" />
+                            <Star size={12} color="#fcaa33" />
                             <Text className="text-xs font-bold text-amber-600">
                               {workerRatingNum > 0 ? workerRatingNum.toFixed(1) : "New"}
                             </Text>
                           </View>
-                          <Text className="text-[11px] text-[#64748B]">
-                            Certified Pro • Assigned Pro
+                          <Text className="text-[11px] text-[#404945]">
+                            Certified Pro
                           </Text>
                         </View>
                       </View>
@@ -603,9 +606,9 @@ export default function CustomerMyBookingsScreen() {
                           {assignedWorker.phone ? (
                             <Pressable
                               onPress={() => Linking.openURL(`tel:${assignedWorker.phone}`)}
-                              className="h-7 w-7 rounded-full bg-[#0F766E]/10 items-center justify-center"
+                              className="h-7 w-7 rounded-full bg-[#00372c]/10 items-center justify-center"
                             >
-                              <Phone size={12} color="#0F766E" />
+                              <Phone size={12} color="#00372c" />
                             </Pressable>
                           ) : null}
                           <Pressable
@@ -617,7 +620,7 @@ export default function CustomerMyBookingsScreen() {
                             }
                             className="h-7 w-7 rounded-full bg-slate-50 border border-slate-200 items-center justify-center"
                           >
-                            <MessageSquare size={12} color="#123B5D" />
+                            <MessageSquare size={12} color="#002018" />
                           </Pressable>
                         </View>
                       ) : null}
@@ -626,14 +629,14 @@ export default function CustomerMyBookingsScreen() {
 
                   <View className="gap-1">
                     <View className="flex-row items-center gap-1.5">
-                      <MapPin size={13} color="#0F766E" />
-                      <Text className="text-xs text-[#64748B] flex-1" numberOfLines={1}>
+                      <MapPin size={13} color="#00372c" />
+                      <Text className="text-xs text-[#404945] flex-1" numberOfLines={1}>
                         {item.address || item.area || "Peshawar"}
                       </Text>
                     </View>
                     {item.urgency === "EMERGENCY" || item.urgency === "HIGH" ? (
                       <View className="flex-row items-center gap-1">
-                        <Zap size={12} color="#D97706" />
+                        <Zap size={12} color="#855400" />
                         <Text className="text-xs font-bold text-amber-700">
                           Immediate
                         </Text>
@@ -642,14 +645,6 @@ export default function CustomerMyBookingsScreen() {
                   </View>
                 </View>
 
-                {isCompletedItem ? (
-                  <View className="pt-2.5 border-t border-[#E2E8F0]">
-                    <Text className="text-xs text-[#64748B]">
-                      Job completed and payment successfully settled.
-                    </Text>
-                  </View>
-                ) : null}
-
                 {/* Bottom Actions */}
                 <View className="flex-row items-center justify-end gap-2 pt-1 flex-wrap">
                   {statusInfo.canCancel ? (
@@ -657,7 +652,7 @@ export default function CustomerMyBookingsScreen() {
                       onPress={() => handleCancel(item)}
                       className="mr-auto flex-row items-center gap-1 rounded-xl bg-rose-50 px-3 py-2"
                     >
-                      <XCircle size={12} color="#DC2626" />
+                      <XCircle size={12} color="#ba1a1a" />
                       <Text className="text-xs font-bold text-rose-600">
                         Cancel
                       </Text>
@@ -669,7 +664,7 @@ export default function CustomerMyBookingsScreen() {
                       onPress={() =>
                         router.push(`/(customer)/jobs/${item.id}/tracking`)
                       }
-                      className="flex-row items-center gap-1 rounded-xl bg-[#123B5D] px-3.5 py-2"
+                      className="flex-row items-center gap-1 rounded-xl bg-[#002018] px-3.5 py-2"
                     >
                       <Navigation size={11} color="#FFFFFF" />
                       <Text className="text-xs font-bold text-white">
@@ -708,8 +703,8 @@ export default function CustomerMyBookingsScreen() {
                       }}
                       className="flex-row items-center gap-1 rounded-xl bg-slate-100 px-3.5 py-2"
                     >
-                      <RotateCcw size={12} color="#123B5D" />
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <RotateCcw size={12} color="#002018" />
+                      <Text className="text-xs font-bold text-[#002018]">
                         Repost
                       </Text>
                     </Pressable>
@@ -725,13 +720,13 @@ export default function CustomerMyBookingsScreen() {
                     }}
                     className={`flex-row items-center gap-1 rounded-xl px-4 py-2 ${
                       isCompletedItem
-                        ? "bg-white border border-[#E2E8F0]"
-                        : "bg-[#0F8B8D]/10"
+                        ? "bg-white border border-[#c0c8c4]"
+                        : "bg-[#00372c]/10"
                     }`}
                   >
                     <Text
                       className={`text-xs font-semibold ${
-                        isCompletedItem ? "text-[#1A1A2E]" : "text-[#0F8B8D] font-bold"
+                        isCompletedItem ? "text-[#1A1A2E]" : "text-[#00372c] font-bold"
                       }`}
                     >
                       {statusInfo.tab === "offers"
@@ -739,13 +734,13 @@ export default function CustomerMyBookingsScreen() {
                         : "View Details"}
                     </Text>
                     {!isCompletedItem ? (
-                      <ArrowRight size={13} color="#0F8B8D" />
+                      <ArrowRight size={13} color="#00372c" />
                     ) : null}
                   </Pressable>
 
                   {isCompletedItem && item.hasReviewed ? (
                     <View className="flex-row items-center gap-1 rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2">
-                      <Star size={12} color="#16A34A" />
+                      <Star size={12} color="#2a6959" />
                       <Text className="text-xs font-bold text-emerald-700">
                         {reviewRating}/5 Reviewed
                       </Text>
@@ -754,7 +749,7 @@ export default function CustomerMyBookingsScreen() {
                     !item.hasReviewed ? (
                     <Pressable
                       onPress={() => setReviewJob(item)}
-                      className="flex-row items-center gap-1 rounded-xl bg-[#F59E0B] px-3.5 py-2"
+                      className="flex-row items-center gap-1 rounded-xl bg-[#fcaa33] px-3.5 py-2"
                     >
                       <Star size={12} color="#FFFFFF" />
                       <Text className="text-xs font-bold text-white">
@@ -763,7 +758,7 @@ export default function CustomerMyBookingsScreen() {
                     </Pressable>
                   ) : null}
                 </View>
-              </Pressable>
+              </View>
             );
           }}
           ListFooterComponent={

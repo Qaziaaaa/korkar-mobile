@@ -4,6 +4,7 @@ import { Modal, Pressable, Share, Text, View } from "react-native";
 import type { WorkerJobItem } from "@/features/worker/worker-api";
 import { formatRs } from "@/lib/money";
 import { formatOrderCode } from "@/lib/order-code";
+import { Shadows } from "@/theme/colors";
 
 export function WorkerInvoiceModal({
   visible,
@@ -63,14 +64,17 @@ export function WorkerInvoiceModal({
         }}
       >
         <View
-          style={{
-            width: "100%",
-            maxWidth: 420,
-            borderRadius: 24,
-            backgroundColor: "#FFFFFF",
-            padding: 20,
-            gap: 16,
-          }}
+          style={[
+            {
+              width: "100%",
+              maxWidth: 420,
+              borderRadius: 24,
+              backgroundColor: "#FFFFFF",
+              padding: 20,
+              gap: 16,
+            },
+            Shadows.modalSheet,
+          ]}
         >
           {/* Header */}
           <View
@@ -79,7 +83,7 @@ export function WorkerInvoiceModal({
               alignItems: "flex-start",
               justifyContent: "space-between",
               borderBottomWidth: 1,
-              borderBottomColor: "#F1F5F9",
+              borderBottomColor: "#f4f4f2",
               paddingBottom: 14,
               gap: 8,
             }}
@@ -90,12 +94,12 @@ export function WorkerInvoiceModal({
                   width: 38,
                   height: 38,
                   borderRadius: 12,
-                  backgroundColor: "#F0FDFA",
+                  backgroundColor: "#bbeddc",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <FileText size={20} color="#0F8B8D" />
+                <FileText size={20} color="#00372c" />
               </View>
               <View style={{ flex: 1 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
@@ -103,7 +107,7 @@ export function WorkerInvoiceModal({
                     style={{
                       fontSize: 11,
                       fontWeight: "700",
-                      color: "#0F8B8D",
+                      color: "#00372c",
                     }}
                   >
                     {receiptRef}
@@ -113,7 +117,7 @@ export function WorkerInvoiceModal({
                       paddingHorizontal: 8,
                       paddingVertical: 2,
                       borderRadius: 999,
-                      backgroundColor: "#ECFDF5",
+                      backgroundColor: "#bbeddc",
                       borderWidth: 1,
                       borderColor: "#A7F3D0",
                     }}
@@ -127,7 +131,7 @@ export function WorkerInvoiceModal({
                   style={{
                     fontSize: 16,
                     fontWeight: "800",
-                    color: "#123B5D",
+                    color: "#002018",
                     marginTop: 2,
                   }}
                 >
@@ -137,14 +141,14 @@ export function WorkerInvoiceModal({
             </View>
 
             <Pressable onPress={onClose} style={{ padding: 4 }}>
-              <X size={18} color="#94A3B8" />
+              <X size={18} color="#707975" />
             </Pressable>
           </View>
 
           {/* 2x2 Details Grid */}
           <View
             style={{
-              backgroundColor: "#F8FAFC",
+              backgroundColor: "#f9f9f7",
               borderRadius: 14,
               borderWidth: 1,
               borderColor: "rgba(226, 232, 240, 0.85)",
@@ -154,33 +158,33 @@ export function WorkerInvoiceModal({
           >
             <View style={{ flexDirection: "row", gap: 12 }}>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#94A3B8" }}>
+                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#707975" }}>
                   CUSTOMER
                 </Text>
                 <Text
-                  style={{ fontSize: 12, fontWeight: "700", color: "#0F172A", marginTop: 2 }}
+                  style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b", marginTop: 2 }}
                   numberOfLines={1}
                 >
                   {job.customer?.name || "Customer"}
                 </Text>
                 {job.customer?.phone ? (
-                  <Text style={{ fontSize: 10.5, color: "#64748B" }} numberOfLines={1}>
+                  <Text style={{ fontSize: 10.5, color: "#404945" }} numberOfLines={1}>
                     {job.customer.phone}
                   </Text>
                 ) : null}
               </View>
 
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#94A3B8" }}>
+                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#707975" }}>
                   LOCATION
                 </Text>
                 <Text
-                  style={{ fontSize: 12, fontWeight: "700", color: "#0F172A", marginTop: 2 }}
+                  style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b", marginTop: 2 }}
                   numberOfLines={1}
                 >
                   {job.area || job.address || "Peshawar"}
                 </Text>
-                <Text style={{ fontSize: 10.5, color: "#64748B" }} numberOfLines={1}>
+                <Text style={{ fontSize: 10.5, color: "#404945" }} numberOfLines={1}>
                   {job.city || "Peshawar"}
                 </Text>
               </View>
@@ -188,11 +192,11 @@ export function WorkerInvoiceModal({
 
             <View style={{ flexDirection: "row", gap: 12 }}>
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#94A3B8" }}>
+                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#707975" }}>
                   SERVICE
                 </Text>
                 <Text
-                  style={{ fontSize: 12, fontWeight: "700", color: "#0F172A", marginTop: 2 }}
+                  style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b", marginTop: 2 }}
                   numberOfLines={1}
                 >
                   {job.category?.name || job.categoryName || "Service"}
@@ -200,11 +204,11 @@ export function WorkerInvoiceModal({
               </View>
 
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#94A3B8" }}>
+                <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#707975" }}>
                   DATE SETTLED
                 </Text>
                 <Text
-                  style={{ fontSize: 12, fontWeight: "700", color: "#0F172A", marginTop: 2 }}
+                  style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b", marginTop: 2 }}
                   numberOfLines={1}
                 >
                   {dateSettled}
@@ -219,7 +223,7 @@ export function WorkerInvoiceModal({
               style={{
                 fontSize: 10,
                 fontWeight: "800",
-                color: "#94A3B8",
+                color: "#707975",
                 letterSpacing: 0.6,
               }}
             >
@@ -229,7 +233,7 @@ export function WorkerInvoiceModal({
             <View
               style={{
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 borderRadius: 14,
                 overflow: "hidden",
               }}
@@ -241,19 +245,19 @@ export function WorkerInvoiceModal({
                   alignItems: "center",
                   padding: 12,
                   borderBottomWidth: 1,
-                  borderBottomColor: "#F1F5F9",
+                  borderBottomColor: "#f4f4f2",
                   gap: 8,
                 }}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#0F172A" }}>
+                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>
                     Diagnostic Visit Fee
                   </Text>
-                  <Text style={{ fontSize: 10.5, color: "#64748B" }}>
+                  <Text style={{ fontSize: 10.5, color: "#404945" }}>
                     On-site fault diagnosis and testing
                   </Text>
                 </View>
-                <Text style={{ fontSize: 12, fontWeight: "700", color: "#0F172A" }}>
+                <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>
                   {formatRs(visitFee)}
                 </Text>
               </View>
@@ -266,19 +270,19 @@ export function WorkerInvoiceModal({
                     alignItems: "center",
                     padding: 12,
                     borderBottomWidth: 1,
-                    borderBottomColor: "#F1F5F9",
+                    borderBottomColor: "#f4f4f2",
                     gap: 8,
                   }}
                 >
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: "#0F172A" }}>
+                    <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>
                       Repair & Parts Labor
                     </Text>
-                    <Text style={{ fontSize: 10.5, color: "#64748B" }}>
+                    <Text style={{ fontSize: 10.5, color: "#404945" }}>
                       Approved repair execution
                     </Text>
                   </View>
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#0F172A" }}>
+                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>
                     {formatRs(repairFee)}
                   </Text>
                 </View>
@@ -322,12 +326,12 @@ export function WorkerInvoiceModal({
                 paddingVertical: 11,
                 borderRadius: 12,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "#FFFFFF",
               }}
             >
-              <Printer size={14} color="#334155" />
-              <Text style={{ fontSize: 12, fontWeight: "700", color: "#334155" }}>
+              <Printer size={14} color="#404945" />
+              <Text style={{ fontSize: 12, fontWeight: "700", color: "#404945" }}>
                 Print
               </Text>
             </Pressable>
@@ -340,7 +344,7 @@ export function WorkerInvoiceModal({
                 justifyContent: "center",
                 paddingVertical: 11,
                 borderRadius: 12,
-                backgroundColor: "#123B5D",
+                backgroundColor: "#002018",
               }}
             >
               <Text style={{ fontSize: 12, fontWeight: "700", color: "#FFFFFF" }}>

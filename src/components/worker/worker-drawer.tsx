@@ -134,7 +134,7 @@ export function WorkerDrawer({
             height: "100%",
             backgroundColor: "#FFFFFF",
             borderRightWidth: 1,
-            borderRightColor: "#E2E8F0",
+            borderRightColor: "#c0c8c4",
             padding: 16,
             justifyContent: "space-between",
           }}
@@ -150,7 +150,7 @@ export function WorkerDrawer({
                 paddingHorizontal: 4,
                 paddingBottom: 12,
                 borderBottomWidth: 1,
-                borderBottomColor: "#F1F5F9",
+                borderBottomColor: "#f4f4f2",
               }}
             >
               <View style={{ gap: 2 }}>
@@ -164,14 +164,14 @@ export function WorkerDrawer({
                     style={{
                       fontSize: 17,
                       fontWeight: "900",
-                      color: "#123B5D",
+                      color: "#002018",
                       letterSpacing: 0.3,
                     }}
                   >
                     Korkar
                   </Text>
                 </View>
-                <Text style={{ fontSize: 11, fontWeight: "500", color: "#64748B", paddingLeft: 2 }}>
+                <Text style={{ fontSize: 11, fontWeight: "500", color: "#404945", paddingLeft: 2 }}>
                   Worker Portal
                 </Text>
               </View>
@@ -182,12 +182,12 @@ export function WorkerDrawer({
                   width: 32,
                   height: 32,
                   borderRadius: 999,
-                  backgroundColor: "#F1F5F9",
+                  backgroundColor: "#f4f4f2",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <X size={16} color="#475569" />
+                <X size={16} color="#404945" />
               </Pressable>
             </View>
 
@@ -202,7 +202,7 @@ export function WorkerDrawer({
                         fontSize: 10,
                         fontWeight: "800",
                         letterSpacing: 0.8,
-                        color: "#94A3B8",
+                        color: "#707975",
                       }}
                     >
                       {section.heading}
@@ -222,7 +222,7 @@ export function WorkerDrawer({
                               paddingHorizontal: 12,
                               paddingVertical: 10,
                               backgroundColor: item.isActive
-                                ? "#0F8B8D"
+                                ? "#00372c"
                                 : "transparent",
                             }}
                           >
@@ -235,13 +235,13 @@ export function WorkerDrawer({
                             >
                               <Icon
                                 size={16}
-                                color={item.isActive ? "#FFFFFF" : "#94A3B8"}
+                                color={item.isActive ? "#FFFFFF" : "#707975"}
                               />
                               <Text
                                 style={{
                                   fontSize: 12.5,
                                   fontWeight: "700",
-                                  color: item.isActive ? "#FFFFFF" : "#334155",
+                                  color: item.isActive ? "#FFFFFF" : "#404945",
                                 }}
                               >
                                 {item.label}
@@ -256,14 +256,14 @@ export function WorkerDrawer({
                                   paddingVertical: 2,
                                   backgroundColor: item.isActive
                                     ? "#FFFFFF"
-                                    : "#F59E0B",
+                                    : "#fcaa33",
                                 }}
                               >
                                 <Text
                                   style={{
                                     fontSize: 10,
                                     fontWeight: "800",
-                                    color: item.isActive ? "#0F8B8D" : "#FFFFFF",
+                                    color: item.isActive ? "#00372c" : "#FFFFFF",
                                   }}
                                 >
                                   {item.badge}
@@ -286,7 +286,7 @@ export function WorkerDrawer({
           <View
             style={{
               borderTopWidth: 1,
-              borderTopColor: "#F1F5F9",
+              borderTopColor: "#f4f4f2",
               paddingTop: 12,
               flexDirection: "row",
               alignItems: "center",
@@ -306,7 +306,7 @@ export function WorkerDrawer({
                 padding: 10,
                 borderColor: pathname.includes("/profile")
                   ? "rgba(15, 139, 141, 0.3)"
-                  : "#F1F5F9",
+                  : "#f4f4f2",
                 backgroundColor: pathname.includes("/profile")
                   ? "rgba(15, 139, 141, 0.1)"
                   : "rgba(248, 250, 252, 0.9)",
@@ -319,7 +319,7 @@ export function WorkerDrawer({
                     style={{
                       fontSize: 12,
                       fontWeight: "700",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                     numberOfLines={1}
                   >
@@ -334,11 +334,11 @@ export function WorkerDrawer({
                             key={i}
                             size={10}
                             color={
-                              i < Math.floor(ratingValue) ? "#F59E0B" : "#E2E8F0"
+                              i < Math.floor(ratingValue) ? "#fcaa33" : "#c0c8c4"
                             }
                             fill={
                               i < Math.floor(ratingValue)
-                                ? "#F59E0B"
+                                ? "#fcaa33"
                                 : "transparent"
                             }
                           />
@@ -347,7 +347,7 @@ export function WorkerDrawer({
                           style={{
                             fontSize: 10,
                             fontWeight: "700",
-                            color: "#123B5D",
+                            color: "#002018",
                             marginLeft: 2,
                           }}
                         >
@@ -359,7 +359,7 @@ export function WorkerDrawer({
                         style={{
                           fontSize: 10,
                           fontWeight: "700",
-                          color: "#94A3B8",
+                          color: "#707975",
                         }}
                       >
                         New Worker
@@ -368,7 +368,7 @@ export function WorkerDrawer({
                   </View>
 
                   <Text
-                    style={{ fontSize: 10, fontWeight: "500", color: "#64748B" }}
+                    style={{ fontSize: 10, fontWeight: "500", color: "#404945" }}
                     numberOfLines={1}
                   >
                     {completedCount} Completed Orders
@@ -376,7 +376,7 @@ export function WorkerDrawer({
                 </View>
               </View>
 
-              <ChevronRight size={15} color="#94A3B8" />
+              <ChevronRight size={15} color="#707975" />
             </Pressable>
 
             <Pressable
@@ -387,13 +387,13 @@ export function WorkerDrawer({
                 height: 40,
                 borderRadius: 12,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "rgba(248, 250, 252, 0.9)",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <LogOut size={16} color="#94A3B8" />
+              <LogOut size={16} color="#707975" />
             </Pressable>
           </View>
         </SafeAreaView>

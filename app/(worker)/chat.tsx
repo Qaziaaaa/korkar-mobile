@@ -56,6 +56,7 @@ import {
 import { getStoredUser } from "@/lib/auth-storage";
 import { getSocket } from "@/lib/socket";
 import { CHAT_EVENT, SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 const WORKER_QUICK_SUGGESTIONS = [
   "I am on the way",
@@ -535,7 +536,7 @@ export default function WorkerChatScreen() {
             alignItems: "center",
             justifyContent: "space-between",
             borderBottomWidth: 1,
-            borderBottomColor: "#E2E8F0",
+            borderBottomColor: "#c0c8c4",
             backgroundColor: "#FFFFFF",
             paddingHorizontal: 16,
             paddingVertical: 12,
@@ -553,7 +554,7 @@ export default function WorkerChatScreen() {
               hitSlop={8}
               style={{ padding: 4 }}
             >
-              <ArrowLeft size={20} color="#334155" />
+              <ArrowLeft size={20} color="#404945" />
             </Pressable>
             <View style={{ position: "relative" }}>
               <Avatar
@@ -569,7 +570,7 @@ export default function WorkerChatScreen() {
                   width: 11,
                   height: 11,
                   borderRadius: 999,
-                  backgroundColor: "#10B981",
+                  backgroundColor: "#38675a",
                   borderWidth: 2,
                   borderColor: "#FFFFFF",
                 }}
@@ -581,18 +582,18 @@ export default function WorkerChatScreen() {
                 style={{
                   fontSize: 14.5,
                   fontWeight: "800",
-                  color: "#0F172A",
+                  color: "#1a1c1b",
                 }}
               >
                 {selectedConv.customerName || "Customer"}
               </Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 1 }}>
-                <ShieldCheck size={12} color="#0F8B8D" />
+                <ShieldCheck size={12} color="#00372c" />
                 <Text
                   numberOfLines={1}
                   style={{
                     fontSize: 11.5,
-                    color: "#64748B",
+                    color: "#404945",
                     flex: 1,
                   }}
                 >
@@ -612,14 +613,14 @@ export default function WorkerChatScreen() {
                   width: 36,
                   height: 36,
                   borderRadius: 999,
-                  backgroundColor: "#ECFDF5",
+                  backgroundColor: "#bbeddc",
                   borderWidth: 1,
-                  borderColor: "#BBF7D0",
+                  borderColor: "#9fd1c1",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Phone size={16} color="#16A34A" />
+                <Phone size={16} color="#2a6959" />
               </Pressable>
             ) : null}
           </View>
@@ -631,9 +632,9 @@ export default function WorkerChatScreen() {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            backgroundColor: "#F0FDFA",
+            backgroundColor: "#bbeddc",
             borderBottomWidth: 1,
-            borderBottomColor: "#CCFBF1",
+            borderBottomColor: "#bbeddc",
             paddingHorizontal: 16,
             paddingVertical: 8,
             gap: 8,
@@ -645,7 +646,7 @@ export default function WorkerChatScreen() {
               flex: 1,
               fontSize: 12,
               fontWeight: "700",
-              color: "#0F8B8D",
+              color: "#00372c",
             }}
           >
             {selectedConv.jobTitle || "Active Job"}
@@ -657,8 +658,8 @@ export default function WorkerChatScreen() {
               gap: 5,
               borderRadius: 999,
               borderWidth: 1,
-              borderColor: "#FDE68A",
-              backgroundColor: "#FFFBEB",
+              borderColor: "#ffb95d",
+              backgroundColor: "#ffddb7",
               paddingHorizontal: 9,
               paddingVertical: 3,
             }}
@@ -668,10 +669,10 @@ export default function WorkerChatScreen() {
                 width: 6,
                 height: 6,
                 borderRadius: 999,
-                backgroundColor: "#F59E0B",
+                backgroundColor: "#fcaa33",
               }}
             />
-            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#B45309" }}>
+            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#6b4200" }}>
               Visit In Progress
             </Text>
           </View>
@@ -696,21 +697,21 @@ export default function WorkerChatScreen() {
                   width: 48,
                   height: 48,
                   borderRadius: 16,
-                  backgroundColor: "#F0FDFA",
+                  backgroundColor: "#bbeddc",
                   borderWidth: 1,
-                  borderColor: "#99F6E4",
+                  borderColor: "#9fd1c1",
                   alignItems: "center",
                   justifyContent: "center",
                   marginBottom: 4,
                 }}
               >
-                <ShieldCheck size={24} color="#0F8B8D" />
+                <ShieldCheck size={24} color="#00372c" />
               </View>
               <Text
                 style={{
                   fontSize: 15,
                   fontWeight: "800",
-                  color: "#0F172A",
+                  color: "#1a1c1b",
                   textAlign: "center",
                 }}
               >
@@ -719,7 +720,7 @@ export default function WorkerChatScreen() {
               <Text
                 style={{
                   fontSize: 12,
-                  color: "#64748B",
+                  color: "#404945",
                   textAlign: "center",
                   lineHeight: 18,
                   maxWidth: 260,
@@ -784,7 +785,7 @@ export default function WorkerChatScreen() {
                 <View
                   className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 ${
                     isMine
-                      ? "self-end bg-[#123B5D] rounded-br-sm"
+                      ? "self-end bg-[#002018] rounded-br-sm"
                       : "self-start border border-slate-200 bg-white rounded-bl-sm"
                   }`}
                 >
@@ -805,7 +806,7 @@ export default function WorkerChatScreen() {
                   ) : item.content && !voice ? (
                     <Text
                       className={`text-[13.5px] leading-5 ${
-                        isMine ? "text-white" : "text-[#123B5D]"
+                        isMine ? "text-white" : "text-[#002018]"
                       }`}
                     >
                       {item.content}
@@ -821,9 +822,9 @@ export default function WorkerChatScreen() {
                     </Text>
                     {isMine ? (
                       item.isRead ? (
-                        <CheckCheck size={12} color="#38BDF8" />
+                        <CheckCheck size={12} color="#9fd1c1" />
                       ) : (
-                        <Check size={12} color="#94A3B8" />
+                        <Check size={12} color="#707975" />
                       )
                     ) : null}
                   </View>
@@ -837,7 +838,7 @@ export default function WorkerChatScreen() {
           <View
             style={{
               borderTopWidth: 1,
-              borderTopColor: "#F1F5F9",
+              borderTopColor: "#f4f4f2",
               backgroundColor: "#FFFFFF",
               paddingVertical: 8,
             }}
@@ -852,12 +853,12 @@ export default function WorkerChatScreen() {
               }}
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                <Sparkles size={13} color="#0F8B8D" />
+                <Sparkles size={13} color="#00372c" />
                 <Text
                   style={{
                     fontSize: 11.5,
                     fontWeight: "700",
-                    color: "#0F8B8D",
+                    color: "#00372c",
                   }}
                 >
                   Quick Reply:
@@ -870,7 +871,7 @@ export default function WorkerChatScreen() {
                   style={{
                     borderRadius: 999,
                     borderWidth: 1,
-                    borderColor: "#E2E8F0",
+                    borderColor: "#c0c8c4",
                     backgroundColor: "#FFFFFF",
                     paddingHorizontal: 12,
                     paddingVertical: 6,
@@ -880,7 +881,7 @@ export default function WorkerChatScreen() {
                     style={{
                       fontSize: 11.5,
                       fontWeight: "500",
-                      color: "#334155",
+                      color: "#404945",
                     }}
                   >
                     {chip}
@@ -896,9 +897,9 @@ export default function WorkerChatScreen() {
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 8,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderTopWidth: 1,
-                borderTopColor: "#E2E8F0",
+                borderTopColor: "#c0c8c4",
                 paddingHorizontal: 10,
                 paddingVertical: 8,
               }}
@@ -912,7 +913,7 @@ export default function WorkerChatScreen() {
                   backgroundColor: "#FFFFFF",
                   borderRadius: 26,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   paddingHorizontal: 14,
                   height: 46,
                 }}
@@ -923,13 +924,13 @@ export default function WorkerChatScreen() {
                       width: 10,
                       height: 10,
                       borderRadius: 999,
-                      backgroundColor: "#EF4444",
+                      backgroundColor: "#ba1a1a",
                     }}
                   />
-                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#0F172A" }}>
+                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#1a1c1b" }}>
                     {formatRecSecs(recElapsed)}
                   </Text>
-                  <Text style={{ fontSize: 12, color: "#64748B" }}>
+                  <Text style={{ fontSize: 12, color: "#404945" }}>
                     Recording voice...
                   </Text>
                 </View>
@@ -943,7 +944,7 @@ export default function WorkerChatScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <Trash2 size={18} color="#DC2626" />
+                  <Trash2 size={18} color="#ba1a1a" />
                 </Pressable>
               </View>
               <Pressable
@@ -952,7 +953,7 @@ export default function WorkerChatScreen() {
                   width: 46,
                   height: 46,
                   borderRadius: 999,
-                  backgroundColor: "#0F8B8D",
+                  backgroundColor: "#00372c",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -966,9 +967,9 @@ export default function WorkerChatScreen() {
                 flexDirection: "row",
                 alignItems: "flex-end",
                 gap: 8,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderTopWidth: 1,
-                borderTopColor: "#E2E8F0",
+                borderTopColor: "#c0c8c4",
                 paddingHorizontal: 10,
                 paddingVertical: 8,
               }}
@@ -981,7 +982,7 @@ export default function WorkerChatScreen() {
                   backgroundColor: "#FFFFFF",
                   borderRadius: 26,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   paddingHorizontal: 14,
                   paddingVertical: 4,
                   minHeight: 46,
@@ -991,12 +992,12 @@ export default function WorkerChatScreen() {
                   value={text}
                   onChangeText={handleTextChange}
                   placeholder="Message"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#707975"
                   multiline
                   style={{
                     flex: 1,
                     fontSize: 15,
-                    color: "#0F172A",
+                    color: "#1a1c1b",
                     maxHeight: 110,
                     paddingHorizontal: 4,
                     paddingVertical: 7,
@@ -1012,7 +1013,7 @@ export default function WorkerChatScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <Paperclip size={20} color="#64748B" />
+                  <Paperclip size={20} color="#404945" />
                 </Pressable>
                 <Pressable
                   onPress={handleTakePhoto}
@@ -1024,7 +1025,7 @@ export default function WorkerChatScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <Camera size={20} color="#64748B" />
+                  <Camera size={20} color="#404945" />
                 </Pressable>
               </View>
               <Pressable
@@ -1035,7 +1036,7 @@ export default function WorkerChatScreen() {
                   width: 46,
                   height: 46,
                   borderRadius: 999,
-                  backgroundColor: "#0F8B8D",
+                  backgroundColor: "#00372c",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -1055,17 +1056,17 @@ export default function WorkerChatScreen() {
 
   // Conversations List View
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
           <View>
-            <Text className="text-lg font-extrabold text-[#123B5D]">Messages</Text>
+            <Text className="text-lg font-extrabold text-[#002018]">Messages</Text>
             <Text className="text-[11px] text-slate-500">
               {conversations.length} customer chats
               {totalUnread > 0 ? ` · ${totalUnread} unread` : ""}
@@ -1084,7 +1085,8 @@ export default function WorkerChatScreen() {
           renderItem={({ item }) => (
             <Pressable
               onPress={() => setSelectedConv(item)}
-              className="flex-row items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm"
+              className="flex-row items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5"
+              style={Shadows.subtleCard}
             >
               <Avatar
                 uri={resolveWorkerMediaUrl(item.customerAvatar)}
@@ -1093,7 +1095,7 @@ export default function WorkerChatScreen() {
               />
               <View className="flex-1 gap-0.5">
                 <View className="flex-row items-center justify-between">
-                  <Text className="text-sm font-extrabold text-[#123B5D]" numberOfLines={1}>
+                  <Text className="text-sm font-extrabold text-[#002018]" numberOfLines={1}>
                     {item.customerName || "Customer"}
                   </Text>
                   {item.lastMessageAt ? (
@@ -1106,7 +1108,7 @@ export default function WorkerChatScreen() {
                   ) : null}
                 </View>
                 {item.jobTitle ? (
-                  <Text className="text-[11px] font-semibold text-[#0F8B8D]" numberOfLines={1}>
+                  <Text className="text-[11px] font-semibold text-[#00372c]" numberOfLines={1}>
                     {item.jobTitle}
                   </Text>
                 ) : null}
@@ -1115,7 +1117,7 @@ export default function WorkerChatScreen() {
                 </Text>
               </View>
               {item.unreadCount && item.unreadCount > 0 ? (
-                <View className="rounded-full bg-[#0F8B8D] px-2 py-0.5">
+                <View className="rounded-full bg-[#00372c] px-2 py-0.5">
                   <Text className="text-[10px] font-extrabold text-white">
                     {item.unreadCount > 99 ? "99+" : item.unreadCount}
                   </Text>
@@ -1125,7 +1127,7 @@ export default function WorkerChatScreen() {
           )}
           ListEmptyComponent={
             <EmptyState
-              icon={<MessageSquare size={32} color="#0F8B8D" />}
+              icon={<MessageSquare size={32} color="#00372c" />}
               title="No active conversations"
               description="Accept a job offer to start chatting with customers."
               action={

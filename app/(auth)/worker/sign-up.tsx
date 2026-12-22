@@ -201,19 +201,19 @@ export default function WorkerSignUpScreen() {
                   borderRadius: 999,
                   borderWidth: 1,
                   borderColor: "rgba(15, 118, 110, 0.2)",
-                  backgroundColor: "#E6F4F1",
+                  backgroundColor: "#bbeddc",
                   paddingHorizontal: 12,
                   paddingVertical: 5,
                 }}
               >
-                <Wrench size={12} color="#0F766E" />
+                <Wrench size={12} color="#00372c" />
                 <Text
                   style={{
                     fontSize: 10.5,
                     fontWeight: "700",
                     textTransform: "uppercase",
                     letterSpacing: 0.8,
-                    color: "#0F766E",
+                    color: "#00372c",
                   }}
                 >
                   WORKER / PRO PORTAL
@@ -226,7 +226,7 @@ export default function WorkerSignUpScreen() {
                   textAlign: "center",
                   fontSize: 24,
                   fontWeight: "800",
-                  color: "#123B5D",
+                  color: "#002018",
                 }}
               >
                 Create your Pro account
@@ -240,11 +240,11 @@ export default function WorkerSignUpScreen() {
                   gap: 4,
                 }}
               >
-                <Text style={{ fontSize: 13.5, fontWeight: "500", color: "#64748B" }}>
+                <Text style={{ fontSize: 13.5, fontWeight: "500", color: "#404945" }}>
                   Already have a worker account?
                 </Text>
                 <Pressable onPress={() => router.replace("/(auth)/worker/sign-in")}>
-                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#00372c" }}>
                     Sign In
                   </Text>
                 </Pressable>
@@ -259,7 +259,7 @@ export default function WorkerSignUpScreen() {
                   flexDirection: "row",
                   alignItems: "center",
                   borderRadius: 999,
-                  backgroundColor: "#E2E8F0",
+                  backgroundColor: "#c0c8c4",
                   overflow: "hidden",
                 }}
               >
@@ -271,14 +271,14 @@ export default function WorkerSignUpScreen() {
                     alignItems: "center",
                   }}
                 >
-                  <Text style={{ fontSize: 12.5, fontWeight: "600", color: "#123B5D" }}>
+                  <Text style={{ fontSize: 12.5, fontWeight: "600", color: "#002018" }}>
                     Sign In
                   </Text>
                 </Pressable>
                 <View
                   style={{
                     flex: 1,
-                    backgroundColor: "#0F766E",
+                    backgroundColor: "#00372c",
                     paddingVertical: 9,
                     alignItems: "center",
                   }}
@@ -302,7 +302,7 @@ export default function WorkerSignUpScreen() {
                       marginBottom: 6,
                       fontSize: 12,
                       fontWeight: "700",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     Phone Number
@@ -314,19 +314,19 @@ export default function WorkerSignUpScreen() {
                       height: 50,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Phone size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <Phone size={16} color="#707975" style={{ marginRight: 10 }} />
                     <TextInput
                       placeholder="03xx-xxxxxxx"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       keyboardType="phone-pad"
                       value={phone}
                       onChangeText={setPhone}
-                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                      style={{ flex: 1, fontSize: 14, color: "#1a1c1b" }}
                     />
                   </View>
                   <Text
@@ -334,7 +334,7 @@ export default function WorkerSignUpScreen() {
                       marginLeft: 4,
                       marginTop: 5,
                       fontSize: 11.5,
-                      color: "#64748B",
+                      color: "#404945",
                     }}
                   >
                     Pakistani mobile number, e.g. 03xx-xxxxxxx
@@ -349,7 +349,7 @@ export default function WorkerSignUpScreen() {
                       marginBottom: 6,
                       fontSize: 12,
                       fontWeight: "700",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     Email Address
@@ -361,20 +361,20 @@ export default function WorkerSignUpScreen() {
                       height: 50,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Mail size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <Mail size={16} color="#707975" style={{ marginRight: 10 }} />
                     <TextInput
                       placeholder="you@example.com"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       keyboardType="email-address"
                       autoCapitalize="none"
                       value={email}
                       onChangeText={setEmail}
-                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                      style={{ flex: 1, fontSize: 14, color: "#1a1c1b" }}
                     />
                   </View>
                   <Text
@@ -382,7 +382,7 @@ export default function WorkerSignUpScreen() {
                       marginLeft: 4,
                       marginTop: 5,
                       fontSize: 11.5,
-                      color: "#64748B",
+                      color: "#404945",
                     }}
                   >
                     We&apos;ll send your verification code to this email
@@ -394,7 +394,7 @@ export default function WorkerSignUpScreen() {
                   style={{
                     borderRadius: 16,
                     borderWidth: 1,
-                    borderColor: "#FDE68A",
+                    borderColor: "#ffb95d",
                     backgroundColor: "#FFF7E6",
                     paddingHorizontal: 14,
                     paddingVertical: 12,
@@ -402,12 +402,12 @@ export default function WorkerSignUpScreen() {
                   }}
                 >
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <AlertCircle size={14} color="#B45309" />
+                    <AlertCircle size={14} color="#6b4200" />
                     <Text
                       style={{
                         fontSize: 11,
                         fontWeight: "800",
-                        color: "#B45309",
+                        color: "#6b4200",
                         letterSpacing: 0.5,
                       }}
                     >
@@ -418,7 +418,7 @@ export default function WorkerSignUpScreen() {
                     style={{
                       fontSize: 11.5,
                       lineHeight: 17,
-                      color: "#92400E",
+                      color: "#653e00",
                     }}
                   >
                     Code is valid for 5 minutes · Resend after 15 minutes · Maximum 3 attempts.
@@ -434,7 +434,7 @@ export default function WorkerSignUpScreen() {
                     style={{
                       fontSize: 23,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                       textAlign: "center",
                     }}
                   >
@@ -443,7 +443,7 @@ export default function WorkerSignUpScreen() {
                   <Text
                     style={{
                       fontSize: 13,
-                      color: "#64748B",
+                      color: "#404945",
                       textAlign: "center",
                       marginTop: 2,
                     }}
@@ -462,7 +462,7 @@ export default function WorkerSignUpScreen() {
                       style={{
                         fontSize: 13,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                       }}
                     >
                       {email.trim()}
@@ -479,13 +479,13 @@ export default function WorkerSignUpScreen() {
                         style={{
                           fontSize: 12.5,
                           fontWeight: "700",
-                          color: "#0F766E",
+                          color: "#00372c",
                           textDecorationLine: "underline",
                         }}
                       >
                         Edit
                       </Text>
-                      <Pencil size={11} color="#0F766E" />
+                      <Pencil size={11} color="#00372c" />
                     </Pressable>
                   </View>
                 </View>
@@ -520,11 +520,11 @@ export default function WorkerSignUpScreen() {
                           height: 54,
                           borderRadius: 16,
                           borderWidth: 1.5,
-                          borderColor: digit ? "#0F766E" : "#E2E8F0",
+                          borderColor: digit ? "#00372c" : "#c0c8c4",
                           backgroundColor: "#FFFFFF",
                           fontSize: 20,
                           fontWeight: "800",
-                          color: "#123B5D",
+                          color: "#002018",
                         }}
                       />
                     );
@@ -542,7 +542,7 @@ export default function WorkerSignUpScreen() {
                       flexWrap: "wrap",
                       gap: 6,
                       borderRadius: 999,
-                      backgroundColor: "#CCFBF1",
+                      backgroundColor: "#bbeddc",
                       paddingHorizontal: 14,
                       paddingVertical: 8,
                     }}
@@ -551,7 +551,7 @@ export default function WorkerSignUpScreen() {
                       style={{
                         fontSize: 12,
                         fontWeight: "800",
-                        color: "#0F766E",
+                        color: "#00372c",
                       }}
                     >
                       Your OTP:
@@ -559,7 +559,7 @@ export default function WorkerSignUpScreen() {
                     <View
                       style={{
                         borderRadius: 6,
-                        backgroundColor: "#99F6E4",
+                        backgroundColor: "#9fd1c1",
                         paddingHorizontal: 8,
                         paddingVertical: 2,
                       }}
@@ -568,14 +568,14 @@ export default function WorkerSignUpScreen() {
                         style={{
                           fontSize: 12,
                           fontWeight: "800",
-                          color: "#0F766E",
+                          color: "#00372c",
                           letterSpacing: 1,
                         }}
                       >
                         {devOtpHint}
                       </Text>
                     </View>
-                    <Text style={{ fontSize: 11, color: "#0F766E" }}>
+                    <Text style={{ fontSize: 11, color: "#00372c" }}>
                       (no SMS gateway connected yet)
                     </Text>
                   </View>
@@ -590,17 +590,17 @@ export default function WorkerSignUpScreen() {
                         alignItems: "center",
                         gap: 6,
                         borderRadius: 999,
-                        backgroundColor: "#FEF3C7",
+                        backgroundColor: "#ffddb7",
                         paddingHorizontal: 14,
                         paddingVertical: 6,
                       }}
                     >
-                      <Clock size={13} color="#D97706" />
+                      <Clock size={13} color="#855400" />
                       <Text
                         style={{
                           fontSize: 12,
                           fontWeight: "700",
-                          color: "#B45309",
+                          color: "#6b4200",
                         }}
                       >
                         Resend code in {formatTimer(resendInSec)}
@@ -616,7 +616,7 @@ export default function WorkerSignUpScreen() {
                         style={{
                           fontSize: 12.5,
                           fontWeight: "700",
-                          color: "#0F766E",
+                          color: "#00372c",
                         }}
                       >
                         Resend Verification Code
@@ -624,9 +624,9 @@ export default function WorkerSignUpScreen() {
                     </Pressable>
                   )}
 
-                  <Text style={{ fontSize: 12, color: "#64748B" }}>
+                  <Text style={{ fontSize: 12, color: "#404945" }}>
                     Code expires in{" "}
-                    <Text style={{ fontWeight: "800", color: "#123B5D" }}>
+                    <Text style={{ fontWeight: "800", color: "#002018" }}>
                       {formatTimer(expiresInSec)}
                     </Text>
                   </Text>
@@ -641,7 +641,7 @@ export default function WorkerSignUpScreen() {
                     style={{
                       fontSize: 23,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                       textAlign: "center",
                     }}
                   >
@@ -650,7 +650,7 @@ export default function WorkerSignUpScreen() {
                   <Text
                     style={{
                       fontSize: 13,
-                      color: "#64748B",
+                      color: "#404945",
                       textAlign: "center",
                       lineHeight: 19,
                       maxWidth: 280,
@@ -667,7 +667,7 @@ export default function WorkerSignUpScreen() {
                       marginBottom: 6,
                       fontSize: 12,
                       fontWeight: "700",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     Password
@@ -679,25 +679,25 @@ export default function WorkerSignUpScreen() {
                       height: 50,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Lock size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <Lock size={16} color="#707975" style={{ marginRight: 10 }} />
                     <TextInput
                       placeholder="Minimum 8 chars (letter + number)"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       secureTextEntry={!showPass}
                       value={password}
                       onChangeText={setPassword}
-                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                      style={{ flex: 1, fontSize: 14, color: "#1a1c1b" }}
                     />
                     <Pressable onPress={() => setShowPass((p) => !p)} hitSlop={8}>
                       {showPass ? (
-                        <EyeOff size={17} color="#64748B" />
+                        <EyeOff size={17} color="#404945" />
                       ) : (
-                        <Eye size={17} color="#64748B" />
+                        <Eye size={17} color="#404945" />
                       )}
                     </Pressable>
                   </View>
@@ -710,7 +710,7 @@ export default function WorkerSignUpScreen() {
                       marginBottom: 6,
                       fontSize: 12,
                       fontWeight: "700",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     Confirm Password
@@ -722,25 +722,25 @@ export default function WorkerSignUpScreen() {
                       height: 50,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Lock size={16} color="#94A3B8" style={{ marginRight: 10 }} />
+                    <Lock size={16} color="#707975" style={{ marginRight: 10 }} />
                     <TextInput
                       placeholder="Re-enter password"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       secureTextEntry={!showConfirmPass}
                       value={confirmPassword}
                       onChangeText={setConfirmPassword}
-                      style={{ flex: 1, fontSize: 14, color: "#0F172A" }}
+                      style={{ flex: 1, fontSize: 14, color: "#1a1c1b" }}
                     />
                     <Pressable onPress={() => setShowConfirmPass((p) => !p)} hitSlop={8}>
                       {showConfirmPass ? (
-                        <EyeOff size={17} color="#64748B" />
+                        <EyeOff size={17} color="#404945" />
                       ) : (
-                        <Eye size={17} color="#64748B" />
+                        <Eye size={17} color="#404945" />
                       )}
                     </Pressable>
                   </View>
@@ -750,18 +750,18 @@ export default function WorkerSignUpScreen() {
                   style={{
                     gap: 8,
                     borderRadius: 16,
-                    backgroundColor: "#F8FAFC",
+                    backgroundColor: "#f9f9f7",
                     paddingHorizontal: 16,
                     paddingVertical: 14,
                   }}
                 >
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                    <Check size={14} color={hasMinLen ? "#16A34A" : "#94A3B8"} />
+                    <Check size={14} color={hasMinLen ? "#2a6959" : "#707975"} />
                     <Text
                       style={{
                         fontSize: 12,
                         fontWeight: hasMinLen ? "600" : "500",
-                        color: hasMinLen ? "#16A34A" : "#64748B",
+                        color: hasMinLen ? "#2a6959" : "#404945",
                       }}
                     >
                       At least 8 characters
@@ -770,13 +770,13 @@ export default function WorkerSignUpScreen() {
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <Check
                       size={14}
-                      color={/[a-zA-Z]/.test(password) ? "#16A34A" : "#94A3B8"}
+                      color={/[a-zA-Z]/.test(password) ? "#2a6959" : "#707975"}
                     />
                     <Text
                       style={{
                         fontSize: 12,
                         fontWeight: /[a-zA-Z]/.test(password) ? "600" : "500",
-                        color: /[a-zA-Z]/.test(password) ? "#16A34A" : "#64748B",
+                        color: /[a-zA-Z]/.test(password) ? "#2a6959" : "#404945",
                       }}
                     >
                       Contains a letter
@@ -785,13 +785,13 @@ export default function WorkerSignUpScreen() {
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                     <Check
                       size={14}
-                      color={/\d/.test(password) ? "#16A34A" : "#94A3B8"}
+                      color={/\d/.test(password) ? "#2a6959" : "#707975"}
                     />
                     <Text
                       style={{
                         fontSize: 12,
                         fontWeight: /\d/.test(password) ? "600" : "500",
-                        color: /\d/.test(password) ? "#16A34A" : "#64748B",
+                        color: /\d/.test(password) ? "#2a6959" : "#404945",
                       }}
                     >
                       Contains a number
@@ -815,8 +815,8 @@ export default function WorkerSignUpScreen() {
                   paddingVertical: 10,
                 }}
               >
-                <AlertCircle size={15} color="#DC2626" />
-                <Text style={{ flex: 1, fontSize: 12, fontWeight: "500", color: "#DC2626" }}>
+                <AlertCircle size={15} color="#ba1a1a" />
+                <Text style={{ flex: 1, fontSize: 12, fontWeight: "500", color: "#ba1a1a" }}>
                   {error}
                 </Text>
               </View>
@@ -837,13 +837,13 @@ export default function WorkerSignUpScreen() {
               height: 54,
               borderRadius: 999,
               backgroundColor:
-                step === "otp" && otp.trim().length < 6 ? "#80B5B1" : "#0F766E",
+                step === "otp" && otp.trim().length < 6 ? "#9fd1c1" : "#00372c",
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
               gap: 8,
               opacity: loading ? 0.7 : 1,
-              shadowColor: "#0F766E",
+              shadowColor: "#002018",
               shadowOffset: { width: 0, height: 6 },
               shadowOpacity: step === "otp" && otp.trim().length < 6 ? 0.1 : 0.25,
               shadowRadius: 12,
@@ -882,8 +882,8 @@ export default function WorkerSignUpScreen() {
                 gap: 6,
               }}
             >
-              <Lock size={12} color="#0F766E" />
-              <Text style={{ fontSize: 11.5, color: "#64748B" }}>
+              <Lock size={12} color="#00372c" />
+              <Text style={{ fontSize: 11.5, color: "#404945" }}>
                 256-bit encrypted &amp; secure verification
               </Text>
             </View>
@@ -891,7 +891,7 @@ export default function WorkerSignUpScreen() {
             <Text
               style={{
                 fontSize: 11,
-                color: "#64748B",
+                color: "#404945",
                 textAlign: "center",
               }}
             >

@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, LoadingState } from "@/components/ui/states";
 import { fetchCustomerVisits } from "@/features/customer/customer-api";
 import { getAccessToken } from "@/lib/auth-storage";
+import { Shadows } from "@/theme/colors";
 
 interface VisitRow {
   id: string;
@@ -57,20 +58,20 @@ export default function CustomerVisitsScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       {/* Top Bar */}
-      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#F8FAFC]">
+      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#f9f9f7]">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
           <View>
-            <Text className="text-lg font-extrabold text-[#123B5D]">
+            <Text className="text-lg font-extrabold text-[#002018]">
               Scheduled Visits
             </Text>
             <Text className="text-[11px] font-medium text-slate-500">
@@ -105,7 +106,7 @@ export default function CustomerVisitsScreen() {
             <EmptyState
               title="No scheduled visits"
               description="Once you confirm a technician's offer, your visit schedule and Doorstep PIN appear here."
-              icon={<CalendarCheck size={28} color="#64748B" />}
+              icon={<CalendarCheck size={28} color="#404945" />}
               action={
                 <Button onPress={() => router.push("/(customer)/jobs")}>
                   View My Bookings
@@ -116,10 +117,10 @@ export default function CustomerVisitsScreen() {
           renderItem={({ item }) => {
             const targetJobId = item.jobId || item.job?.id;
             return (
-              <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5">
+              <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5">
                 <View className="flex-row items-start justify-between gap-2">
                   <View className="flex-1">
-                    <Text className="text-base font-extrabold text-[#123B5D]">
+                    <Text className="text-base font-extrabold text-[#002018]">
                       {item.job?.title || "Inspection Visit"}
                     </Text>
                     {item.scheduledTimeSlot ? (
@@ -144,10 +145,10 @@ export default function CustomerVisitsScreen() {
                         size={38}
                       />
                       <View className="flex-1">
-                        <Text className="text-xs font-bold text-[#123B5D]">
+                        <Text className="text-xs font-bold text-[#002018]">
                           {item.worker.name || "Assigned Technician"}
                         </Text>
-                        <Text className="text-[11px] text-[#0F766E] font-semibold">
+                        <Text className="text-[11px] text-[#00372c] font-semibold">
                           Verified Pro
                         </Text>
                       </View>
@@ -157,9 +158,9 @@ export default function CustomerVisitsScreen() {
                         onPress={() =>
                           Linking.openURL(`tel:${item.worker?.phone}`)
                         }
-                        className="h-9 w-9 rounded-full bg-[#0F766E]/10 items-center justify-center"
+                        className="h-9 w-9 rounded-full bg-[#00372c]/10 items-center justify-center"
                       >
-                        <Phone size={15} color="#0F766E" />
+                        <Phone size={15} color="#00372c" />
                       </Pressable>
                     ) : null}
                   </View>
@@ -168,15 +169,15 @@ export default function CustomerVisitsScreen() {
                 {item.arrivalOtp ? (
                   <Pressable
                     onPress={() => setOtpVisit(item)}
-                    className="flex-row items-center justify-between rounded-xl bg-[#0F766E]/10 border border-[#0F766E]/20 px-3.5 py-2.5"
+                    className="flex-row items-center justify-between rounded-xl bg-[#00372c]/10 border border-[#00372c]/20 px-3.5 py-2.5"
                   >
                     <View className="flex-row items-center gap-2">
-                      <ShieldCheck size={16} color="#0F766E" />
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <ShieldCheck size={16} color="#00372c" />
+                      <Text className="text-xs font-bold text-[#002018]">
                         Doorstep Arrival PIN
                       </Text>
                     </View>
-                    <Text className="text-base font-extrabold tracking-widest text-[#0F766E]">
+                    <Text className="text-base font-extrabold tracking-widest text-[#00372c]">
                       {item.arrivalOtp}
                     </Text>
                   </Pressable>
@@ -188,7 +189,7 @@ export default function CustomerVisitsScreen() {
                       onPress={() =>
                         router.push(`/(customer)/jobs/${targetJobId}/tracking`)
                       }
-                      className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl bg-[#0F766E] py-2.5"
+                      className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl bg-[#00372c] py-2.5"
                     >
                       <Navigation size={14} color="#FFFFFF" />
                       <Text className="text-xs font-bold text-white">
@@ -206,8 +207,8 @@ export default function CustomerVisitsScreen() {
                     }
                     className="flex-1 flex-row items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 py-2.5"
                   >
-                    <MessageSquare size={14} color="#123B5D" />
-                    <Text className="text-xs font-bold text-[#123B5D]">
+                    <MessageSquare size={14} color="#002018" />
+                    <Text className="text-xs font-bold text-[#002018]">
                       Chat
                     </Text>
                   </Pressable>

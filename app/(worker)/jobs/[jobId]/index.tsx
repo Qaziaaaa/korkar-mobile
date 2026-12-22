@@ -209,7 +209,7 @@ export default function WorkerJobDetailScreen() {
 
   if (isLoading || !job) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F1F5F9]" edges={["top", "bottom"]}>
+      <SafeAreaView className="flex-1 bg-[#f4f4f2]" edges={["top", "bottom"]}>
         {/* Top Floating Skeleton Pills */}
         <View
           style={{
@@ -219,8 +219,8 @@ export default function WorkerJobDetailScreen() {
             paddingTop: 12,
           }}
         >
-          <View style={{ width: 96, height: 34, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
-          <View style={{ width: 38, height: 38, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+          <View style={{ width: 96, height: 34, borderRadius: 999, backgroundColor: "#c0c8c4" }} />
+          <View style={{ width: 38, height: 38, borderRadius: 999, backgroundColor: "#c0c8c4" }} />
         </View>
 
         {/* Center Skeleton Area */}
@@ -233,21 +233,21 @@ export default function WorkerJobDetailScreen() {
               padding: 20,
               gap: 16,
               borderTopWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
             }}
           >
-            <View style={{ alignSelf: "center", width: 40, height: 4, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+            <View style={{ alignSelf: "center", width: 40, height: 4, borderRadius: 999, backgroundColor: "#c0c8c4" }} />
             <View style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
-              <View style={{ width: 52, height: 52, borderRadius: 999, backgroundColor: "#E2E8F0" }} />
+              <View style={{ width: 52, height: 52, borderRadius: 999, backgroundColor: "#c0c8c4" }} />
               <View style={{ flex: 1, gap: 8 }}>
-                <View style={{ width: "60%", height: 14, borderRadius: 6, backgroundColor: "#E2E8F0" }} />
-                <View style={{ width: "42%", height: 11, borderRadius: 6, backgroundColor: "#F1F5F9" }} />
-                <View style={{ width: "50%", height: 11, borderRadius: 6, backgroundColor: "#F1F5F9" }} />
+                <View style={{ width: "60%", height: 14, borderRadius: 6, backgroundColor: "#c0c8c4" }} />
+                <View style={{ width: "42%", height: 11, borderRadius: 6, backgroundColor: "#f4f4f2" }} />
+                <View style={{ width: "50%", height: 11, borderRadius: 6, backgroundColor: "#f4f4f2" }} />
               </View>
             </View>
-            <View style={{ height: 1, backgroundColor: "#F1F5F9" }} />
-            <View style={{ width: "55%", height: 16, borderRadius: 6, backgroundColor: "#E2E8F0" }} />
-            <View style={{ width: "100%", height: 50, borderRadius: 14, backgroundColor: "#E2E8F0" }} />
+            <View style={{ height: 1, backgroundColor: "#f4f4f2" }} />
+            <View style={{ width: "55%", height: 16, borderRadius: 6, backgroundColor: "#c0c8c4" }} />
+            <View style={{ width: "100%", height: 50, borderRadius: 14, backgroundColor: "#c0c8c4" }} />
           </View>
         </View>
       </SafeAreaView>
@@ -500,7 +500,7 @@ export default function WorkerJobDetailScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <ScreenHeader
         title="Job Workspace"
         subtitle={job.category?.name || "Service"}
@@ -512,28 +512,28 @@ export default function WorkerJobDetailScreen() {
         <Card className="gap-3">
           <View className="flex-row items-center justify-between">
             <Badge label={statusUpper} tone="teal" dot />
-            <Text className="text-xs font-extrabold text-[#0F8B8D]">
+            <Text className="text-xs font-extrabold text-[#00372c]">
               Visit Fee: {formatRs(visitFee)}
             </Text>
           </View>
-          <Text className="text-lg font-extrabold text-[#123B5D]">{job.title}</Text>
+          <Text className="text-lg font-extrabold text-[#002018]">{job.title}</Text>
           {job.description ? (
             <Text className="text-xs leading-5 text-slate-600">{job.description}</Text>
           ) : null}
 
           <View className="flex-row items-center justify-between pt-1">
             <View className="flex-row items-center gap-1.5 flex-1">
-              <MapPin size={14} color="#0F8B8D" />
+              <MapPin size={14} color="#00372c" />
               <Text className="flex-1 text-xs font-medium text-slate-700">
                 {job.address || job.area || "Peshawar"}
               </Text>
             </View>
             <Pressable
               onPress={handleOpenMaps}
-              className="flex-row items-center gap-1 rounded-lg bg-[#0F8B8D]/10 px-2.5 py-1"
+              className="flex-row items-center gap-1 rounded-lg bg-[#00372c]/10 px-2.5 py-1"
             >
-              <Navigation size={12} color="#0F8B8D" />
-              <Text className="text-[11px] font-bold text-[#0F8B8D]">Maps</Text>
+              <Navigation size={12} color="#00372c" />
+              <Text className="text-[11px] font-bold text-[#00372c]">Maps</Text>
             </Pressable>
           </View>
 
@@ -567,11 +567,11 @@ export default function WorkerJobDetailScreen() {
             />
             <View className="flex-1">
               <View className="flex-row items-center gap-1">
-                <Text className="text-sm font-extrabold text-[#123B5D]">
+                <Text className="text-sm font-extrabold text-[#002018]">
                   {job.customer?.name || "Customer"}
                 </Text>
                 {job.customer?.isVerified ? (
-                  <ShieldCheck size={13} color="#0F8B8D" />
+                  <ShieldCheck size={13} color="#00372c" />
                 ) : null}
               </View>
               <Text className="text-xs text-slate-500">
@@ -586,14 +586,14 @@ export default function WorkerJobDetailScreen() {
                 onPress={() => void Linking.openURL(`tel:${job.customer?.phone}`)}
                 className="h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
               >
-                <Phone size={16} color="#123B5D" />
+                <Phone size={16} color="#002018" />
               </Pressable>
             ) : null}
             <Pressable
               onPress={() => router.push(`/(worker)/chat?jobId=${job.id}`)}
-              className="h-9 w-9 items-center justify-center rounded-xl border border-[#0F8B8D]/30 bg-[#0F8B8D]/10"
+              className="h-9 w-9 items-center justify-center rounded-xl border border-[#00372c]/30 bg-[#00372c]/10"
             >
-              <MessageSquare size={16} color="#0F8B8D" />
+              <MessageSquare size={16} color="#00372c" />
             </Pressable>
           </View>
         </Card>
@@ -601,7 +601,7 @@ export default function WorkerJobDetailScreen() {
         {/* Stage Actions */}
         {isOpen ? (
           <Card className="gap-3">
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Text className="text-sm font-extrabold text-[#002018]">
               Send Visit Offer
             </Text>
             <Input
@@ -618,7 +618,7 @@ export default function WorkerJobDetailScreen() {
 
         {isAccepted ? (
           <Card className="gap-3">
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Text className="text-sm font-extrabold text-[#002018]">
               Step 1/3 · Start Visit & En Route
             </Text>
             <Text className="text-xs text-slate-500">
@@ -633,7 +633,7 @@ export default function WorkerJobDetailScreen() {
 
         {isEnRoute ? (
           <Card className="gap-3">
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Text className="text-sm font-extrabold text-[#002018]">
               Step 1/3 · En Route to Customer
             </Text>
             <Text className="text-xs text-slate-500">
@@ -648,7 +648,7 @@ export default function WorkerJobDetailScreen() {
 
         {isArrived ? (
           <Card className="gap-3">
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Text className="text-sm font-extrabold text-[#002018]">
               Waiting for Customer Arrival OTP
             </Text>
             <Button size="lg" onPress={() => setOtpModalOpen(true)}>
@@ -659,7 +659,7 @@ export default function WorkerJobDetailScreen() {
 
         {isInspecting ? (
           <Card className="gap-3">
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Text className="text-sm font-extrabold text-[#002018]">
               Step 2/3 · Diagnosis & Repair Estimate
             </Text>
             <Input
@@ -687,7 +687,7 @@ export default function WorkerJobDetailScreen() {
               loading={uploadingPhoto}
               onPress={handlePickInspectionPhoto}
             >
-              <Camera size={16} color="#0F766E" />
+              <Camera size={16} color="#00372c" />
               <Text className="text-xs font-bold text-teal">
                 {inspectionPhotos.length > 0
                   ? `Add Inspection Photo (${inspectionPhotos.length} uploaded)`
@@ -702,7 +702,7 @@ export default function WorkerJobDetailScreen() {
 
         {isNegotiating ? (
           <Card className="gap-3">
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Text className="text-sm font-extrabold text-[#002018]">
               Step 3/3 · Repair Quote Negotiation
             </Text>
             <Button
@@ -717,8 +717,8 @@ export default function WorkerJobDetailScreen() {
         {isRepairStage ? (
           <Card className="gap-3">
             <View className="flex-row items-center gap-2">
-              <Wrench size={18} color="#0F8B8D" />
-              <Text className="text-sm font-extrabold text-[#123B5D]">
+              <Wrench size={18} color="#00372c" />
+              <Text className="text-sm font-extrabold text-[#002018]">
                 Step 3/3 · Repair Execution
               </Text>
             </View>
@@ -734,8 +734,8 @@ export default function WorkerJobDetailScreen() {
         {isCompleted ? (
           <Card className="gap-3">
             <View className="flex-row items-center gap-2">
-              <CheckCircle2 size={20} color="#16A34A" />
-              <Text className="text-base font-extrabold text-[#123B5D]">
+              <CheckCircle2 size={20} color="#2a6959" />
+              <Text className="text-base font-extrabold text-[#002018]">
                 Job Completed & Settled
               </Text>
             </View>
@@ -749,8 +749,8 @@ export default function WorkerJobDetailScreen() {
                     <Pressable key={n} onPress={() => setRating(n)} className="p-1">
                       <Star
                         size={26}
-                        color="#F59E0B"
-                        fill={n <= rating ? "#F59E0B" : "transparent"}
+                        color="#fcaa33"
+                        fill={n <= rating ? "#fcaa33" : "transparent"}
                       />
                     </Pressable>
                   ))}
@@ -775,7 +775,7 @@ export default function WorkerJobDetailScreen() {
 
         {error ? (
           <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-            <AlertCircle size={15} color="#DC2626" />
+            <AlertCircle size={15} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-medium text-rose-700">{error}</Text>
           </View>
         ) : null}
@@ -785,7 +785,7 @@ export default function WorkerJobDetailScreen() {
             onPress={() => setShowCancelBox(true)}
             className="flex-row items-center justify-center gap-1.5 py-2"
           >
-            <XCircle size={14} color="#DC2626" />
+            <XCircle size={14} color="#ba1a1a" />
             <Text className="text-xs font-bold text-rose-600">Cancel Visit</Text>
           </Pressable>
         ) : null}

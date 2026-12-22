@@ -117,7 +117,7 @@ export default function WorkerNegotiationScreen() {
 
   if (isLoading) {
     return (
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+      <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
         <ScreenHeader title="Repair Negotiation" showBack />
         <LoadingState label="Loading negotiation history..." />
       </SafeAreaView>
@@ -130,7 +130,7 @@ export default function WorkerNegotiationScreen() {
   const isLocked = st === "APPROVED" || st === "LOCKED" || st === "IN_PROGRESS";
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <ScreenHeader
         title="Repair Negotiation"
         subtitle={
@@ -151,7 +151,7 @@ export default function WorkerNegotiationScreen() {
               />
               {isLocked ? (
                 <View className="flex-row items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5">
-                  <Lock size={11} color="#16A34A" />
+                  <Lock size={11} color="#2a6959" />
                   <Text className="text-[10px] font-bold text-emerald-800">
                     Price Locked
                   </Text>
@@ -160,7 +160,7 @@ export default function WorkerNegotiationScreen() {
             </View>
 
             <Text className="text-xs text-slate-500">Current Repair Quote</Text>
-            <Text className="text-2xl font-extrabold text-[#123B5D]">
+            <Text className="text-2xl font-extrabold text-[#002018]">
               {formatRs(currentAmount)}
             </Text>
             {repair.description ? (
@@ -211,7 +211,7 @@ export default function WorkerNegotiationScreen() {
                 className="flex-row items-center justify-between rounded-xl bg-slate-50 p-2.5"
               >
                 <View className="flex-1">
-                  <Text className="text-xs font-bold text-[#123B5D]">
+                  <Text className="text-xs font-bold text-[#002018]">
                     {h.actor || "Update"} · {h.action || "Quote"}
                   </Text>
                   {h.note ? (
@@ -219,7 +219,7 @@ export default function WorkerNegotiationScreen() {
                   ) : null}
                 </View>
                 {typeof h.amount === "number" ? (
-                  <Text className="text-xs font-extrabold text-[#0F8B8D]">
+                  <Text className="text-xs font-extrabold text-[#00372c]">
                     {formatRs(h.amount)}
                   </Text>
                 ) : null}
@@ -229,7 +229,7 @@ export default function WorkerNegotiationScreen() {
         ) : null}
 
         <Card className="gap-4">
-          <Text className="text-sm font-extrabold text-[#123B5D]">
+          <Text className="text-sm font-extrabold text-[#002018]">
             {repair
               ? isLocked
                 ? "Request Post-Lock Scope Revision"
@@ -252,7 +252,7 @@ export default function WorkerNegotiationScreen() {
           />
           {error ? (
             <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-              <AlertCircle size={15} color="#DC2626" />
+              <AlertCircle size={15} color="#ba1a1a" />
               <Text className="flex-1 text-xs font-medium text-rose-700">
                 {error}
               </Text>

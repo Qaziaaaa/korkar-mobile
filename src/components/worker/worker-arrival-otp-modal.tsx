@@ -15,6 +15,7 @@ import { WORKERFIX_CONFIG } from "@/lib/config";
 import { formatOrderCode } from "@/lib/order-code";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 export function WorkerArrivalOtpModal({
   visible,
@@ -131,16 +132,19 @@ export function WorkerArrivalOtpModal({
         }}
       >
         <View
-          style={{
-            width: "100%",
-            maxWidth: 400,
-            borderRadius: 24,
-            backgroundColor: "#FFFFFF",
-            borderWidth: 1,
-            borderColor: "#F1F5F9",
-            padding: 20,
-            gap: 16,
-          }}
+          style={[
+            {
+              width: "100%",
+              maxWidth: 400,
+              borderRadius: 24,
+              backgroundColor: "#FFFFFF",
+              borderWidth: 1,
+              borderColor: "#f4f4f2",
+              padding: 20,
+              gap: 16,
+            },
+            Shadows.modalSheet,
+          ]}
         >
           {/* Header */}
           <View
@@ -149,7 +153,7 @@ export function WorkerArrivalOtpModal({
               alignItems: "flex-start",
               justifyContent: "space-between",
               borderBottomWidth: 1,
-              borderBottomColor: "#F1F5F9",
+              borderBottomColor: "#f4f4f2",
               paddingBottom: 12,
               gap: 8,
             }}
@@ -165,14 +169,14 @@ export function WorkerArrivalOtpModal({
                   justifyContent: "center",
                 }}
               >
-                <ShieldCheck size={20} color="#0F8B8D" />
+                <ShieldCheck size={20} color="#00372c" />
               </View>
 
               <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 16, fontWeight: "800", color: "#123B5D" }}>
+                <Text style={{ fontSize: 16, fontWeight: "800", color: "#002018" }}>
                   Doorstep OTP Verification
                 </Text>
-                <Text style={{ fontSize: 11, fontWeight: "500", color: "#64748B", marginTop: 1 }}>
+                <Text style={{ fontSize: 11, fontWeight: "500", color: "#404945", marginTop: 1 }}>
                   Arrived at {customerName}&apos;s doorstep
                 </Text>
                 <View
@@ -183,12 +187,12 @@ export function WorkerArrivalOtpModal({
                     marginTop: 4,
                   }}
                 >
-                  <Text style={{ fontSize: 11, fontWeight: "600", color: "#94A3B8" }}>
+                  <Text style={{ fontSize: 11, fontWeight: "600", color: "#707975" }}>
                     Job ID:
                   </Text>
                   <View
                     style={{
-                      backgroundColor: "#F1F5F9",
+                      backgroundColor: "#f4f4f2",
                       borderWidth: 1,
                       borderColor: "rgba(226, 232, 240, 0.8)",
                       borderRadius: 4,
@@ -196,7 +200,7 @@ export function WorkerArrivalOtpModal({
                       paddingVertical: 1,
                     }}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: "800", color: "#123B5D" }}>
+                    <Text style={{ fontSize: 11, fontWeight: "800", color: "#002018" }}>
                       {formattedJobId}
                     </Text>
                   </View>
@@ -214,7 +218,7 @@ export function WorkerArrivalOtpModal({
                 justifyContent: "center",
               }}
             >
-              <X size={16} color="#94A3B8" />
+              <X size={16} color="#707975" />
             </Pressable>
           </View>
 
@@ -224,7 +228,7 @@ export function WorkerArrivalOtpModal({
               textAlign: "center",
               fontSize: 12.5,
               fontWeight: "600",
-              color: "#334155",
+              color: "#404945",
               lineHeight: 18,
             }}
           >
@@ -235,9 +239,9 @@ export function WorkerArrivalOtpModal({
           <View
             style={{
               borderRadius: 16,
-              backgroundColor: "#F8FAFC",
+              backgroundColor: "#f9f9f7",
               borderWidth: 2,
-              borderColor: "#0F8B8D",
+              borderColor: "#00372c",
               padding: 18,
               alignItems: "center",
               gap: 10,
@@ -247,7 +251,7 @@ export function WorkerArrivalOtpModal({
               style={{
                 fontSize: 11,
                 fontWeight: "800",
-                color: "#0F8B8D",
+                color: "#00372c",
                 letterSpacing: 0.8,
               }}
             >
@@ -269,7 +273,7 @@ export function WorkerArrivalOtpModal({
                     justifyContent: "center",
                   }}
                 >
-                  <Text style={{ fontSize: 24, fontWeight: "900", color: "#123B5D" }}>
+                  <Text style={{ fontSize: 24, fontWeight: "900", color: "#002018" }}>
                     {d}
                   </Text>
                 </View>
@@ -284,7 +288,7 @@ export function WorkerArrivalOtpModal({
                 gap: 6,
                 backgroundColor: "#FFFFFF",
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 borderRadius: 8,
                 paddingHorizontal: 12,
                 paddingVertical: 6,
@@ -300,8 +304,8 @@ export function WorkerArrivalOtpModal({
                 </>
               ) : (
                 <>
-                  <Copy size={14} color="#94A3B8" />
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#334155" }}>
+                  <Copy size={14} color="#707975" />
+                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#404945" }}>
                     Copy OTP
                   </Text>
                 </>
@@ -316,7 +320,7 @@ export function WorkerArrivalOtpModal({
               alignItems: "center",
               gap: 8,
               borderRadius: 12,
-              backgroundColor: "#FFFBEB",
+              backgroundColor: "#ffddb7",
               borderWidth: 1,
               borderColor: "rgba(253, 230, 138, 0.9)",
               paddingHorizontal: 12,
@@ -328,7 +332,7 @@ export function WorkerArrivalOtpModal({
                 width: 8,
                 height: 8,
                 borderRadius: 999,
-                backgroundColor: "#F59E0B",
+                backgroundColor: "#fcaa33",
               }}
             />
             <Text
@@ -349,16 +353,16 @@ export function WorkerArrivalOtpModal({
             <View
               style={{
                 borderRadius: 12,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 padding: 12,
                 gap: 8,
               }}
             >
               <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 8 }}>
-                <AlertCircle size={15} color="#D97706" />
-                <Text style={{ flex: 1, fontSize: 11.5, color: "#334155", lineHeight: 16 }}>
+                <AlertCircle size={15} color="#855400" />
+                <Text style={{ flex: 1, fontSize: 11.5, color: "#404945", lineHeight: 16 }}>
                   5 minutes elapsed. If the customer isn&apos;t responding, you may
                   contact support or call the customer directly.
                 </Text>
@@ -373,7 +377,7 @@ export function WorkerArrivalOtpModal({
                   justifyContent: "center",
                   gap: 6,
                   borderRadius: 8,
-                  backgroundColor: "#123B5D",
+                  backgroundColor: "#002018",
                   paddingVertical: 8,
                 }}
               >
@@ -399,16 +403,16 @@ export function WorkerArrivalOtpModal({
                 paddingHorizontal: 14,
                 borderRadius: 12,
                 borderWidth: 1,
-                backgroundColor: isFiveMinutesPassed ? "#FFFBEB" : "#F1F5F9",
-                borderColor: isFiveMinutesPassed ? "#FCD34D" : "#E2E8F0",
+                backgroundColor: isFiveMinutesPassed ? "#ffddb7" : "#f4f4f2",
+                borderColor: isFiveMinutesPassed ? "#FCD34D" : "#c0c8c4",
               }}
             >
-              <Clock size={15} color={isFiveMinutesPassed ? "#78350F" : "#94A3B8"} />
+              <Clock size={15} color={isFiveMinutesPassed ? "#78350F" : "#707975"} />
               <Text
                 style={{
                   fontSize: 12.5,
                   fontWeight: "700",
-                  color: isFiveMinutesPassed ? "#78350F" : "#94A3B8",
+                  color: isFiveMinutesPassed ? "#78350F" : "#707975",
                 }}
               >
                 Customer is not entering the OTP
@@ -418,13 +422,13 @@ export function WorkerArrivalOtpModal({
                   style={{
                     backgroundColor: "rgba(255,255,255,0.8)",
                     borderWidth: 1,
-                    borderColor: "#E2E8F0",
+                    borderColor: "#c0c8c4",
                     borderRadius: 4,
                     paddingHorizontal: 6,
                     paddingVertical: 2,
                   }}
                 >
-                  <Text style={{ fontSize: 11, fontWeight: "700", color: "#64748B" }}>
+                  <Text style={{ fontSize: 11, fontWeight: "700", color: "#404945" }}>
                     ({formatCountdown(secondsRemaining)})
                   </Text>
                 </View>
@@ -436,7 +440,7 @@ export function WorkerArrivalOtpModal({
                 style={{
                   fontSize: 10.5,
                   fontWeight: "500",
-                  color: "#64748B",
+                  color: "#404945",
                   textAlign: "center",
                 }}
               >
