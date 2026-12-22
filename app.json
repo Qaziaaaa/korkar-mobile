@@ -13,9 +13,25 @@
     },
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.korkar.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Korkar uses the microphone so you can record voice notes explaining your home repair issue.",
+        "NSLocationWhenInUseUsageDescription": "Korkar uses your location to match you with nearby workers and track visit arrival.",
+        "NSCameraUsageDescription": "Korkar uses the camera to capture repair photos and worker verification documents.",
+        "NSPhotoLibraryUsageDescription": "Korkar accesses your photo library to attach repair photos and verification documents."
+      }
     },
     "android": {
+      "package": "com.korkar.mobile",
+      "versionCode": 1,
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#0D4A3E",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -30,10 +46,26 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-location",
-      "expo-image-picker",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Korkar to use your location to find nearby workers and track visits."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Korkar to access your photos to attach repair images and verification documents.",
+          "cameraPermission": "Allow Korkar to use your camera to capture repair images and verification documents."
+        }
+      ],
       "expo-font",
-      "expo-audio"
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Korkar to record voice notes describing your repair issue."
+        }
+      ]
     ]
   }
 }
