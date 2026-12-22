@@ -265,7 +265,19 @@ export function ImmediateJobSearchingScreen({
     });
     try {
       await rejectJobOffer(jobId, offer.id);
-    } catch {}
+    } catch (err) {
+      // Revert optimistic decline so the customer doesn't lose a live offer on network failure.
+      setDeclinedStamps((prev) => {
+        const next = new Map(prev);
+        if (next.get(offer.id) === stamp) next.delete(offer.id);
+        return next;
+      });
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not decline offer. Please try again."
+      );
+    }
   };
 
   const handleCancelJob = () => {
@@ -279,11 +291,19 @@ export function ImmediateJobSearchingScreen({
           style: "destructive",
           onPress: async () => {
             setCancelling(true);
+            setError(null);
             try {
               await cancelCustomerJob(jobId, "Customer cancelled search");
-            } catch {}
-            setCancelling(false);
-            onClose();
+              onClose();
+            } catch (err) {
+              setError(
+                err instanceof Error
+                  ? err.message
+                  : "Could not cancel request. Please check your connection and try again."
+              );
+            } finally {
+              setCancelling(false);
+            }
           },
         },
       ]
