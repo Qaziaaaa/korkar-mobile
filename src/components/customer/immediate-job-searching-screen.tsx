@@ -18,6 +18,7 @@ import {
   Modal,
   Pressable,
   ScrollView,
+  StatusBar,
   Text,
   View,
 } from "react-native";
@@ -37,23 +38,32 @@ import { SOCKET_EVENTS } from "@/lib/socket-events";
 
 const URGENT_OFFER_TTL_SECONDS = 50;
 
-function getOfferRemainingSeconds(offer: CustomerOfferItem, nowMs: number): number {
+function computeInitialOfferDeadlineMs(
+  offer: CustomerOfferItem,
+  serverTime?: string
+): number {
+  const now = Date.now();
+  const maxDeadline = now + URGENT_OFFER_TTL_SECONDS * 1000;
   if (offer.expiresAt) {
     const exp = new Date(offer.expiresAt).getTime();
     if (!Number.isNaN(exp)) {
-      return Math.max(0, Math.ceil((exp - nowMs) / 1000));
+      if (serverTime) {
+        const srv = new Date(serverTime).getTime();
+        if (!Number.isNaN(srv)) {
+          const skewMs = now - srv;
+          return Math.min(maxDeadline, Math.max(now + 1000, exp + skewMs));
+        }
+      }
+      if (offer.createdAt) {
+        const created = new Date(offer.createdAt).getTime();
+        if (!Number.isNaN(created) && exp > created) {
+          const ttlMs = Math.min(URGENT_OFFER_TTL_SECONDS * 1000, exp - created);
+          return now + ttlMs;
+        }
+      }
     }
   }
-  if (offer.createdAt) {
-    const created = new Date(offer.createdAt).getTime();
-    if (!Number.isNaN(created)) {
-      return Math.max(
-        0,
-        URGENT_OFFER_TTL_SECONDS - Math.floor((nowMs - created) / 1000)
-      );
-    }
-  }
-  return URGENT_OFFER_TTL_SECONDS;
+  return maxDeadline;
 }
 
 export function ImmediateJobSearchingScreen({
@@ -72,13 +82,28 @@ export function ImmediateJobSearchingScreen({
   onBooked: (jobId: string) => void;
 }) {
   const [offers, setOffers] = useState<CustomerOfferItem[]>([]);
-  const [declinedIds, setDeclinedIds] = useState<Set<string>>(new Set());
+  const [declinedStamps, setDeclinedStamps] = useState<Map<string, string>>(
+    () => new Map()
+  );
   const [acceptingId, setAcceptingId] = useState<string | null>(null);
   const [acceptedPin, setAcceptedPin] = useState<string | null>(null);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const pulseAnim = useRef(new Animated.Value(0)).current;
+  const offerDeadlinesRef = useRef<Map<string, number>>(new Map());
+  const offerCreatedAtRef = useRef<Map<string, string>>(new Map());
+
+  useEffect(() => {
+    if (!visible) {
+      setOffers([]);
+      setDeclinedStamps(new Map());
+      setAcceptedPin(null);
+      setError(null);
+      offerDeadlinesRef.current.clear();
+      offerCreatedAtRef.current.clear();
+    }
+  }, [visible, jobId]);
 
   useEffect(() => {
     if (!visible) return;
@@ -132,7 +157,33 @@ export function ImmediateJobSearchingScreen({
         }
 
         if (Array.isArray(job.offers)) {
-          setOffers(job.offers.filter((o) => o.status === "PENDING"));
+          const activeOffers = job.offers.filter((o) =>
+            ["PENDING", "VIEWING", "COUNTERED"].includes(
+              (o.status || "PENDING").toUpperCase()
+            )
+          );
+          const jobSrvTime = (job as { serverTime?: string }).serverTime;
+          const activeIds = new Set(activeOffers.map((o) => o.id));
+          for (const id of Array.from(offerDeadlinesRef.current.keys())) {
+            if (!activeIds.has(id)) {
+              offerDeadlinesRef.current.delete(id);
+              offerCreatedAtRef.current.delete(id);
+            }
+          }
+          for (const o of activeOffers) {
+            const stamp = `${o.createdAt || ""}|${o.expiresAt || ""}`;
+            const prevStamp = offerCreatedAtRef.current.get(o.id);
+            if (!offerDeadlinesRef.current.has(o.id) || (stamp !== "|" && prevStamp !== stamp)) {
+              const offerSrvTime =
+                (o as { serverTime?: string }).serverTime ?? jobSrvTime;
+              offerCreatedAtRef.current.set(o.id, stamp);
+              offerDeadlinesRef.current.set(
+                o.id,
+                computeInitialOfferDeadlineMs(o, offerSrvTime)
+              );
+            }
+          }
+          setOffers(activeOffers);
         }
       } catch {}
     };
@@ -175,8 +226,14 @@ export function ImmediateJobSearchingScreen({
     };
   }, [visible, jobId, onBooked]);
 
+  const getRemainingSeconds = (offerId: string, curNowMs: number): number => {
+    const deadline = offerDeadlinesRef.current.get(offerId);
+    if (!deadline) return URGENT_OFFER_TTL_SECONDS;
+    return Math.max(0, Math.ceil((deadline - curNowMs) / 1000));
+  };
+
   const handleAccept = async (offer: CustomerOfferItem) => {
-    const remaining = getOfferRemainingSeconds(offer, nowMs);
+    const remaining = getRemainingSeconds(offer.id, nowMs);
     if (remaining <= 0) {
       setError("This offer has expired. Please choose another technician.");
       return;
@@ -199,10 +256,15 @@ export function ImmediateJobSearchingScreen({
     }
   };
 
-  const handleDecline = async (offerId: string) => {
-    setDeclinedIds((prev) => new Set(prev).add(offerId));
+  const handleDecline = async (offer: CustomerOfferItem) => {
+    const stamp = `${offer.createdAt || ""}|${offer.expiresAt || ""}`;
+    setDeclinedStamps((prev) => {
+      const next = new Map(prev);
+      next.set(offer.id, stamp);
+      return next;
+    });
     try {
-      await rejectJobOffer(jobId, offerId);
+      await rejectJobOffer(jobId, offer.id);
     } catch {}
   };
 
@@ -228,9 +290,12 @@ export function ImmediateJobSearchingScreen({
     );
   };
 
-  const visibleOffers = offers.filter(
-    (o) => !declinedIds.has(o.id) && getOfferRemainingSeconds(o, nowMs) > 0
-  );
+  const visibleOffers = offers.filter((o) => {
+    const stamp = `${o.createdAt || ""}|${o.expiresAt || ""}`;
+    const declinedStamp = declinedStamps.get(o.id);
+    if (declinedStamp !== undefined && declinedStamp === stamp) return false;
+    return getRemainingSeconds(o.id, nowMs) > 0;
+  });
   const ringScale = pulseAnim.interpolate({
     inputRange: [0, 1],
     outputRange: [1, 1.85],
@@ -241,8 +306,15 @@ export function ImmediateJobSearchingScreen({
   });
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
+    <Modal
+      visible={visible}
+      animationType="slide"
+      statusBarTranslucent
+      onRequestClose={onClose}
+    >
+      <StatusBar barStyle="dark-content" />
+      <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
+        <View className="flex-1 bg-[#F8FAFC]">
         {/* Top Bar */}
         <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
           <View className="flex-row items-center gap-2">
@@ -352,7 +424,7 @@ export function ImmediateJobSearchingScreen({
                 const name = offer.worker?.name || "Technician";
                 const fee = offer.visitCharge ?? offer.proposedPrice ?? 500;
                 const isAccepting = acceptingId === offer.id;
-                const remaining = getOfferRemainingSeconds(offer, nowMs);
+                const remaining = getRemainingSeconds(offer.id, nowMs);
                 const pct = Math.min(
                   100,
                   Math.max(0, (remaining / URGENT_OFFER_TTL_SECONDS) * 100)
@@ -422,7 +494,7 @@ export function ImmediateJobSearchingScreen({
                       <Button
                         variant="outline"
                         className="flex-1"
-                        onPress={() => handleDecline(offer.id)}
+                        onPress={() => handleDecline(offer)}
                       >
                         Decline
                       </Button>
@@ -443,6 +515,7 @@ export function ImmediateJobSearchingScreen({
             )}
           </View>
         </ScrollView>
+        </View>
       </SafeAreaView>
     </Modal>
   );

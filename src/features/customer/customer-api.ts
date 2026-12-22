@@ -1,4 +1,5 @@
 import { API_BASE_URL, http } from "@/lib/api-client";
+import { getAccessToken } from "@/lib/auth-storage";
 import { unwrapRows } from "@/lib/unwrap-rows";
 
 export function resolveMediaUrl(url?: string | null): string | undefined {
@@ -349,55 +350,82 @@ export async function submitDispute(payload: {
   return http.post("/disputes", payload);
 }
 
+function xhrUploadCustomerFile(
+  endpoint: string,
+  uri: string,
+  fieldName = "file",
+  mimeType = "image/jpeg"
+): Promise<{ url?: string; fileUrl?: string; key?: string; data?: { url?: string; key?: string } }> {
+  const rawName = uri.split("/").pop()?.split("?")[0] || "";
+  const hasExt = /\.\w+$/.test(rawName);
+  const fallbackExt = mimeType.startsWith("audio/") ? "m4a" : "jpg";
+  const filename = hasExt ? rawName : `upload-${Date.now()}.${fallbackExt}`;
+
+  const form = new FormData();
+  form.append(fieldName, {
+    uri,
+    name: filename,
+    type: mimeType,
+  } as unknown as Blob);
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${API_BASE_URL}${endpoint}`);
+    xhr.setRequestHeader("Bypass-Tunnel-Reminder", "true");
+    const token = getAccessToken("CUSTOMER");
+    if (token) {
+      xhr.setRequestHeader("Authorization", `Bearer ${token}`);
+    }
+    xhr.onload = () => {
+      try {
+        const parsed = JSON.parse(xhr.responseText || "{}") as {
+          message?: string;
+          url?: string;
+          fileUrl?: string;
+          key?: string;
+          data?: { url?: string; key?: string };
+        };
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(parsed);
+        } else {
+          reject(new Error(parsed?.message || `Upload failed (${xhr.status})`));
+        }
+      } catch {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve({});
+        } else {
+          reject(new Error(`Upload failed (${xhr.status})`));
+        }
+      }
+    };
+    xhr.onerror = () => reject(new Error("Network error while uploading file."));
+    xhr.send(form);
+  });
+}
+
 export async function uploadMobileFile(
   endpoint: string,
   uri: string,
   fieldName = "file",
   mimeType = "image/jpeg"
 ): Promise<string | null> {
-  try {
-    const form = new FormData();
-    const filename = uri.split("/").pop() || `upload-${Date.now()}`;
-    form.append(fieldName, {
-      uri,
-      name: filename,
-      type: mimeType,
-    } as unknown as Blob);
-    const res = await http.upload<{
-      url?: string;
-      fileUrl?: string;
-      key?: string;
-      data?: { url?: string; key?: string };
-    }>(endpoint, form);
-    return res?.url || res?.fileUrl || res?.data?.url || res?.key || null;
-  } catch {
-    return null;
-  }
+  const normalizedMime = mimeType === "audio/m4a" ? "audio/mp4" : mimeType;
+  const res = await xhrUploadCustomerFile(endpoint, uri, fieldName, normalizedMime);
+  return res?.url || res?.fileUrl || res?.data?.url || res?.key || res?.data?.key || null;
 }
 
 export async function uploadChatImage(uri: string): Promise<string | null> {
-  try {
-    const form = new FormData();
-    const filename = uri.split("/").pop() || `chat-${Date.now()}.jpg`;
-    form.append("file", {
-      uri,
-      name: filename,
-      type: "image/jpeg",
-    } as unknown as Blob);
-    const res = await http.upload<{
-      key?: string;
-      url?: string;
-      data?: { key?: string; url?: string };
-    }>("/uploads/chat-image", form);
-    const key = res?.key || res?.data?.key;
-    if (key) return key;
-    const rawUrl = res?.url || res?.data?.url;
-    if (rawUrl) {
-      const idx = rawUrl.indexOf("chat-images/");
-      if (idx !== -1) return rawUrl.slice(idx);
-    }
-    return null;
-  } catch {
-    return null;
+  const rawName = uri.split("/").pop()?.split("?")[0] || "";
+  const ext = (/\.(\w+)$/.exec(rawName)?.[1] || "jpg").toLowerCase();
+  const mime =
+    ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+  const res = await xhrUploadCustomerFile("/uploads/chat-image", uri, "file", mime);
+  const key = res?.key || res?.data?.key;
+  if (key) return key;
+  const rawUrl = res?.url || res?.data?.url;
+  if (rawUrl) {
+    const idx = rawUrl.indexOf("chat-images/");
+    if (idx !== -1) return rawUrl.slice(idx);
   }
+  return null;
 }

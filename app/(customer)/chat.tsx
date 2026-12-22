@@ -377,6 +377,16 @@ export default function CustomerChatScreen() {
           ["customer", "messages", convId, msgLimit],
           (old = []) => {
             if (old.some((m) => m.id === incoming.id)) return old;
+            const inText = (incoming.text || incoming.content || "").trim();
+            const optIdx = old.findIndex(
+              (m) =>
+                m.id?.startsWith("opt-") &&
+                (m.senderId === incoming.senderId || !m.senderId) &&
+                (m.text || m.content || "").trim() === inText
+            );
+            if (optIdx !== -1) {
+              return old.map((m, i) => (i === optIdx ? { ...m, ...incoming } : m));
+            }
             return [...old, incoming];
           }
         );
@@ -415,10 +425,21 @@ export default function CustomerChatScreen() {
       }
       setIsOtherTyping(false);
     };
-    const onRead = () => {
-      void queryClient.invalidateQueries({
-        queryKey: ["customer", "messages", convId],
-      });
+    const onRead = (payload?: { conversationId?: string; jobId?: string }) => {
+      if (
+        payload?.conversationId &&
+        payload.conversationId !== convId &&
+        payload.jobId !== jobId
+      ) {
+        return;
+      }
+      queryClient.setQueryData<MessageRow[]>(
+        ["customer", "messages", convId, msgLimit],
+        (old = []) =>
+          Array.isArray(old)
+            ? old.map((m) => (m.senderId === user?.id ? { ...m, isRead: true } : m))
+            : []
+      );
     };
 
     socket.on(CHAT_EVENT.receive, onMessage);
@@ -647,7 +668,7 @@ export default function CustomerChatScreen() {
             "/uploads/voice-note",
             localUri,
             "file",
-            "audio/m4a"
+            "audio/mp4"
           );
           if (!remoteUrl) {
             Alert.alert("Upload Failed", "Could not upload voice note.");
@@ -713,76 +734,152 @@ export default function CustomerChatScreen() {
     const pill = getStatusPill(selectedTarget.status);
     const shortOrder = selectedTarget.jobId.slice(-6).toUpperCase();
     return (
-      <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
-        {/* Thread Header (100% Web Parity) */}
-        <View className="border-b border-slate-200 bg-white">
-          <View className="flex-row items-center justify-between gap-2 px-4 py-3">
-            <View className="flex-row items-center gap-2.5 flex-1">
-              <Pressable
-                onPress={() => {
-                  setSelectedTarget(null);
-                  setIsOtherTyping(false);
+      <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
+        {/* 1. Chat Top Header (100% Worker & Web Parity) */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderBottomWidth: 1,
+            borderBottomColor: "#E2E8F0",
+            backgroundColor: "#FFFFFF",
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+            <Pressable
+              onPress={() => {
+                setSelectedTarget(null);
+                setIsOtherTyping(false);
+              }}
+              hitSlop={8}
+              style={{ padding: 4 }}
+            >
+              <ArrowLeft size={20} color="#334155" />
+            </Pressable>
+            <View style={{ position: "relative" }}>
+              <Avatar
+                uri={selectedTarget.technicianAvatar}
+                name={selectedTarget.technicianName}
+                size={40}
+              />
+              <View
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  right: 0,
+                  width: 11,
+                  height: 11,
+                  borderRadius: 999,
+                  backgroundColor: "#10B981",
+                  borderWidth: 2,
+                  borderColor: "#FFFFFF",
                 }}
-                hitSlop={8}
-                className="p-1"
-              >
-                <ArrowLeft size={20} color="#334155" />
-              </Pressable>
-              <View className="relative">
-                <Avatar
-                  uri={selectedTarget.technicianAvatar}
-                  name={selectedTarget.technicianName}
-                  size={40}
-                />
-                <View className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-500 border-2 border-white" />
-              </View>
-              <View className="flex-1">
-                <Text
-                  className="text-sm font-extrabold text-[#0F172A]"
-                  numberOfLines={1}
-                >
-                  {selectedTarget.technicianName}
-                </Text>
-                <View className="flex-row items-center gap-1 mt-0.5">
-                  <ShieldCheck size={12} color="#0F8B8D" />
-                  <Text
-                    className="text-[11px] font-medium text-slate-500 flex-1"
-                    numberOfLines={1}
-                  >
-                    Verified Technician · Order #{shortOrder}
-                  </Text>
-                </View>
-              </View>
+              />
             </View>
-
-            <View className="flex-row items-center gap-2">
-              {selectedTarget.technicianPhone ? (
-                <Pressable
-                  onPress={() =>
-                    Linking.openURL(`tel:${selectedTarget.technicianPhone}`)
-                  }
-                  className="h-9 w-9 items-center justify-center rounded-full bg-[#ECFDF5] border border-[#BBF7D0]"
+            <View style={{ flex: 1 }}>
+              <Text
+                numberOfLines={1}
+                style={{
+                  fontSize: 14.5,
+                  fontWeight: "800",
+                  color: "#0F172A",
+                }}
+              >
+                {selectedTarget.technicianName}
+              </Text>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 1 }}>
+                <ShieldCheck size={12} color="#0F8B8D" />
+                <Text
+                  numberOfLines={1}
+                  style={{
+                    fontSize: 11.5,
+                    color: "#64748B",
+                    flex: 1,
+                  }}
                 >
-                  <Phone size={16} color="#16A34A" />
-                </Pressable>
-              ) : null}
+                  {isOtherTyping
+                    ? "Typing..."
+                    : `Verified Technician · Order #${shortOrder}`}
+                </Text>
+              </View>
             </View>
           </View>
 
-          {/* Secondary Job Info Sub-Bar */}
-          <View className="flex-row items-center justify-between bg-[#F0FDFA] border-t border-[#CCFBF1] px-4 py-2 gap-2">
-            <Text
-              className="text-xs font-bold text-[#0F8B8D] flex-1"
-              numberOfLines={1}
-            >
-              {selectedTarget.jobTitle}
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            {selectedTarget.technicianPhone ? (
+              <Pressable
+                onPress={() =>
+                  void Linking.openURL(`tel:${selectedTarget.technicianPhone}`)
+                }
+                style={{
+                  width: 36,
+                  height: 36,
+                  borderRadius: 999,
+                  backgroundColor: "#ECFDF5",
+                  borderWidth: 1,
+                  borderColor: "#BBF7D0",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Phone size={16} color="#16A34A" />
+              </Pressable>
+            ) : null}
+          </View>
+        </View>
+
+        {/* Sub-header Job & Status Banner */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            backgroundColor: "#F0FDFA",
+            borderBottomWidth: 1,
+            borderBottomColor: "#CCFBF1",
+            paddingHorizontal: 16,
+            paddingVertical: 8,
+            gap: 8,
+          }}
+        >
+          <Text
+            numberOfLines={1}
+            style={{
+              flex: 1,
+              fontSize: 12,
+              fontWeight: "700",
+              color: "#0F8B8D",
+            }}
+          >
+            {selectedTarget.jobTitle}
+          </Text>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 5,
+              borderRadius: 999,
+              backgroundColor: "#FEF3C7",
+              borderWidth: 1,
+              borderColor: "#FDE68A",
+              paddingHorizontal: 10,
+              paddingVertical: 3,
+            }}
+          >
+            <View
+              style={{
+                width: 6,
+                height: 6,
+                borderRadius: 999,
+                backgroundColor: "#D97706",
+              }}
+            />
+            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#92400E" }}>
+              {pill.label}
             </Text>
-            <View className={`flex-row items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-amber-200 ${pill.bg}`}>
-              <View className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              <Text className={`text-[10.5px] font-bold ${pill.text}`}>
-                {pill.label}
-              </Text>
-            </View>
           </View>
         </View>
 
@@ -791,10 +888,50 @@ export default function CustomerChatScreen() {
           behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
           {invertedMessages.length === 0 ? (
-            <View className="flex-1 items-center justify-center py-16">
-              <MessageSquare size={28} color="#CBD5E1" />
-              <Text className="mt-2 text-xs font-semibold text-slate-400">
-                Start the conversation with {selectedTarget.technicianName}
+            <View
+              style={{
+                flex: 1,
+                alignItems: "center",
+                justifyContent: "center",
+                paddingHorizontal: 24,
+                gap: 8,
+              }}
+            >
+              <View
+                style={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: 16,
+                  backgroundColor: "#F0FDFA",
+                  borderWidth: 1,
+                  borderColor: "#99F6E4",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginBottom: 4,
+                }}
+              >
+                <ShieldCheck size={24} color="#0F8B8D" />
+              </View>
+              <Text
+                style={{
+                  fontSize: 15,
+                  fontWeight: "800",
+                  color: "#0F172A",
+                  textAlign: "center",
+                }}
+              >
+                No messages yet
+              </Text>
+              <Text
+                style={{
+                  fontSize: 12,
+                  color: "#64748B",
+                  textAlign: "center",
+                  lineHeight: 18,
+                  maxWidth: 260,
+                }}
+              >
+                Send a message or voice note below to coordinate with your technician.
               </Text>
             </View>
           ) : (
@@ -805,7 +942,10 @@ export default function CustomerChatScreen() {
               keyboardShouldPersistTaps="handled"
               removeClippedSubviews={false}
               keyExtractor={(item, idx) => item.id || String(idx)}
-              contentContainerClassName="p-4 gap-2.5"
+              contentContainerStyle={{
+                padding: 16,
+                gap: 10,
+              }}
               ListFooterComponent={
                 messages.length >= msgLimit ? (
                   <Pressable
@@ -857,16 +997,16 @@ export default function CustomerChatScreen() {
 
               return (
                 <View
-                  className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 ${
+                  className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 ${
                     isMine
-                      ? "self-end bg-[#123B5D] rounded-tr-xs"
-                      : "self-start bg-white border border-slate-200 rounded-tl-xs"
+                      ? "self-end bg-[#123B5D] rounded-br-sm"
+                      : "self-start border border-slate-200 bg-white rounded-bl-sm"
                   }`}
                 >
                   {resolvedImg ? (
                     <Image
                       source={{ uri: resolvedImg }}
-                      className="w-48 h-36 rounded-xl mb-1.5"
+                      className="mb-1.5 h-44 w-56 rounded-xl"
                       resizeMode="cover"
                     />
                   ) : null}
@@ -879,14 +1019,14 @@ export default function CustomerChatScreen() {
                     />
                   ) : showText ? (
                     <Text
-                      className={`text-sm leading-snug ${
+                      className={`text-[13.5px] leading-5 ${
                         isMine ? "text-white" : "text-[#123B5D]"
                       }`}
                     >
                       {body}
                     </Text>
                   ) : null}
-                  <View className="flex-row items-center justify-end gap-1 mt-1">
+                  <View className="mt-1 flex-row items-center justify-end gap-1">
                     <Text
                       className={`text-[10px] ${
                         isMine ? "text-slate-300" : "text-slate-400"
@@ -898,7 +1038,7 @@ export default function CustomerChatScreen() {
                       item.isRead ? (
                         <CheckCheck size={12} color="#38BDF8" />
                       ) : (
-                        <Check size={12} color="#CBD5E1" />
+                        <Check size={12} color="#94A3B8" />
                       )
                     ) : null}
                   </View>
@@ -918,56 +1058,118 @@ export default function CustomerChatScreen() {
             </View>
           ) : null}
 
-          {/* Quick Reply Suggestions */}
+          {/* Quick Reply Bar */}
           {!isRecordingVoice ? (
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              className="max-h-11 bg-white border-t border-slate-100"
-              contentContainerStyle={{
-                paddingHorizontal: 12,
-                paddingVertical: 7,
-                gap: 8,
-                alignItems: "center",
+            <View
+              style={{
+                borderTopWidth: 1,
+                borderTopColor: "#F1F5F9",
+                backgroundColor: "#FFFFFF",
+                paddingVertical: 8,
               }}
             >
-              <View className="flex-row items-center gap-1">
-                <Sparkles size={13} color="#0F8B8D" />
-                <Text className="text-[11.5px] font-bold text-[#0F8B8D]">
-                  Quick Reply:
-                </Text>
-              </View>
-              {QUICK_REPLIES.map((qr) => (
-                <Pressable
-                  key={qr}
-                  onPress={() => void handleSend(qr)}
-                  className="px-3 py-1.5 rounded-full bg-white border border-slate-200"
-                >
-                  <Text className="text-[11.5px] font-medium text-slate-700">
-                    {qr}
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{
+                  paddingHorizontal: 12,
+                  alignItems: "center",
+                  gap: 8,
+                }}
+              >
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+                  <Sparkles size={13} color="#0F8B8D" />
+                  <Text
+                    style={{
+                      fontSize: 11.5,
+                      fontWeight: "700",
+                      color: "#0F8B8D",
+                    }}
+                  >
+                    Quick Reply:
                   </Text>
-                </Pressable>
-              ))}
-            </ScrollView>
+                </View>
+                {QUICK_REPLIES.map((qr) => (
+                  <Pressable
+                    key={qr}
+                    onPress={() => void handleSend(qr)}
+                    style={{
+                      borderRadius: 999,
+                      borderWidth: 1,
+                      borderColor: "#E2E8F0",
+                      backgroundColor: "#FFFFFF",
+                      paddingHorizontal: 12,
+                      paddingVertical: 6,
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: "500",
+                        color: "#334155",
+                      }}
+                    >
+                      {qr}
+                    </Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+            </View>
           ) : null}
 
           {/* Input Bar / Recording Bar */}
           {isRecordingVoice ? (
-            <View className="flex-row items-center gap-2 bg-[#F8FAFC] border-t border-slate-200 px-2.5 py-2">
-              <View className="flex-1 flex-row items-center justify-between bg-white rounded-[26px] border border-slate-200 px-3.5 h-[46px]">
-                <View className="flex-row items-center gap-2">
-                  <View className="h-2.5 w-2.5 rounded-full bg-red-500" />
-                  <Text className="text-sm font-bold text-[#0F172A]">
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 8,
+                backgroundColor: "#F8FAFC",
+                borderTopWidth: 1,
+                borderTopColor: "#E2E8F0",
+                paddingHorizontal: 10,
+                paddingVertical: 8,
+              }}
+            >
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: 26,
+                  borderWidth: 1,
+                  borderColor: "#E2E8F0",
+                  paddingHorizontal: 14,
+                  height: 46,
+                }}
+              >
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  <View
+                    style={{
+                      width: 10,
+                      height: 10,
+                      borderRadius: 999,
+                      backgroundColor: "#EF4444",
+                    }}
+                  />
+                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#0F172A" }}>
                     {formatSecs(recElapsed)}
                   </Text>
-                  <Text className="text-xs text-slate-500">
+                  <Text style={{ fontSize: 12, color: "#64748B" }}>
                     Recording voice...
                   </Text>
                 </View>
                 <Pressable
                   onPress={handleDiscardVoice}
                   hitSlop={8}
-                  className="h-8 w-8 items-center justify-center"
+                  style={{
+                    height: 32,
+                    width: 32,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
                   <Trash2 size={18} color="#DC2626" />
                 </Pressable>
@@ -987,8 +1189,32 @@ export default function CustomerChatScreen() {
               </Pressable>
             </View>
           ) : (
-            <View className="flex-row items-end gap-2 bg-[#F8FAFC] border-t border-slate-200 px-2.5 py-2">
-              <View className="flex-1 flex-row items-end bg-white rounded-[26px] border border-slate-200 px-3.5 py-1 min-h-[46px]">
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "flex-end",
+                gap: 8,
+                backgroundColor: "#F8FAFC",
+                borderTopWidth: 1,
+                borderTopColor: "#E2E8F0",
+                paddingHorizontal: 10,
+                paddingVertical: 8,
+              }}
+            >
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: "row",
+                  alignItems: "flex-end",
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: 26,
+                  borderWidth: 1,
+                  borderColor: "#E2E8F0",
+                  paddingHorizontal: 14,
+                  paddingVertical: 4,
+                  minHeight: 46,
+                }}
+              >
                 <TextInput
                   value={draft}
                   onChangeText={(t) => {
@@ -1022,13 +1248,25 @@ export default function CustomerChatScreen() {
                   placeholder="Message"
                   placeholderTextColor="#94A3B8"
                   multiline
-                  className="flex-1 max-h-[110px] px-1.5 py-1.5 text-[15px] text-[#0F172A]"
+                  style={{
+                    flex: 1,
+                    fontSize: 15,
+                    color: "#0F172A",
+                    maxHeight: 110,
+                    paddingHorizontal: 4,
+                    paddingVertical: 7,
+                  }}
                 />
                 <Pressable
                   onPress={handlePickImage}
                   disabled={sending}
                   hitSlop={6}
-                  className="h-9 w-8 items-center justify-center"
+                  style={{
+                    height: 36,
+                    width: 34,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
                   <Paperclip size={20} color="#64748B" />
                 </Pressable>
@@ -1036,7 +1274,12 @@ export default function CustomerChatScreen() {
                   onPress={handleTakePhoto}
                   disabled={sending}
                   hitSlop={6}
-                  className="h-9 w-8 items-center justify-center"
+                  style={{
+                    height: 36,
+                    width: 34,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
                 >
                   <Camera size={20} color="#64748B" />
                 </Pressable>
@@ -1073,36 +1316,27 @@ export default function CustomerChatScreen() {
     <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
-      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#F8FAFC]">
+      <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
-            className="h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
+            className="h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
           >
             <Menu size={20} color="#123B5D" />
           </Pressable>
           <View>
-            <View className="flex-row items-center gap-2">
-              <Text className="text-lg font-extrabold text-[#123B5D]">
-                Messages
-              </Text>
-              {isSignedIn ? (
-                <View className="px-2 py-0.5 rounded-full bg-[#0F8B8D]/10">
-                  <Text className="text-[11px] font-bold text-[#0F8B8D]">
-                    {targets.length} Chats
-                  </Text>
-                </View>
-              ) : null}
-            </View>
-            <Text className="text-[11px] font-medium text-slate-500">
-              Live chat with assigned technicians
+            <Text className="text-lg font-extrabold text-[#123B5D]">
+              Messages
+            </Text>
+            <Text className="text-[11px] text-slate-500">
+              {targets.length} technician chats
             </Text>
           </View>
         </View>
       </View>
 
       {/* Search Bar */}
-      <View className="px-4 pb-3">
+      <View className="px-4 pt-3 pb-2">
         <View className="flex-row items-center h-10 rounded-xl border border-slate-200 bg-white px-3">
           <Search size={15} color="#94A3B8" />
           <TextInput

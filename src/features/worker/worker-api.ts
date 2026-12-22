@@ -310,17 +310,31 @@ export async function updateWorkerProfile(payload: Record<string, unknown>): Pro
 }
 
 async function uploadFile(endpoint: string, uri: string, fieldName = "file", prefix = "upload"): Promise<{ url?: string; key?: string }> {
-  const filename = uri.split("/").pop() || `${prefix}-${Date.now()}.jpg`;
-  const match = /\.(\w+)$/.exec(filename);
-  const ext = (match?.[1] || "jpg").toLowerCase();
-  const mime =
-    ext === "png"
-      ? "image/png"
-      : ext === "webp"
-      ? "image/webp"
-      : ext === "m4a" || ext === "mp4" || ext === "aac"
-      ? "audio/mp4"
-      : "image/jpeg";
+  const isVoice = endpoint.includes("voice-note");
+  const rawName = uri.split("/").pop()?.split("?")[0] || "";
+  const match = /\.(\w+)$/.exec(rawName);
+  const rawExt = (match?.[1] || "").toLowerCase();
+
+  let ext = rawExt;
+  let mime: string;
+  if (isVoice) {
+    if (ext === "mp3") mime = "audio/mpeg";
+    else if (ext === "wav") mime = "audio/wav";
+    else if (ext === "ogg") mime = "audio/ogg";
+    else if (ext === "webm") mime = "audio/webm";
+    else {
+      ext = ext === "m4a" || ext === "mp4" || ext === "aac" ? ext : "m4a";
+      mime = "audio/mp4";
+    }
+  } else {
+    if (ext === "png") mime = "image/png";
+    else if (ext === "webp") mime = "image/webp";
+    else {
+      ext = ext === "jpg" || ext === "jpeg" ? ext : "jpg";
+      mime = "image/jpeg";
+    }
+  }
+  const filename = rawName && match ? rawName : `${prefix}-${Date.now()}.${ext}`;
 
   const formData = new FormData();
   formData.append(fieldName, {
