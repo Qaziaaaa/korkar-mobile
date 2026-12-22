@@ -28,8 +28,16 @@ export interface ApiClientOptions extends RequestInit {
   roleHint?: UserRole;
 }
 
-const DEFAULT_TIMEOUT_MS = 60_000;
+const DEFAULT_TIMEOUT_MS = 20_000;
 const refreshPromises = new Map<string, Promise<string | null>>();
+
+function shouldSendTunnelBypassHeader(baseUrl: string): boolean {
+  return (
+    baseUrl.includes("loca.lt") ||
+    baseUrl.includes("ngrok") ||
+    baseUrl.includes("trycloudflare")
+  );
+}
 
 async function executeSilentRefresh(roleHint?: UserRole): Promise<string | null> {
   const refreshToken = getRefreshToken(roleHint);
@@ -42,7 +50,11 @@ async function executeSilentRefresh(roleHint?: UserRole): Promise<string | null>
       body: JSON.stringify({ refreshToken }),
     });
     if (!res.ok) {
-      await clearTokens(roleHint);
+      // Only clear stored credentials when the server explicitly rejects the refresh token.
+      // Transient 5xx errors or rate limits should not force-logout users.
+      if (res.status === 401 || res.status === 403) {
+        await clearTokens(roleHint);
+      }
       return null;
     }
     const json = await res.json();
@@ -54,10 +66,9 @@ async function executeSilentRefresh(roleHint?: UserRole): Promise<string | null>
       }
       return data.accessToken as string;
     }
-    await clearTokens(roleHint);
     return null;
   } catch {
-    await clearTokens(roleHint);
+    // Do not wipe tokens on transient network errors (e.g., weak 3G/4G drops).
     return null;
   }
 }
@@ -79,7 +90,9 @@ export async function apiClient<T>(
   isRetry = false
 ): Promise<T> {
   const headers = new Headers(options.headers);
-  headers.set("Bypass-Tunnel-Reminder", "true");
+  if (shouldSendTunnelBypassHeader(API_BASE_URL)) {
+    headers.set("Bypass-Tunnel-Reminder", "true");
+  }
   if (!headers.has("Content-Type") && !(options.body instanceof FormData)) {
     headers.set("Content-Type", "application/json");
   }

@@ -192,7 +192,13 @@ export async function verifyArrivalOtp(
   if (visitId) {
     try {
       return await http.put(`/visits/${visitId}/verify-arrival-otp`, { otp });
-    } catch {
+    } catch (err) {
+      const status = (err as { status?: number } | null)?.status;
+      // Only fall back to the legacy job route when the visit route does not exist.
+      // Never swallow wrong/expired OTP errors (400/401/403/422) or double-submit attempts.
+      if (status !== 404 && status !== 405) {
+        throw err;
+      }
       return http.put(`/jobs/${jobId}/verify-arrival-otp`, { otp });
     }
   }
