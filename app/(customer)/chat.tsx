@@ -191,8 +191,8 @@ function parseVoicePayload(
 
 function formatLastMessagePreview(raw?: string): string {
   if (!raw) return "Tap to chat with technician";
-  if (parseVoicePayload(raw)) return "🎤 Voice Note";
-  if (raw.startsWith("[Photo]")) return "📷 Photo";
+  if (parseVoicePayload(raw)) return "Voice Note";
+  if (raw.startsWith("[Photo]")) return "Photo";
   return raw;
 }
 
@@ -790,21 +790,19 @@ export default function CustomerChatScreen() {
               >
                 {selectedTarget.technicianName}
               </Text>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 1 }}>
-                <ShieldCheck size={12} color="#00372c" />
+              {isOtherTyping ? (
                 <Text
                   numberOfLines={1}
                   style={{
                     fontSize: 11.5,
-                    color: "#404945",
-                    flex: 1,
+                    color: "#2a6959",
+                    fontWeight: "600",
+                    marginTop: 1,
                   }}
                 >
-                  {isOtherTyping
-                    ? "Typing..."
-                    : `Verified Technician · Order #${shortOrder}`}
+                  Typing...
                 </Text>
-              </View>
+              ) : null}
             </View>
           </View>
 
@@ -828,58 +826,6 @@ export default function CustomerChatScreen() {
                 <Phone size={16} color="#2a6959" />
               </Pressable>
             ) : null}
-          </View>
-        </View>
-
-        {/* Sub-header Job & Status Banner */}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            backgroundColor: "#bbeddc",
-            borderBottomWidth: 1,
-            borderBottomColor: "#bbeddc",
-            paddingHorizontal: 16,
-            paddingVertical: 8,
-            gap: 8,
-          }}
-        >
-          <Text
-            numberOfLines={1}
-            style={{
-              flex: 1,
-              fontSize: 12,
-              fontWeight: "700",
-              color: "#00372c",
-            }}
-          >
-            {selectedTarget.jobTitle}
-          </Text>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 5,
-              borderRadius: 999,
-              backgroundColor: "#ffddb7",
-              borderWidth: 1,
-              borderColor: "#ffb95d",
-              paddingHorizontal: 10,
-              paddingVertical: 3,
-            }}
-          >
-            <View
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: 999,
-                backgroundColor: "#855400",
-              }}
-            />
-            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#653e00" }}>
-              {pill.label}
-            </Text>
           </View>
         </View>
 

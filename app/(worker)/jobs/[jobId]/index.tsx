@@ -538,7 +538,7 @@ export default function WorkerJobDetailScreen() {
           </View>
 
           {voiceUrl ? (
-            <VoiceNotePlayer uri={voiceUrl} durationSeconds={job.voiceNoteDuration} />
+            <VoiceNotePlayer uri={voiceUrl} durationSeconds={job.voiceNoteDuration} showAvatar={false} />
           ) : null}
 
           {jobImages.length > 0 ? (

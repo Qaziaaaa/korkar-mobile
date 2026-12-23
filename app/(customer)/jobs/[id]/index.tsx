@@ -242,7 +242,7 @@ export default function CustomerJobDetailScreen() {
 
           {job.voiceNoteUrl ? (
             <View style={Shadows.innerCard} className="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
-              <VoiceNotePlayer uri={job.voiceNoteUrl} />
+              <VoiceNotePlayer uri={job.voiceNoteUrl} showAvatar={false} />
             </View>
           ) : null}
 

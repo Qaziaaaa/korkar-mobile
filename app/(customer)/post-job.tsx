@@ -98,11 +98,11 @@ const STEPS: { step: WizardStep; label: string }[] = [
 ];
 
 const POPULAR_SEARCH_TAGS = [
-  { label: "⚡ AC Service", category: "ac" },
-  { label: "🔧 Plumbing Repair", category: "plumb" },
-  { label: "💡 Electrician Visit", category: "electr" },
-  { label: "🪑 Carpenter Service", category: "carpent" },
-  { label: "☀️ Solar & UPS", category: "solar" },
+  { label: "AC Service", category: "ac" },
+  { label: "Plumbing Repair", category: "plumb" },
+  { label: "Electrician Visit", category: "electr" },
+  { label: "Carpenter Service", category: "carpent" },
+  { label: "Solar & UPS", category: "solar" },
 ];
 
 const FALLBACK_AREAS = [
@@ -881,9 +881,6 @@ export default function PostJobWizardScreen() {
                 <Text className="text-2xl font-extrabold text-[#002018] text-center tracking-tight">
                   What service do you need today?
                 </Text>
-                <Text className="text-xs text-slate-600 font-medium text-center mt-1 px-2">
-                  Choose from our verified local technicians with guaranteed on-time arrival and transparent pricing.
-                </Text>
               </View>
 
               {/* Search Input */}
@@ -1041,12 +1038,9 @@ export default function PostJobWizardScreen() {
 
                 {/* Common Issues */}
                 <View className="gap-2">
-                  <View className="flex-row items-center gap-1.5">
-                    <Sparkles size={14} color="#00372c" />
-                    <Text className="text-xs font-bold text-[#002018]">
-                      Common Issues (Select to fill title)
-                    </Text>
-                  </View>
+                  <Text className="text-xs font-bold text-[#002018]">
+                    Common Issues
+                  </Text>
                   <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
@@ -1088,7 +1082,11 @@ export default function PostJobWizardScreen() {
                   </Text>
                   <TextInput
                     className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#002018]"
-                    placeholder="e.g. AC not cooling or leaking pipe"
+                    placeholder={
+                      commonIssues.length > 0
+                        ? `e.g. ${commonIssues[0]}`
+                        : "e.g. Describe the issue briefly"
+                    }
                     placeholderTextColor="#707975"
                     value={title}
                     onChangeText={(t) => {
@@ -1100,8 +1098,8 @@ export default function PostJobWizardScreen() {
 
                 {/* Detailed Description */}
                 <View className="gap-1.5">
-                  <View className="flex-row items-center justify-between">
-                    <Text className="text-xs font-bold text-[#002018]">
+                  <View className="flex-row items-center justify-between gap-2">
+                    <Text className="flex-1 pr-2 text-xs font-bold text-[#002018]">
                       Detailed Description{" "}
                       {!voiceUri ? (
                         <Text className="text-red-500">* </Text>
@@ -1112,11 +1110,11 @@ export default function PostJobWizardScreen() {
                         </Text>
                       ) : (
                         <Text className="text-[11px] font-medium text-[#00372c]">
-                          (Optional — Voice note recorded)
+                          (Optional · Voice saved)
                         </Text>
                       )}
                     </Text>
-                    <Text className="text-[11px] font-bold text-slate-400">
+                    <Text className="shrink-0 text-[11px] font-bold text-slate-400">
                       {description.length} / 1000
                     </Text>
                   </View>
@@ -1133,15 +1131,6 @@ export default function PostJobWizardScreen() {
                       setError(null);
                     }}
                   />
-                  {description.trim().length > 0 && description.trim().length < 30 ? (
-                    <Text className="text-[11px] font-medium text-amber-600">
-                      Adding more details helps pros quote accurately
-                    </Text>
-                  ) : null}
-                  <Text className="text-[11px] font-medium text-[#404945]">
-                    Mention any specific brand, model, or floor number
-                  </Text>
-
                   {/* ─── OR ─── */}
                   <View className="flex-row items-center gap-3 my-1.5">
                     <View className="flex-1 h-px bg-[#c0c8c4]/70" />
@@ -1173,14 +1162,9 @@ export default function PostJobWizardScreen() {
                 style={Shadows.subtleCard}
                 className="bg-white rounded-2xl border border-[#c0c8c4]/60 p-4 gap-3.5"
               >
-                <View>
-                  <Text className="text-sm font-bold text-[#002018]">
-                    Photos (Optional)
-                  </Text>
-                  <Text className="text-xs font-medium text-[#404945] mt-0.5">
-                    Photos help pros diagnose the issue accurately
-                  </Text>
-                </View>
+                <Text className="text-sm font-bold text-[#002018]">
+                  Photos (Optional)
+                </Text>
 
                 {/* Upload Photos Dropzone */}
                 <View className="rounded-2xl bg-[#f4f4f2] border border-[#c0c8c4]/60 p-3.5 min-h-[120px] justify-center">
@@ -1196,7 +1180,7 @@ export default function PostJobWizardScreen() {
                         Upload Photos
                       </Text>
                       <Text className="text-[11px] font-medium text-[#404945]">
-                        Optional · PNG, JPG up to 3 photos
+                        Up to 3 photos
                       </Text>
                     </Pressable>
                   ) : (
@@ -1443,14 +1427,9 @@ export default function PostJobWizardScreen() {
 
               {/* SECTION 2: WHEN DO YOU NEED THE SERVICE? */}
               <View className="gap-3">
-                <View>
-                  <Text className="text-base font-bold text-[#002018]">
-                    When do you need the service?
-                  </Text>
-                  <Text className="text-xs font-medium text-slate-500 mt-0.5">
-                    Choose immediate arrival or schedule for later
-                  </Text>
-                </View>
+                <Text className="text-base font-bold text-[#002018]">
+                  When do you need the service?
+                </Text>
 
                 {/* Choice 1: ASAP vs Choice 2: Schedule for later */}
                 <View className="gap-2.5">
@@ -1481,7 +1460,7 @@ export default function PostJobWizardScreen() {
                         </View>
                         <View className="flex-1">
                           <Text className="text-sm font-bold text-[#002018]">
-                            ⚡ As soon as possible
+                            As soon as possible
                           </Text>
                           <Text className="text-xs font-semibold text-[#00372c]">
                             Estimated arrival: 30–60 minutes
@@ -1492,9 +1471,6 @@ export default function PostJobWizardScreen() {
                         <CheckCircle2 size={18} color="#00372c" />
                       ) : null}
                     </View>
-                    <Text className="text-xs font-medium text-slate-500">
-                      Nearby available workers will be notified.
-                    </Text>
                   </Pressable>
 
                   <Pressable
@@ -1543,7 +1519,7 @@ export default function PostJobWizardScreen() {
                         </View>
                         <View className="flex-1">
                           <Text className="text-sm font-bold text-[#002018]">
-                            📅 Schedule for later
+                            Schedule for later
                           </Text>
                           <Text className="text-xs font-medium text-slate-500">
                             Choose a date & arrival time
@@ -1554,9 +1530,6 @@ export default function PostJobWizardScreen() {
                         <CheckCircle2 size={18} color="#00372c" />
                       ) : null}
                     </View>
-                    <Text className="text-xs font-medium text-slate-500">
-                      Choose a date and arrival time.
-                    </Text>
                   </Pressable>
                 </View>
 
@@ -1852,7 +1825,7 @@ export default function PostJobWizardScreen() {
                 )}
 
                 {voiceUri ? (
-                  <VoiceNotePlayer uri={voiceUri} durationSeconds={voiceDuration} />
+                  <VoiceNotePlayer uri={voiceUri} durationSeconds={voiceDuration} showAvatar={false} />
                 ) : (
                   <Text className="text-[11px] font-medium text-slate-500">
                     No voice note recorded
@@ -1932,10 +1905,7 @@ export default function PostJobWizardScreen() {
                   </View>
                   <View className="flex-1">
                     <Text className="text-xs font-bold text-[#002018]">
-                      WorkerFIX Verified Service
-                    </Text>
-                    <Text className="text-[11px] font-medium text-slate-600 mt-0.5">
-                      All technicians are verified with doorstep OTP PIN confirmation and transparent pricing.
+                      Korkar Verified Service
                     </Text>
                   </View>
                 </View>

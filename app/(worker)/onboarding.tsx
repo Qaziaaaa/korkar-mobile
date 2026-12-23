@@ -102,10 +102,10 @@ const STEP_BADGE_LABELS = [
 ];
 
 const EXP_OPTIONS = [
-  { value: "0", label: "< 1 Year", sub: "Beginner", icon: "🌱" },
-  { value: "2", label: "1 - 3 Years", sub: "Intermediate", icon: "⚡" },
-  { value: "5", label: "4 - 7 Years", sub: "Skilled Pro", icon: "🏆" },
-  { value: "8", label: "8+ Years", sub: "Master", icon: "👑" },
+  { value: "0", label: "< 1 Year", sub: "Beginner" },
+  { value: "2", label: "1 - 3 Years", sub: "Intermediate" },
+  { value: "5", label: "4 - 7 Years", sub: "Skilled Pro" },
+  { value: "8", label: "8+ Years", sub: "Master" },
 ];
 
 function isExpBucketSelected(val: string, bucketVal: string): boolean {
@@ -527,7 +527,7 @@ export default function WorkerOnboardingScreen() {
                   color: "#002018",
                 }}
               >
-                Profile Submitted! 🎉
+                Profile Submitted!
               </Text>
               <Text
                 style={{
@@ -1444,7 +1444,6 @@ export default function WorkerOnboardingScreen() {
                         justifyContent: "center",
                       }}
                     >
-                      <Text style={{ fontSize: 16, marginBottom: 4 }}>{opt.icon}</Text>
                       <Text
                         numberOfLines={1}
                         style={{
@@ -1873,7 +1872,7 @@ export default function WorkerOnboardingScreen() {
               }}
             >
               <Text style={{ fontSize: 11.5, lineHeight: 17, color: "#404945" }}>
-                📍 <Text style={{ fontWeight: "800", color: "#002018" }}>GPS Matching:</Text>{" "}
+                <Text style={{ fontWeight: "800", color: "#002018" }}>GPS Matching:</Text>{" "}
                 Nearby jobs within your chosen radius will match automatically.
               </Text>
             </View>

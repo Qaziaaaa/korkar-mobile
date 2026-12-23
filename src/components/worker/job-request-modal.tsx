@@ -844,7 +844,7 @@ export function JobRequestModal({
                     }}
                   >
                     <Text style={{ fontSize: 11, fontWeight: "600", color: "#404945" }}>
-                      {formatRelativeAgo(job.createdAt)}
+                      {formatRelativeAgo(job.createdAt || job.postedTime)}
                     </Text>
                   </View>
                 </View>
@@ -999,6 +999,7 @@ export function JobRequestModal({
                       <VoiceNotePlayer
                         uri={voiceUrl}
                         durationSeconds={job.voiceNoteDuration}
+                        showAvatar={false}
                       />
                     ) : null}
                   </View>

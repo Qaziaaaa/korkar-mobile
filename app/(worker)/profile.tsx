@@ -680,7 +680,7 @@ export default function WorkerProfileScreen() {
                             color: "#002018",
                           }}
                         >
-                          📍 {areaName}
+                          {areaName}
                         </Text>
                       </View>
                     ))}

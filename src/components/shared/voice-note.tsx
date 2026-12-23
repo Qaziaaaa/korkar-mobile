@@ -10,6 +10,7 @@ import {
 import { Check, CheckCheck, Mic, Pause, Play, Square, Trash2, Volume2 } from "lucide-react-native";
 import { Alert, Pressable, Text, View } from "react-native";
 import { Avatar } from "@/components/ui/avatar";
+import { Shadows } from "@/theme/colors";
 
 const DEFAULT_WAVEFORM = [
   24, 42, 65, 36, 82, 54, 38, 92, 60, 32, 76, 48, 66, 94, 44, 58, 30, 74, 52, 34,
@@ -31,6 +32,7 @@ export function VoiceNotePlayer({
   timestamp,
   isRead = false,
   showMeta = true,
+  showAvatar = true,
   onDelete,
 }: {
   uri: string;
@@ -41,6 +43,7 @@ export function VoiceNotePlayer({
   timestamp?: string;
   isRead?: boolean;
   showMeta?: boolean;
+  showAvatar?: boolean;
   onDelete?: () => void;
 }) {
   const player = useAudioPlayer(uri);
@@ -226,19 +229,19 @@ export function VoiceNotePlayer({
         ...(isMine
           ? {
               backgroundColor: "#002018",
-              borderBottomRightRadius: 4,
+              ...(showAvatar ? { borderBottomRightRadius: 4 } : {}),
             }
           : {
               backgroundColor: "#FFFFFF",
               borderWidth: 1,
               borderColor: "#c0c8c4",
-              borderBottomLeftRadius: 4,
+              ...(showAvatar ? { borderBottomLeftRadius: 4 } : {}),
             }),
       }}
     >
       {isMine ? (
         <>
-          {avatarBlock}
+          {showAvatar ? avatarBlock : null}
           {playButton}
           {waveformBlock}
         </>
@@ -246,7 +249,7 @@ export function VoiceNotePlayer({
         <>
           {playButton}
           {waveformBlock}
-          {avatarBlock}
+          {showAvatar ? avatarBlock : null}
         </>
       )}
     </View>
@@ -353,18 +356,18 @@ export function VoiceNoteRecorder({
     <View style={{ gap: 6 }}>
       {isRecording ? (
         <View
-          style={{
-            backgroundColor: "#002018",
-            borderRadius: 18,
-            paddingHorizontal: 14,
-            paddingVertical: 12,
-            gap: 10,
-            shadowColor: "#002018",
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.2,
-            shadowRadius: 8,
-            elevation: 4,
-          }}
+          style={[
+            {
+              backgroundColor: "#FFFFFF",
+              borderRadius: 16,
+              borderWidth: 1.5,
+              borderColor: "#00372c",
+              paddingHorizontal: 14,
+              paddingVertical: 12,
+              gap: 10,
+            },
+            Shadows.innerCard,
+          ]}
         >
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
@@ -373,29 +376,17 @@ export function VoiceNoteRecorder({
                   width: 8,
                   height: 8,
                   borderRadius: 999,
-                  backgroundColor: "#fcaa33",
+                  backgroundColor: "#dc2626",
                 }}
               />
-              <Text style={{ fontSize: 12, fontWeight: "700", color: "#FFFFFF" }}>
-                Listening...
+              <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#002018" }}>
+                Recording...
               </Text>
             </View>
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 3,
-                backgroundColor: "#00372c",
-                paddingHorizontal: 9,
-                paddingVertical: 3,
-                borderRadius: 999,
-              }}
-            >
-              <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#bbeddc" }}>
-                {formatSecs(elapsed)}
-              </Text>
-              <Text style={{ fontSize: 10.5, color: "#71a192" }}>/ 2:00</Text>
-            </View>
+            <Text style={{ fontSize: 12, fontWeight: "700", color: "#00372c", fontVariant: ["tabular-nums"] }}>
+              {formatSecs(elapsed)}
+              <Text style={{ fontWeight: "500", color: "#707975" }}> / 2:00</Text>
+            </Text>
           </View>
 
           <View
@@ -404,10 +395,10 @@ export function VoiceNoteRecorder({
               alignItems: "center",
               justifyContent: "space-between",
               gap: 3,
-              height: 32,
+              height: 36,
               paddingHorizontal: 10,
-              backgroundColor: "#00372c",
-              borderRadius: 12,
+              backgroundColor: "#f4f4f2",
+              borderRadius: 10,
             }}
           >
             {liveWave.map((h, i) => (
@@ -415,46 +406,48 @@ export function VoiceNoteRecorder({
                 key={i}
                 style={{
                   width: 2.5,
-                  height: `${Math.max(22, h)}%`,
+                  height: `${Math.max(18, h)}%`,
                   borderRadius: 999,
-                  backgroundColor: i % 3 === 0 ? "#fcaa33" : "#9fd1c1",
+                  backgroundColor: "#00372c",
                 }}
               />
             ))}
           </View>
 
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
             <Pressable
               onPress={cancelRecording}
+              hitSlop={6}
               style={{
-                flexDirection: "row",
+                width: 36,
+                height: 36,
+                borderRadius: 999,
+                backgroundColor: "#fef2f2",
+                borderWidth: 1,
+                borderColor: "#fecaca",
                 alignItems: "center",
-                gap: 6,
-                paddingHorizontal: 12,
-                paddingVertical: 8,
-                borderRadius: 12,
-                backgroundColor: "rgba(255,255,255,0.1)",
+                justifyContent: "center",
               }}
             >
-              <Trash2 size={13} color="#ffdad6" />
-              <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#FFFFFF" }}>
-                Discard
-              </Text>
+              <Trash2 size={16} color="#dc2626" />
             </Pressable>
             <Pressable
               onPress={stopRecording}
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 6,
-                paddingHorizontal: 16,
-                paddingVertical: 8,
-                borderRadius: 12,
-                backgroundColor: "#fcaa33",
-              }}
+              style={[
+                {
+                  flexDirection: "row",
+                  alignItems: "center",
+                  gap: 6,
+                  paddingHorizontal: 16,
+                  paddingVertical: 9,
+                  borderRadius: 999,
+                  backgroundColor: "#00372c",
+                },
+                Shadows.primaryButton,
+              ]}
             >
-              <Square size={11} color="#002018" fill="#002018" />
-              <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
+              <Check size={14} color="#FFFFFF" strokeWidth={2.5} />
+              <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#FFFFFF" }}>
                 Save Voice
               </Text>
             </Pressable>
@@ -464,22 +457,26 @@ export function VoiceNoteRecorder({
         <VoiceNotePlayer
           uri={voiceUri}
           durationSeconds={durationSeconds}
+          showAvatar={false}
           onDelete={onClear}
         />
       ) : (
         <Pressable
           onPress={startRecording}
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            gap: 12,
-            backgroundColor: "#FFFFFF",
-            borderRadius: 16,
-            borderWidth: 1,
-            borderColor: "#c0c8c4",
-            paddingHorizontal: 12,
-            paddingVertical: 11,
-          }}
+          style={[
+            {
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+              backgroundColor: "#FFFFFF",
+              borderRadius: 16,
+              borderWidth: 1,
+              borderColor: "#c0c8c4",
+              paddingHorizontal: 12,
+              paddingVertical: 11,
+            },
+            Shadows.innerCard,
+          ]}
         >
           <View
             style={{
@@ -498,7 +495,7 @@ export function VoiceNoteRecorder({
               Tap to Record Voice Note
             </Text>
             <Text style={{ fontSize: 11, color: "#404945", marginTop: 1 }}>
-              Describe the problem in your own words · Up to 2 mins
+              Up to 2 mins
             </Text>
           </View>
         </Pressable>

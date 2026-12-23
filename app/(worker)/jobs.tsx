@@ -552,10 +552,10 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
         <View
           style={[
             {
-              backgroundColor: "rgba(236, 253, 245, 0.7)",
+              backgroundColor: "#eefaf4",
               borderRadius: 14,
               borderWidth: 1,
-              borderColor: "rgba(167, 243, 208, 0.65)",
+              borderColor: "#a7f3d0",
               padding: 12,
               gap: 4,
             },
@@ -657,15 +657,18 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
         >
           <Pressable
             onPress={() => setInvoiceJob(item)}
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 6,
-              backgroundColor: "#f4f4f2",
-              paddingHorizontal: 14,
-              paddingVertical: 8,
-              borderRadius: 12,
-            }}
+            style={[
+              {
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                backgroundColor: "#f4f4f2",
+                paddingHorizontal: 14,
+                paddingVertical: 8,
+                borderRadius: 12,
+              },
+              Shadows.innerCard,
+            ]}
           >
             <FileText size={14} color="#00372c" />
             <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>

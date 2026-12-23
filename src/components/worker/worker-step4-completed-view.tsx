@@ -173,7 +173,7 @@ export function WorkerStep4CompletedView({
               marginTop: 2,
             }}
           >
-            Job Completed & Settled! 🎉
+            Job Completed & Settled!
           </Text>
           <Text style={{ fontSize: 12, color: "#404945", textAlign: "center" }}>
             Payment collected directly from customer.

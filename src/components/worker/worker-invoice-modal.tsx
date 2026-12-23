@@ -147,14 +147,17 @@ export function WorkerInvoiceModal({
 
           {/* 2x2 Details Grid */}
           <View
-            style={{
-              backgroundColor: "#f9f9f7",
-              borderRadius: 14,
-              borderWidth: 1,
-              borderColor: "rgba(226, 232, 240, 0.85)",
-              padding: 14,
-              gap: 12,
-            }}
+            style={[
+              {
+                backgroundColor: "#f9f9f7",
+                borderRadius: 14,
+                borderWidth: 1,
+                borderColor: "rgba(226, 232, 240, 0.85)",
+                padding: 14,
+                gap: 12,
+              },
+              Shadows.innerCard,
+            ]}
           >
             <View style={{ flexDirection: "row", gap: 12 }}>
               <View style={{ flex: 1 }}>
@@ -230,14 +233,16 @@ export function WorkerInvoiceModal({
               EARNINGS BREAKDOWN
             </Text>
 
-            <View
-              style={{
-                borderWidth: 1,
-                borderColor: "#c0c8c4",
-                borderRadius: 14,
-                overflow: "hidden",
-              }}
-            >
+            <View style={[{ borderRadius: 14 }, Shadows.innerCard]}>
+              <View
+                style={{
+                  borderWidth: 1,
+                  borderColor: "#c0c8c4",
+                  borderRadius: 14,
+                  backgroundColor: "#FFFFFF",
+                  overflow: "hidden",
+                }}
+              >
               <View
                 style={{
                   flexDirection: "row",
@@ -294,13 +299,13 @@ export function WorkerInvoiceModal({
                   justifyContent: "space-between",
                   alignItems: "center",
                   padding: 14,
-                  backgroundColor: "rgba(236, 253, 245, 0.85)",
-                  gap: 8,
+                  backgroundColor: "#eefaf4",
+                  gap: 10,
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flex: 1 }}>
                   <CheckCircle2 size={15} color="#059669" />
-                  <Text style={{ fontSize: 12, fontWeight: "900", color: "#064E3B" }}>
+                  <Text style={{ flex: 1, fontSize: 12, fontWeight: "900", color: "#064E3B" }}>
                     {repairFee > 0
                       ? "Total Settled (Visit + Repair)"
                       : "Total Settled (Visit Only)"}
@@ -311,24 +316,28 @@ export function WorkerInvoiceModal({
                 </Text>
               </View>
             </View>
+            </View>
           </View>
 
           {/* Footer Actions: Print | Done */}
           <View style={{ flexDirection: "row", gap: 10, paddingTop: 2 }}>
             <Pressable
               onPress={() => void handlePrintShare()}
-              style={{
-                flex: 1,
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-                paddingVertical: 11,
-                borderRadius: 12,
-                borderWidth: 1,
-                borderColor: "#c0c8c4",
-                backgroundColor: "#FFFFFF",
-              }}
+              style={[
+                {
+                  flex: 1,
+                  flexDirection: "row",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 6,
+                  paddingVertical: 11,
+                  borderRadius: 12,
+                  borderWidth: 1,
+                  borderColor: "#c0c8c4",
+                  backgroundColor: "#FFFFFF",
+                },
+                Shadows.innerCard,
+              ]}
             >
               <Printer size={14} color="#404945" />
               <Text style={{ fontSize: 12, fontWeight: "700", color: "#404945" }}>
@@ -338,14 +347,17 @@ export function WorkerInvoiceModal({
 
             <Pressable
               onPress={onClose}
-              style={{
-                flex: 1,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingVertical: 11,
-                borderRadius: 12,
-                backgroundColor: "#002018",
-              }}
+              style={[
+                {
+                  flex: 1,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  paddingVertical: 11,
+                  borderRadius: 12,
+                  backgroundColor: "#002018",
+                },
+                Shadows.primaryButton,
+              ]}
             >
               <Text style={{ fontSize: 12, fontWeight: "700", color: "#FFFFFF" }}>
                 Done

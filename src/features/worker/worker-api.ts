@@ -68,6 +68,7 @@ export interface WorkerJobItem {
   voiceNoteUrl?: string;
   voiceNoteDuration?: number;
   createdAt?: string;
+  postedTime?: string;
   updatedAt?: string;
   completedAt?: string;
   visitId?: string;
