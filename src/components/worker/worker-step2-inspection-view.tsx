@@ -557,13 +557,6 @@ export function WorkerStep2InspectionView({
                 </Text>
               </Pressable>
             </View>
-
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <CheckCircle2 size={14} color="#059669" />
-              <Text style={{ flex: 1, fontSize: 11.5, color: "#404945" }}>
-                Clear photos help customer approve quote instantly.
-              </Text>
-            </View>
           </View>
         </View>
 

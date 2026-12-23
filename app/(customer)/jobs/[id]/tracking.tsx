@@ -914,7 +914,7 @@ export default function CustomerJobTrackingScreen() {
                     Scheduled Date & Time
                   </Text>
                   <Text className="text-xs font-bold text-[#002018] mt-0.5">
-                    {dateStr} • {isImmediate ? "⚡ Immediate" : scheduledTimeLabel || "Scheduled"}
+                    {dateStr} • {isImmediate ? "Immediate" : scheduledTimeLabel || "Scheduled"}
                   </Text>
                 </View>
               </View>

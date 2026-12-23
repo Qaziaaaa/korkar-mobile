@@ -615,11 +615,6 @@ export default function CustomerDashboardScreen() {
             <Text className="text-lg font-extrabold text-[#002018]">
               {isSearching ? "Search Results" : "Our Services"}
             </Text>
-            {!isSearching ? (
-              <Text className="text-xs text-[#404945] mt-0.5">
-                Select a service for instant Peshawar matching
-              </Text>
-            ) : null}
           </View>
           {!isSearching && filteredCategories.length > 12 ? (
             <Pressable

@@ -159,8 +159,8 @@ export default function WorkerWalletScreen() {
               {
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "rgba(15, 139, 141, 0.2)",
-                backgroundColor: "rgba(15, 139, 141, 0.05)",
+                borderColor: "#b9ddd5",
+                backgroundColor: "#eef7f5",
                 padding: 16,
                 gap: 12,
               },
@@ -229,17 +229,20 @@ export default function WorkerWalletScreen() {
 
             {showTopUpNotice ? (
               <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  borderRadius: 10,
-                  backgroundColor: "#FFFFFF",
-                  borderWidth: 1,
-                  borderColor: "rgba(15, 139, 141, 0.2)",
-                  paddingHorizontal: 12,
-                  paddingVertical: 9,
-                }}
+                style={[
+                  {
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    borderRadius: 10,
+                    backgroundColor: "#FFFFFF",
+                    borderWidth: 1,
+                    borderColor: "#b9ddd5",
+                    paddingHorizontal: 12,
+                    paddingVertical: 9,
+                  },
+                  Shadows.innerCard,
+                ]}
               >
                 <Text style={{ fontSize: 12, fontWeight: "600", color: "#134E4A" }}>
                   Contact admin for top up
@@ -253,13 +256,15 @@ export default function WorkerWalletScreen() {
 
           {/* Transaction History Container */}
           <View
-            style={{
-              borderRadius: 16,
-              borderWidth: 1,
-              borderColor: "rgba(226, 232, 240, 0.9)",
-              backgroundColor: "#FFFFFF",
-              overflow: "hidden",
-            }}
+            style={[
+              {
+                borderRadius: 16,
+                borderWidth: 1,
+                borderColor: "rgba(226, 232, 240, 0.9)",
+                backgroundColor: "#FFFFFF",
+              },
+              Shadows.subtleCard,
+            ]}
           >
             {/* Header */}
             <View

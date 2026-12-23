@@ -1,12 +1,24 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
+  Brush,
+  Bug,
   CheckCircle2,
   Clock,
+  Droplets,
+  Flame,
+  Hammer,
   MapPin,
-  Radio,
+  PaintRoller,
+  Plug,
   ShieldCheck,
+  Snowflake,
+  Sprout,
   Star,
+  Sun,
+  Thermometer,
+  Truck,
+  Wrench,
   X,
   Zap,
 } from "lucide-react-native";
@@ -38,6 +50,24 @@ import { SOCKET_EVENTS } from "@/lib/socket-events";
 import { Shadows } from "@/theme/colors";
 
 const URGENT_OFFER_TTL_SECONDS = 50;
+
+function getServiceIcon(categoryName?: string) {
+  const n = (categoryName || "").toLowerCase();
+  if (n.includes("plumb")) return Wrench;
+  if (n.includes("electr")) return Plug;
+  if (n.includes("ac") || n.includes("refrig") || n.includes("cool")) return Snowflake;
+  if (n.includes("clean")) return Brush;
+  if (n.includes("paint")) return PaintRoller;
+  if (n.includes("carpent") || n.includes("wood")) return Hammer;
+  if (n.includes("pest")) return Bug;
+  if (n.includes("solar") || n.includes("ups")) return Sun;
+  if (n.includes("appliance") || n.includes("fridge") || n.includes("washer")) return Thermometer;
+  if (n.includes("weld") || n.includes("metal")) return Flame;
+  if (n.includes("water") || n.includes("tank")) return Droplets;
+  if (n.includes("garden") || n.includes("lawn")) return Sprout;
+  if (n.includes("move") || n.includes("shift")) return Truck;
+  return Wrench;
+}
 
 function computeInitialOfferDeadlineMs(
   offer: CustomerOfferItem,
@@ -388,7 +418,10 @@ export function ImmediateJobSearchingScreen({
                 style={Shadows.radarGlow}
                 className="h-16 w-16 rounded-full bg-[#00372c] items-center justify-center"
               >
-                <Radio size={28} color="#FFFFFF" />
+                {(() => {
+                  const ServiceIcon = getServiceIcon(categoryName);
+                  return <ServiceIcon size={28} color="#FFFFFF" />;
+                })()}
               </View>
             </View>
 
@@ -402,12 +435,6 @@ export function ImmediateJobSearchingScreen({
             <Text className="text-xl font-extrabold text-[#002018] text-center">
               Finding {categoryName || "a Technician"} Now
             </Text>
-            <View className="flex-row items-center gap-1">
-              <MapPin size={13} color="#00372c" />
-              <Text className="text-xs font-semibold text-slate-500">
-                Broadcasting in {area || "Peshawar"}
-              </Text>
-            </View>
           </View>
 
           {error ? (

@@ -154,7 +154,7 @@ export function CustomerJobDetailsModal({
                   </ScrollView>
                 ) : null}
                 {job.voiceNoteUrl ? (
-                  <VoiceNotePlayer uri={job.voiceNoteUrl} />
+                  <VoiceNotePlayer uri={job.voiceNoteUrl} showAvatar={false} />
                 ) : null}
               </View>
             </View>

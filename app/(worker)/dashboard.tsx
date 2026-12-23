@@ -614,7 +614,7 @@ export default function WorkerDashboardScreen() {
               color: "#707975",
             }}
           >
-            {formatRelativeTime(item.createdAt)}
+            {formatRelativeTime(item.createdAt || item.postedTime)}
           </Text>
         </View>
 

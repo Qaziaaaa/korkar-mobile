@@ -46,6 +46,7 @@ import { WorkerDrawer } from "@/components/worker/worker-drawer";
 import {
   fetchWorkerChatMessages,
   fetchWorkerConversations,
+  fetchWorkerJobDetail,
   resolveWorkerMediaUrl,
   sendWorkerChatMessage,
   uploadWorkerChatImage,
@@ -92,9 +93,9 @@ function parseVoicePayload(content?: string): { audioUrl?: string; durationSecon
 
 function previewText(lastMessage?: string): string {
   if (!lastMessage) return "Tap to message customer";
-  if (parseVoicePayload(lastMessage)) return "🎤 Voice Note";
+  if (parseVoicePayload(lastMessage)) return "Voice Note";
   if (lastMessage.startsWith("http") && /\.(jpg|jpeg|png|webp)/i.test(lastMessage)) {
-    return "📷 Photo";
+    return "Photo";
   }
   return lastMessage;
 }
@@ -124,6 +125,12 @@ export default function WorkerChatScreen() {
     queryFn: fetchWorkerConversations,
   });
 
+  const { data: deepLinkedJob } = useQuery({
+    queryKey: ["worker", "chat", "job", params.jobId],
+    queryFn: () => fetchWorkerJobDetail(params.jobId!),
+    enabled: Boolean(params.jobId),
+  });
+
   // If opened from an active job (?jobId=...), hardware back returns directly to that job (never Dashboard)
   useFocusEffect(
     useCallback(() => {
@@ -136,25 +143,48 @@ export default function WorkerChatScreen() {
     }, [params.jobId, router])
   );
 
-  // Auto-open conversation if deep-linked via ?jobId or ?conversationId
+  // Auto-open & hydrate conversation if deep-linked via ?jobId or ?conversationId
   useEffect(() => {
-    if (selectedConv) return;
     if (params.conversationId) {
+      if (selectedConv && selectedConv.id === params.conversationId) return;
       const found = conversations.find((c) => c.id === params.conversationId);
       if (found) setSelectedConv(found);
-    } else if (params.jobId) {
+      return;
+    }
+
+    if (params.jobId) {
       const found = conversations.find((c) => c.jobId === params.jobId);
+      const jobCustomer = deepLinkedJob?.customer;
       if (found) {
-        setSelectedConv(found);
-      } else {
+        if (
+          !selectedConv ||
+          selectedConv.id !== found.id ||
+          selectedConv.customerName === "Customer"
+        ) {
+          setSelectedConv({
+            ...found,
+            customerName:
+              found.customerName && found.customerName !== "Customer"
+                ? found.customerName
+                : jobCustomer?.name || found.customerName || "Customer",
+            customerAvatar: found.customerAvatar || jobCustomer?.avatarUrl,
+            customerPhone: found.customerPhone || jobCustomer?.phone,
+          });
+        }
+      } else if (
+        !selectedConv ||
+        (selectedConv.customerName === "Customer" && jobCustomer?.name)
+      ) {
         setSelectedConv({
           id: params.jobId,
           jobId: params.jobId,
-          customerName: "Customer",
+          customerName: jobCustomer?.name || "Customer",
+          customerAvatar: jobCustomer?.avatarUrl,
+          customerPhone: jobCustomer?.phone,
         });
       }
     }
-  }, [conversations, params.conversationId, params.jobId, selectedConv]);
+  }, [conversations, deepLinkedJob, params.conversationId, params.jobId, selectedConv]);
 
   const activeThreadId = selectedConv?.id || selectedConv?.jobId || "";
   const isJobOnlyThread = Boolean(
@@ -587,21 +617,19 @@ export default function WorkerChatScreen() {
               >
                 {selectedConv.customerName || "Customer"}
               </Text>
-              <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 1 }}>
-                <ShieldCheck size={12} color="#00372c" />
+              {isCustomerTyping ? (
                 <Text
                   numberOfLines={1}
                   style={{
                     fontSize: 11.5,
-                    color: "#404945",
-                    flex: 1,
+                    color: "#2a6959",
+                    fontWeight: "600",
+                    marginTop: 1,
                   }}
                 >
-                  {isCustomerTyping
-                    ? "Typing..."
-                    : `Verified Customer${shortOrderCode ? ` · Order ${shortOrderCode}` : ""}`}
+                  Typing...
                 </Text>
-              </View>
+              ) : null}
             </View>
           </View>
 
@@ -623,58 +651,6 @@ export default function WorkerChatScreen() {
                 <Phone size={16} color="#2a6959" />
               </Pressable>
             ) : null}
-          </View>
-        </View>
-
-        {/* Sub-header Job & Status Banner */}
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            backgroundColor: "#bbeddc",
-            borderBottomWidth: 1,
-            borderBottomColor: "#bbeddc",
-            paddingHorizontal: 16,
-            paddingVertical: 8,
-            gap: 8,
-          }}
-        >
-          <Text
-            numberOfLines={1}
-            style={{
-              flex: 1,
-              fontSize: 12,
-              fontWeight: "700",
-              color: "#00372c",
-            }}
-          >
-            {selectedConv.jobTitle || "Active Job"}
-          </Text>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              gap: 5,
-              borderRadius: 999,
-              borderWidth: 1,
-              borderColor: "#ffb95d",
-              backgroundColor: "#ffddb7",
-              paddingHorizontal: 9,
-              paddingVertical: 3,
-            }}
-          >
-            <View
-              style={{
-                width: 6,
-                height: 6,
-                borderRadius: 999,
-                backgroundColor: "#fcaa33",
-              }}
-            />
-            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#6b4200" }}>
-              Visit In Progress
-            </Text>
           </View>
         </View>
 

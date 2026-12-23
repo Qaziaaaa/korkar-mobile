@@ -52,6 +52,9 @@ function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): nu
   return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
+type LatLng = { latitude: number; longitude: number };
+const osrmRouteCache = new Map<string, LatLng[]>();
+
 export function WorkerVisitTrackingView({
   job,
   onArrived,
@@ -71,9 +74,11 @@ export function WorkerVisitTrackingView({
 
   const [workerLat, setWorkerLat] = useState(Number((customerLat - 0.015).toFixed(6)));
   const [workerLng, setWorkerLng] = useState(Number((customerLng - 0.012).toFixed(6)));
-  const [routeCoords, setRouteCoords] = useState<
-    Array<{ latitude: number; longitude: number }>
-  >([]);
+  const routeCacheKey = `${job.id}:${customerLat.toFixed(4)},${customerLng.toFixed(4)}`;
+  const [routeCoords, setRouteCoords] = useState<LatLng[]>(
+    () => osrmRouteCache.get(routeCacheKey) ?? []
+  );
+  const lastFetchedOriginRef = useRef<LatLng | null>(null);
   const [zoomDelta, setZoomDelta] = useState(0.035);
   const [arriving, setArriving] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -110,19 +115,32 @@ export function WorkerVisitTrackingView({
     };
   }, [job.id]);
 
-  // Fetch real OSRM road route between worker and customer
+  // Fetch real OSRM road route between worker and customer (cached across Chat navigation + throttled)
   useEffect(() => {
     let cancelled = false;
-    const fetchRoute = async () => {
+    const prev = lastFetchedOriginRef.current;
+    const movedKm = prev ? haversineKm(prev.latitude, prev.longitude, workerLat, workerLng) : Infinity;
+    const cached = osrmRouteCache.get(routeCacheKey);
+    if (cached && cached.length > 1 && routeCoords.length <= 1) {
+      setRouteCoords(cached);
+    }
+    if (prev && movedKm < 0.08 && (routeCoords.length > 1 || (cached && cached.length > 1))) {
+      return;
+    }
+
+    const fetchRoute = async (attempt = 0): Promise<void> => {
       try {
         const url = `https://router.project-osrm.org/route/v1/driving/${workerLng},${workerLat};${customerLng},${customerLat}?overview=full&geometries=geojson`;
         const res = await fetch(url);
+        if (!res.ok) throw new Error(`OSRM ${res.status}`);
         const json = (await res.json()) as {
           routes?: Array<{ geometry?: { coordinates?: Array<[number, number]> } }>;
         };
         const raw = json?.routes?.[0]?.geometry?.coordinates;
         if (!cancelled && Array.isArray(raw) && raw.length > 1) {
           const pts = raw.map(([lng, lat]) => ({ latitude: lat, longitude: lng }));
+          osrmRouteCache.set(routeCacheKey, pts);
+          lastFetchedOriginRef.current = { latitude: workerLat, longitude: workerLng };
           setRouteCoords(pts);
           mapRef.current?.fitToCoordinates(pts, {
             edgePadding: { top: 90, right: 60, bottom: 90, left: 60 },
@@ -130,14 +148,18 @@ export function WorkerVisitTrackingView({
           });
         }
       } catch {
-        // Fallback straight-line polyline retained
+        if (!cancelled && attempt < 2) {
+          setTimeout(() => {
+            if (!cancelled) void fetchRoute(attempt + 1);
+          }, 1500 * (attempt + 1));
+        }
       }
     };
     void fetchRoute();
     return () => {
       cancelled = true;
     };
-  }, [workerLat, workerLng, customerLat, customerLng]);
+  }, [workerLat, workerLng, customerLat, customerLng, routeCacheKey]);
 
   const distanceKm = useMemo(
     () => haversineKm(workerLat, workerLng, customerLat, customerLng),
@@ -235,11 +257,13 @@ export function WorkerVisitTrackingView({
           }}
         >
           <Polyline
+            key={`outline-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
             coordinates={activePolyline}
             strokeColor="#FFFFFF"
             strokeWidth={8}
           />
           <Polyline
+            key={`line-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
             coordinates={activePolyline}
             strokeColor="#00372c"
             strokeWidth={4.5}
