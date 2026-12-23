@@ -33,6 +33,7 @@ import {
   type WorkerJobItem,
 } from "@/features/worker/worker-api";
 import { WORKERFIX_CONFIG } from "@/lib/config";
+import { Shadows } from "@/theme/colors";
 import { formatRs } from "@/lib/money";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
@@ -151,7 +152,7 @@ export function WorkerStep3DecisionView({
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top", "bottom"]}>
       {/* 1. TOP HEADER (Spacer | ● 3/3 Decision & Execution | Headphones) */}
       <View
         style={{
@@ -160,7 +161,7 @@ export function WorkerStep3DecisionView({
           justifyContent: "space-between",
           backgroundColor: "#FFFFFF",
           borderBottomWidth: 1,
-          borderBottomColor: "#E2E8F0",
+          borderBottomColor: "#c0c8c4",
           paddingHorizontal: 14,
           paddingVertical: 10,
         }}
@@ -172,7 +173,7 @@ export function WorkerStep3DecisionView({
             flexDirection: "row",
             alignItems: "center",
             gap: 6,
-            backgroundColor: "#F1F5F9",
+            backgroundColor: "#f4f4f2",
             borderWidth: 1,
             borderColor: "rgba(226, 232, 240, 0.85)",
             borderRadius: 999,
@@ -185,10 +186,10 @@ export function WorkerStep3DecisionView({
               width: 8,
               height: 8,
               borderRadius: 999,
-              backgroundColor: "#0F8B8D",
+              backgroundColor: "#00372c",
             }}
           />
-          <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#123B5D" }}>
+          <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#002018" }}>
             3/3 Decision & Execution
           </Text>
         </View>
@@ -201,14 +202,14 @@ export function WorkerStep3DecisionView({
             width: 36,
             height: 36,
             borderRadius: 999,
-            backgroundColor: "#F8FAFC",
+            backgroundColor: "#f9f9f7",
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Headphones size={17} color="#123B5D" />
+          <Headphones size={17} color="#002018" />
         </Pressable>
       </View>
 
@@ -220,7 +221,7 @@ export function WorkerStep3DecisionView({
           justifyContent: "space-between",
           backgroundColor: "#FFFFFF",
           borderBottomWidth: 1,
-          borderBottomColor: "#F1F5F9",
+          borderBottomColor: "#f4f4f2",
           paddingHorizontal: 14,
           paddingVertical: 10,
           gap: 10,
@@ -232,9 +233,9 @@ export function WorkerStep3DecisionView({
               width: 38,
               height: 38,
               borderRadius: 999,
-              backgroundColor: "#F1F5F9",
+              backgroundColor: "#f4f4f2",
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               alignItems: "center",
               justifyContent: "center",
               overflow: "hidden",
@@ -247,7 +248,7 @@ export function WorkerStep3DecisionView({
                 size={38}
               />
             ) : (
-              <Text style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}>
+              <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
                 {customerName.slice(0, 2).toUpperCase()}
               </Text>
             )}
@@ -255,14 +256,14 @@ export function WorkerStep3DecisionView({
           <View style={{ flex: 1 }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
               <Text
-                style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }}
+                style={{ fontSize: 13, fontWeight: "800", color: "#002018" }}
                 numberOfLines={1}
               >
                 {customerName}
               </Text>
-              <ShieldCheck size={14} color="#16A34A" />
+              <ShieldCheck size={14} color="#2a6959" />
             </View>
-            <Text style={{ fontSize: 11, color: "#64748B" }} numberOfLines={1}>
+            <Text style={{ fontSize: 11, color: "#404945" }} numberOfLines={1}>
               {areaCity}
             </Text>
           </View>
@@ -277,14 +278,14 @@ export function WorkerStep3DecisionView({
               width: 34,
               height: 34,
               borderRadius: 999,
-              backgroundColor: "#ECFDF5",
+              backgroundColor: "#bbeddc",
               borderWidth: 1,
               borderColor: "#A7F3D0",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Phone size={15} color="#16A34A" />
+            <Phone size={15} color="#2a6959" />
           </Pressable>
           <Pressable
             onPress={() => router.push(`/(worker)/chat?jobId=${job.id}`)}
@@ -292,14 +293,14 @@ export function WorkerStep3DecisionView({
               width: 34,
               height: 34,
               borderRadius: 999,
-              backgroundColor: "#F0FDFA",
+              backgroundColor: "#bbeddc",
               borderWidth: 1,
-              borderColor: "#99F6E4",
+              borderColor: "#9fd1c1",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <MessageCircle size={15} color="#0F8B8D" />
+            <MessageCircle size={15} color="#00372c" />
           </Pressable>
         </View>
       </View>
@@ -307,14 +308,17 @@ export function WorkerStep3DecisionView({
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 36 }}>
         {/* Status & Decision Card */}
         <View
-          style={{
-            borderRadius: 24,
-            borderWidth: 1,
-            borderColor: "#E2E8F0",
-            backgroundColor: "#FFFFFF",
-            padding: 18,
-            gap: 16,
-          }}
+          style={[
+            {
+              borderRadius: 24,
+              borderWidth: 1,
+              borderColor: "#c0c8c4",
+              backgroundColor: "#FFFFFF",
+              padding: 18,
+              gap: 16,
+            },
+            Shadows.subtleCard,
+          ]}
         >
           <View
             style={{
@@ -322,21 +326,21 @@ export function WorkerStep3DecisionView({
               alignItems: "center",
               justifyContent: "space-between",
               borderBottomWidth: 1,
-              borderBottomColor: "#F1F5F9",
+              borderBottomColor: "#f4f4f2",
               paddingBottom: 12,
               gap: 8,
             }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flex: 1 }}>
               {isAwaitingDecision ? (
-                <Clock size={18} color="#F59E0B" />
+                <Clock size={18} color="#fcaa33" />
               ) : isDeclined ? (
-                <XCircle size={18} color="#EF4444" />
+                <XCircle size={18} color="#ba1a1a" />
               ) : (
                 <CheckCircle2 size={18} color="#059669" />
               )}
               <Text
-                style={{ flex: 1, fontSize: 13.5, fontWeight: "800", color: "#0F172A" }}
+                style={{ flex: 1, fontSize: 13.5, fontWeight: "800", color: "#1a1c1b" }}
                 numberOfLines={1}
               >
                 {isAwaitingDecision
@@ -356,14 +360,14 @@ export function WorkerStep3DecisionView({
                 borderRadius: 999,
                 borderWidth: 1,
                 backgroundColor: isAwaitingDecision
-                  ? "#FFFBEB"
+                  ? "#ffddb7"
                   : isDeclined
-                  ? "#FEF2F2"
-                  : "#ECFDF5",
+                  ? "#ffdad6"
+                  : "#bbeddc",
                 borderColor: isAwaitingDecision
-                  ? "#FDE68A"
+                  ? "#ffb95d"
                   : isDeclined
-                  ? "#FECACA"
+                  ? "#ffdad6"
                   : "#A7F3D0",
               }}
             >
@@ -372,9 +376,9 @@ export function WorkerStep3DecisionView({
                   fontSize: 10.5,
                   fontWeight: "900",
                   color: isAwaitingDecision
-                    ? "#B45309"
+                    ? "#6b4200"
                     : isDeclined
-                    ? "#B91C1C"
+                    ? "#93000a"
                     : "#047857",
                 }}
               >
@@ -400,7 +404,7 @@ export function WorkerStep3DecisionView({
                 gap: 10,
               }}
             >
-              <Clock size={18} color="#D97706" />
+              <Clock size={18} color="#855400" />
               <View style={{ flex: 1, gap: 4 }}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
                   <Text style={{ fontSize: 13.5, fontWeight: "800", color: "#451A03" }}>
@@ -456,20 +460,23 @@ export function WorkerStep3DecisionView({
 
         {/* FINANCIAL SUMMARY Card */}
         <View
-          style={{
-            borderRadius: 24,
-            backgroundColor: "#F8FAFC",
-            borderWidth: 1,
-            borderColor: "rgba(226, 232, 240, 0.85)",
-            padding: 18,
-            gap: 10,
-          }}
+          style={[
+            {
+              borderRadius: 24,
+              backgroundColor: "#f9f9f7",
+              borderWidth: 1,
+              borderColor: "rgba(226, 232, 240, 0.85)",
+              padding: 18,
+              gap: 10,
+            },
+            Shadows.subtleCard,
+          ]}
         >
           <Text
             style={{
               fontSize: 11.5,
               fontWeight: "900",
-              color: "#1E293B",
+              color: "#1a1c1b",
               letterSpacing: 0.6,
             }}
           >
@@ -477,21 +484,21 @@ export function WorkerStep3DecisionView({
           </Text>
 
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <Text style={{ fontSize: 12.5, color: "#475569" }}>
+            <Text style={{ fontSize: 12.5, color: "#404945" }}>
               Diagnostic Visit Fee
             </Text>
-            <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#0F172A" }}>
+            <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#1a1c1b" }}>
               {formatRs(agreedVisitFee)}
             </Text>
           </View>
 
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <Text style={{ fontSize: 12.5, color: "#475569" }}>Repair Cost</Text>
+            <Text style={{ fontSize: 12.5, color: "#404945" }}>Repair Cost</Text>
             <Text
               style={{
                 fontSize: 12.5,
                 fontWeight: "800",
-                color: isDeclined ? "#94A3B8" : "#0F172A",
+                color: isDeclined ? "#707975" : "#1a1c1b",
                 textDecorationLine: isDeclined ? "line-through" : "none",
               }}
             >
@@ -503,17 +510,17 @@ export function WorkerStep3DecisionView({
           <View
             style={{
               borderTopWidth: 1,
-              borderTopColor: "#E2E8F0",
+              borderTopColor: "#c0c8c4",
               paddingTop: 10,
               flexDirection: "row",
               justifyContent: "space-between",
               alignItems: "center",
             }}
           >
-            <Text style={{ fontSize: 14, fontWeight: "900", color: "#123B5D" }}>
+            <Text style={{ fontSize: 14, fontWeight: "900", color: "#002018" }}>
               Total Earning
             </Text>
-            <Text style={{ fontSize: 17, fontWeight: "900", color: "#0F8B8D" }}>
+            <Text style={{ fontSize: 17, fontWeight: "900", color: "#00372c" }}>
               {formatRs(totalEarning)}
             </Text>
           </View>
@@ -521,22 +528,25 @@ export function WorkerStep3DecisionView({
 
         {isDeclined ? (
           <View
-            style={{
-              borderRadius: 16,
-              backgroundColor: "#FFFBEB",
-              borderWidth: 1,
-              borderColor: "#FDE68A",
-              padding: 14,
-              gap: 4,
-            }}
+            style={[
+              {
+                borderRadius: 16,
+                backgroundColor: "#ffddb7",
+                borderWidth: 1,
+                borderColor: "#ffb95d",
+                padding: 14,
+                gap: 4,
+              },
+              Shadows.innerCard,
+            ]}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-              <AlertTriangle size={15} color="#B45309" />
+              <AlertTriangle size={15} color="#6b4200" />
               <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#78350F" }}>
                 Customer chose not to proceed with repair.
               </Text>
             </View>
-            <Text style={{ fontSize: 12, color: "#92400E" }}>
+            <Text style={{ fontSize: 12, color: "#653e00" }}>
               You will receive the full agreed diagnostic visit fee of{" "}
               {formatRs(agreedVisitFee)}.
             </Text>
@@ -545,7 +555,7 @@ export function WorkerStep3DecisionView({
 
         {error ? (
           <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-            <AlertCircle size={15} color="#DC2626" />
+            <AlertCircle size={15} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-medium text-rose-700">{error}</Text>
           </View>
         ) : null}
@@ -555,7 +565,7 @@ export function WorkerStep3DecisionView({
           <View
             style={{
               borderRadius: 16,
-              backgroundColor: "#E2E8F0",
+              backgroundColor: "#c0c8c4",
               height: 52,
               flexDirection: "row",
               alignItems: "center",
@@ -563,63 +573,65 @@ export function WorkerStep3DecisionView({
               gap: 8,
             }}
           >
-            <Clock size={16} color="#94A3B8" />
-            <Text style={{ fontSize: 14, fontWeight: "800", color: "#94A3B8" }}>
+            <Clock size={16} color="#707975" />
+            <Text style={{ fontSize: 14, fontWeight: "800", color: "#707975" }}>
               Waiting for Customer Approval...
             </Text>
           </View>
         ) : (
-          <Pressable
-            disabled={busy}
-            onPress={() =>
-              void (isApproved ? handleStartRepair() : handleCompleteJob())
-            }
-            style={{
-              borderRadius: 16,
-              overflow: "hidden",
-              height: 54,
-              alignItems: "center",
-              justifyContent: "center",
-              backgroundColor: isInRepair ? "#059669" : "#123B5D",
-              opacity: busy ? 0.8 : 1,
-            }}
-          >
-            <Svg
-              width="100%"
-              height="100%"
-              style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+          <View style={[{ borderRadius: 16 }, Shadows.primaryButton]}>
+            <Pressable
+              disabled={busy}
+              onPress={() =>
+                void (isApproved ? handleStartRepair() : handleCompleteJob())
+              }
+              style={{
+                borderRadius: 16,
+                overflow: "hidden",
+                height: 54,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: isInRepair ? "#059669" : "#002018",
+                opacity: busy ? 0.8 : 1,
+              }}
             >
-              <Defs>
-                <LinearGradient id="step3Grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <Stop
-                    offset="0%"
-                    stopColor={isInRepair ? "#059669" : "#123B5D"}
-                  />
-                  <Stop
-                    offset="100%"
-                    stopColor={isInRepair ? "#0D9488" : "#0F8B8D"}
-                  />
-                </LinearGradient>
-              </Defs>
-              <Rect x="0" y="0" width="100%" height="100%" fill="url(#step3Grad)" />
-            </Svg>
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              {busy ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
-              ) : isApproved ? (
-                <Wrench size={16} color="#99F6E4" />
-              ) : (
-                <CheckCircle2 size={18} color="#99F6E4" />
-              )}
-              <Text style={{ fontSize: 15, fontWeight: "800", color: "#FFFFFF" }}>
-                {isDeclined
-                  ? `Settle Visit Fee (${formatRs(agreedVisitFee)}) & Close Job`
-                  : isApproved
-                  ? "Start Repair Work"
-                  : "Complete Repair & Settle Invoice"}
-              </Text>
-            </View>
-          </Pressable>
+              <Svg
+                width="100%"
+                height="100%"
+                style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+              >
+                <Defs>
+                  <LinearGradient id="step3Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <Stop
+                      offset="0%"
+                      stopColor={isInRepair ? "#059669" : "#002018"}
+                    />
+                    <Stop
+                      offset="100%"
+                      stopColor={isInRepair ? "#38675a" : "#00372c"}
+                    />
+                  </LinearGradient>
+                </Defs>
+                <Rect x="0" y="0" width="100%" height="100%" fill="url(#step3Grad)" />
+              </Svg>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                {busy ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : isApproved ? (
+                  <Wrench size={16} color="#9fd1c1" />
+                ) : (
+                  <CheckCircle2 size={18} color="#9fd1c1" />
+                )}
+                <Text style={{ fontSize: 15, fontWeight: "800", color: "#FFFFFF" }}>
+                  {isDeclined
+                    ? `Settle Visit Fee (${formatRs(agreedVisitFee)}) & Close Job`
+                    : isApproved
+                    ? "Start Repair Work"
+                    : "Complete Repair & Settle Invoice"}
+                </Text>
+              </View>
+            </Pressable>
+          </View>
         )}
       </ScrollView>
     </SafeAreaView>

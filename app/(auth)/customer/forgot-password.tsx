@@ -91,7 +91,7 @@ export default function ForgotPasswordScreen() {
               keyboardType="phone-pad"
               value={phone}
               onChangeText={setPhone}
-              leftIcon={<Phone size={16} color="#94A3B8" />}
+              leftIcon={<Phone size={16} color="#707975" />}
             />
             <Button size="lg" loading={loading} onPress={handleRequest}>
               Send Reset Code
@@ -101,7 +101,7 @@ export default function ForgotPasswordScreen() {
           <>
             {success ? (
               <View className="flex-row items-center gap-2 rounded-xl border border-teal/20 bg-teal/10 p-3">
-                <CheckCircle2 size={16} color="#0F766E" />
+                <CheckCircle2 size={16} color="#00372c" />
                 <Text className="text-xs font-semibold text-teal">{success}</Text>
               </View>
             ) : null}
@@ -118,7 +118,7 @@ export default function ForgotPasswordScreen() {
               isPassword
               value={newPassword}
               onChangeText={setNewPassword}
-              leftIcon={<Lock size={16} color="#94A3B8" />}
+              leftIcon={<Lock size={16} color="#707975" />}
             />
             <Button size="lg" loading={loading} onPress={handleReset}>
               Update Password
@@ -128,7 +128,7 @@ export default function ForgotPasswordScreen() {
 
         {error ? (
           <View className="flex-row items-center gap-2 rounded-xl border border-error/20 bg-error/10 p-3">
-            <AlertCircle size={16} color="#DC2626" />
+            <AlertCircle size={16} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-medium text-error">{error}</Text>
           </View>
         ) : null}

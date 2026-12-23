@@ -25,7 +25,7 @@ export function ScreenHeader({
             hitSlop={8}
             className="h-9 w-9 items-center justify-center rounded-full bg-muted"
           >
-            <ArrowLeft size={18} color="#123B5D" />
+            <ArrowLeft size={18} color="#002018" />
           </Pressable>
         ) : null}
         <View className="flex-1">

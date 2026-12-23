@@ -3,6 +3,7 @@ import { AlertCircle, Star, X } from "lucide-react-native";
 import { Modal, Pressable, Text, TextInput, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { submitJobReview } from "@/features/customer/customer-api";
+import { Shadows } from "@/theme/colors";
 
 const QUICK_TAGS = [
   "On Time",
@@ -76,22 +77,22 @@ export function CustomerReviewModal({
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View className="flex-1 items-center justify-center bg-slate-900/60 px-5">
-        <View className="w-full max-w-sm bg-white rounded-3xl p-6 gap-4">
+        <View style={Shadows.modalSheet} className="w-full max-w-sm bg-white rounded-3xl p-6 gap-4">
           <View className="flex-row items-center justify-between">
-            <Text className="text-lg font-extrabold text-[#123B5D]">
+            <Text className="text-lg font-extrabold text-[#002018]">
               Rate Your Experience
             </Text>
             <Pressable
               onPress={onClose}
               className="h-8 w-8 rounded-full bg-slate-100 items-center justify-center"
             >
-              <X size={15} color="#475569" />
+              <X size={15} color="#404945" />
             </Pressable>
           </View>
 
           <Text className="text-xs text-slate-500">
             How was your service with{" "}
-            <Text className="font-bold text-[#123B5D]">{workerName}</Text>?
+            <Text className="font-bold text-[#002018]">{workerName}</Text>?
           </Text>
 
           <View className="items-center gap-1 py-1">
@@ -100,13 +101,13 @@ export function CustomerReviewModal({
                 <Pressable key={star} onPress={() => setRating(star)} hitSlop={6}>
                   <Star
                     size={32}
-                    color={star <= rating ? "#F59E0B" : "#CBD5E1"}
-                    fill={star <= rating ? "#F59E0B" : "transparent"}
+                    color={star <= rating ? "#fcaa33" : "#c0c8c4"}
+                    fill={star <= rating ? "#fcaa33" : "transparent"}
                   />
                 </Pressable>
               ))}
             </View>
-            <Text className="text-xs font-bold text-[#0F766E]">
+            <Text className="text-xs font-bold text-[#00372c]">
               {submitted ? "Thank you! Review Submitted" : RATING_LABELS[rating]}
             </Text>
           </View>
@@ -120,7 +121,7 @@ export function CustomerReviewModal({
                   onPress={() => toggleTag(tag)}
                   className={`px-2.5 py-1 rounded-full border ${
                     active
-                      ? "bg-[#0F766E] border-[#0F766E]"
+                      ? "bg-[#00372c] border-[#00372c]"
                       : "bg-slate-50 border-slate-200"
                   }`}
                 >
@@ -143,16 +144,16 @@ export function CustomerReviewModal({
               setError(null);
             }}
             placeholder="Share feedback (min 10 characters)..."
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#707975"
             multiline
             numberOfLines={3}
             textAlignVertical="top"
-            className="h-24 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-[#123B5D]"
+            className="h-24 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-[#002018]"
           />
 
           {error ? (
             <View className="flex-row items-center gap-2 rounded-xl bg-error/10 p-2.5">
-              <AlertCircle size={14} color="#DC2626" />
+              <AlertCircle size={14} color="#ba1a1a" />
               <Text className="flex-1 text-xs text-error">{error}</Text>
             </View>
           ) : null}
@@ -161,7 +162,7 @@ export function CustomerReviewModal({
             <Button variant="outline" onPress={onClose} className="flex-1">
               Skip / Later
             </Button>
-            <Button loading={loading} onPress={handleSubmit} className="flex-1 bg-[#0F766E]">
+            <Button loading={loading} onPress={handleSubmit} className="flex-1 bg-[#00372c]">
               Submit Review
             </Button>
           </View>

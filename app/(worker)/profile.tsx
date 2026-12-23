@@ -178,16 +178,16 @@ export default function WorkerProfileScreen() {
   const completedCount = wp?.completedJobs ?? 0;
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <View className="flex-row items-center justify-between px-4 py-2">
         <Pressable
           onPress={() => setDrawerOpen(true)}
           hitSlop={8}
           className="h-9 w-9 items-center justify-center rounded-xl"
         >
-          <Menu size={20} color="#334155" />
+          <Menu size={20} color="#404945" />
         </Pressable>
-        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#002018]">
           Profile
         </Text>
         <View className="h-9 w-9" />
@@ -202,7 +202,7 @@ export default function WorkerProfileScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={() => void refetch()}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
         >
@@ -211,7 +211,7 @@ export default function WorkerProfileScreen() {
             style={{
               borderRadius: 18,
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               backgroundColor: "#FFFFFF",
               padding: 20,
               paddingTop: 48,
@@ -237,7 +237,7 @@ export default function WorkerProfileScreen() {
                     flexDirection: "row",
                     alignItems: "center",
                     gap: 4,
-                    backgroundColor: "#ECFDF5",
+                    backgroundColor: "#bbeddc",
                     borderWidth: 1,
                     borderColor: "#A7F3D0",
                     paddingHorizontal: 10,
@@ -268,15 +268,15 @@ export default function WorkerProfileScreen() {
                   paddingHorizontal: 12,
                   paddingVertical: 7,
                   borderRadius: 10,
-                  backgroundColor: editing ? "#FFFFFF" : "#0F8B8D",
+                  backgroundColor: editing ? "#FFFFFF" : "#00372c",
                   borderWidth: editing ? 1 : 0,
-                  borderColor: "#CBD5E1",
+                  borderColor: "#c0c8c4",
                 }}
               >
                 {editing ? (
                   <>
-                    <X size={13} color="#334155" />
-                    <Text style={{ fontSize: 12, fontWeight: "700", color: "#334155" }}>
+                    <X size={13} color="#404945" />
+                    <Text style={{ fontSize: 12, fontWeight: "700", color: "#404945" }}>
                       Cancel
                     </Text>
                   </>
@@ -308,7 +308,7 @@ export default function WorkerProfileScreen() {
                     width: 34,
                     height: 34,
                     borderRadius: 999,
-                    backgroundColor: "#0F8B8D",
+                    backgroundColor: "#00372c",
                     borderWidth: 2,
                     borderColor: "#FFFFFF",
                     alignItems: "center",
@@ -322,11 +322,11 @@ export default function WorkerProfileScreen() {
 
             <View style={{ alignItems: "center", gap: 4 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                <Text style={{ fontSize: 20, fontWeight: "900", color: "#123B5D" }}>
+                <Text style={{ fontSize: 20, fontWeight: "900", color: "#002018" }}>
                   {name || "Worker"}
                 </Text>
                 {wp?.verificationStatus === "APPROVED" ? (
-                  <BadgeCheck size={18} color="#0F8B8D" />
+                  <BadgeCheck size={18} color="#00372c" />
                 ) : null}
               </View>
 
@@ -338,15 +338,15 @@ export default function WorkerProfileScreen() {
                   <Star
                     key={i}
                     size={15}
-                    color={i < Math.floor(ratingVal) ? "#F59E0B" : "#E2E8F0"}
-                    fill={i < Math.floor(ratingVal) ? "#F59E0B" : "transparent"}
+                    color={i < Math.floor(ratingVal) ? "#fcaa33" : "#c0c8c4"}
+                    fill={i < Math.floor(ratingVal) ? "#fcaa33" : "transparent"}
                   />
                 ))}
                 <Text
                   style={{
                     fontSize: 12,
                     fontWeight: "700",
-                    color: "#123B5D",
+                    color: "#002018",
                     marginLeft: 3,
                   }}
                 >
@@ -360,26 +360,26 @@ export default function WorkerProfileScreen() {
                 width: "100%",
                 borderTopWidth: 1,
                 borderBottomWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 paddingVertical: 12,
               }}
             >
               <View
                 style={{
-                  backgroundColor: "#F8FAFC",
+                  backgroundColor: "#f9f9f7",
                   borderRadius: 12,
                   padding: 10,
                   alignItems: "center",
                 }}
               >
-                <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#64748B" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#404945" }}>
                   Completed Orders
                 </Text>
                 <Text
                   style={{
                     fontSize: 16,
                     fontWeight: "900",
-                    color: "#123B5D",
+                    color: "#002018",
                     marginTop: 2,
                   }}
                 >
@@ -390,14 +390,14 @@ export default function WorkerProfileScreen() {
 
             <View style={{ width: "100%", gap: 8 }}>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <User size={15} color="#0F8B8D" />
-                <Text style={{ fontSize: 12, color: "#475569" }} numberOfLines={1}>
+                <User size={15} color="#00372c" />
+                <Text style={{ fontSize: 12, color: "#404945" }} numberOfLines={1}>
                   {email || "Not provided"}
                 </Text>
               </View>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Landmark size={15} color="#0F8B8D" />
-                <Text style={{ fontSize: 12, color: "#475569" }} numberOfLines={1}>
+                <Landmark size={15} color="#00372c" />
+                <Text style={{ fontSize: 12, color: "#404945" }} numberOfLines={1}>
                   {phone || "Not provided"}
                 </Text>
               </View>
@@ -409,7 +409,7 @@ export default function WorkerProfileScreen() {
             style={{
               borderRadius: 18,
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               backgroundColor: "#FFFFFF",
               overflow: "hidden",
             }}
@@ -422,11 +422,11 @@ export default function WorkerProfileScreen() {
                 paddingHorizontal: 18,
                 paddingVertical: 14,
                 borderBottomWidth: 1,
-                borderBottomColor: "#F1F5F9",
+                borderBottomColor: "#f4f4f2",
               }}
             >
-              <User size={17} color="#0F8B8D" />
-              <Text style={{ fontSize: 15, fontWeight: "800", color: "#123B5D" }}>
+              <User size={17} color="#00372c" />
+              <Text style={{ fontSize: 15, fontWeight: "800", color: "#002018" }}>
                 Personal Information
               </Text>
             </View>
@@ -452,19 +452,19 @@ export default function WorkerProfileScreen() {
                 <>
                   <View
                     style={{
-                      backgroundColor: "#F8FAFC",
+                      backgroundColor: "#f9f9f7",
                       borderRadius: 12,
                       padding: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#64748B" }}>
+                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#404945" }}>
                       Full Name
                     </Text>
                     <Text
                       style={{
                         fontSize: 14,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                         marginTop: 2,
                       }}
                     >
@@ -474,19 +474,19 @@ export default function WorkerProfileScreen() {
 
                   <View
                     style={{
-                      backgroundColor: "#F8FAFC",
+                      backgroundColor: "#f9f9f7",
                       borderRadius: 12,
                       padding: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#64748B" }}>
+                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#404945" }}>
                       Phone Number
                     </Text>
                     <Text
                       style={{
                         fontSize: 14,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                         marginTop: 2,
                       }}
                     >
@@ -496,19 +496,19 @@ export default function WorkerProfileScreen() {
 
                   <View
                     style={{
-                      backgroundColor: "#F8FAFC",
+                      backgroundColor: "#f9f9f7",
                       borderRadius: 12,
                       padding: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#64748B" }}>
+                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#404945" }}>
                       Email Address
                     </Text>
                     <Text
                       style={{
                         fontSize: 14,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                         marginTop: 2,
                       }}
                     >
@@ -525,7 +525,7 @@ export default function WorkerProfileScreen() {
             style={{
               borderRadius: 18,
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               backgroundColor: "#FFFFFF",
               overflow: "hidden",
             }}
@@ -538,11 +538,11 @@ export default function WorkerProfileScreen() {
                 paddingHorizontal: 18,
                 paddingVertical: 14,
                 borderBottomWidth: 1,
-                borderBottomColor: "#F1F5F9",
+                borderBottomColor: "#f4f4f2",
               }}
             >
-              <MapPin size={17} color="#0F8B8D" />
-              <Text style={{ fontSize: 15, fontWeight: "800", color: "#123B5D" }}>
+              <MapPin size={17} color="#00372c" />
+              <Text style={{ fontSize: 15, fontWeight: "800", color: "#002018" }}>
                 Location & Coverage Management
               </Text>
             </View>
@@ -560,20 +560,20 @@ export default function WorkerProfileScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                  <Landmark size={16} color="#0F8B8D" />
+                  <Landmark size={16} color="#00372c" />
                   <Text
                     style={{
                       flex: 1,
                       fontSize: 11.5,
                       fontWeight: "900",
-                      color: "#123B5D",
+                      color: "#002018",
                       letterSpacing: 0.4,
                     }}
                   >
                     1. WORKSHOP LOCATION (PHYSICAL SHOP)
                   </Text>
                 </View>
-                <Text style={{ fontSize: 11, color: "#64748B", lineHeight: 16 }}>
+                <Text style={{ fontSize: 11, color: "#404945", lineHeight: 16 }}>
                   Your physical shop, store, or workshop base address.
                 </Text>
                 {editing ? (
@@ -589,7 +589,7 @@ export default function WorkerProfileScreen() {
                     style={{
                       fontSize: 14,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                       paddingTop: 2,
                     }}
                   >
@@ -616,14 +616,14 @@ export default function WorkerProfileScreen() {
                       flex: 1,
                       fontSize: 11.5,
                       fontWeight: "900",
-                      color: "#123B5D",
+                      color: "#002018",
                       letterSpacing: 0.4,
                     }}
                   >
                     2. SERVICE LOCATION (DOORSTEP COVERAGE AREAS)
                   </Text>
                 </View>
-                <Text style={{ fontSize: 11, color: "#64748B", lineHeight: 16 }}>
+                <Text style={{ fontSize: 11, color: "#404945", lineHeight: 16 }}>
                   Select all coverage sectors where you visit customers for doorstep
                   service calls.
                 </Text>
@@ -641,15 +641,15 @@ export default function WorkerProfileScreen() {
                             paddingVertical: 6,
                             borderRadius: 8,
                             borderWidth: 1,
-                            backgroundColor: selected ? "#0F8B8D" : "#FFFFFF",
-                            borderColor: selected ? "#0F8B8D" : "#E2E8F0",
+                            backgroundColor: selected ? "#00372c" : "#FFFFFF",
+                            borderColor: selected ? "#00372c" : "#c0c8c4",
                           }}
                         >
                           <Text
                             style={{
                               fontSize: 12,
                               fontWeight: "600",
-                              color: selected ? "#FFFFFF" : "#334155",
+                              color: selected ? "#FFFFFF" : "#404945",
                             }}
                           >
                             {selected ? "✓ " : "+ "}
@@ -677,7 +677,7 @@ export default function WorkerProfileScreen() {
                           style={{
                             fontSize: 12,
                             fontWeight: "600",
-                            color: "#123B5D",
+                            color: "#002018",
                           }}
                         >
                           📍 {areaName}
@@ -686,7 +686,7 @@ export default function WorkerProfileScreen() {
                     ))}
                   </View>
                 ) : (
-                  <Text style={{ fontSize: 12, color: "#64748B" }}>
+                  <Text style={{ fontSize: 12, color: "#404945" }}>
                     No coverage areas selected
                   </Text>
                 )}
@@ -699,7 +699,7 @@ export default function WorkerProfileScreen() {
             style={{
               borderRadius: 18,
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               backgroundColor: "#FFFFFF",
               overflow: "hidden",
             }}
@@ -712,11 +712,11 @@ export default function WorkerProfileScreen() {
                 paddingHorizontal: 18,
                 paddingVertical: 14,
                 borderBottomWidth: 1,
-                borderBottomColor: "#F1F5F9",
+                borderBottomColor: "#f4f4f2",
               }}
             >
-              <ShieldCheck size={17} color="#0F8B8D" />
-              <Text style={{ fontSize: 15, fontWeight: "800", color: "#123B5D" }}>
+              <ShieldCheck size={17} color="#00372c" />
+              <Text style={{ fontSize: 15, fontWeight: "800", color: "#002018" }}>
                 Professional Summary & Bio
               </Text>
             </View>
@@ -761,19 +761,19 @@ export default function WorkerProfileScreen() {
                 <>
                   <View
                     style={{
-                      backgroundColor: "#F8FAFC",
+                      backgroundColor: "#f9f9f7",
                       borderRadius: 12,
                       padding: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#64748B" }}>
+                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#404945" }}>
                       Bio & Trade Experience
                     </Text>
                     <Text
                       style={{
                         fontSize: 13,
                         fontWeight: "600",
-                        color: "#123B5D",
+                        color: "#002018",
                         marginTop: 3,
                         lineHeight: 19,
                       }}
@@ -783,19 +783,19 @@ export default function WorkerProfileScreen() {
                   </View>
                   <View
                     style={{
-                      backgroundColor: "#F8FAFC",
+                      backgroundColor: "#f9f9f7",
                       borderRadius: 12,
                       padding: 12,
                     }}
                   >
-                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#64748B" }}>
+                    <Text style={{ fontSize: 11.5, fontWeight: "500", color: "#404945" }}>
                       Experience
                     </Text>
                     <Text
                       style={{
                         fontSize: 14,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                         marginTop: 2,
                       }}
                     >
@@ -848,7 +848,7 @@ export default function WorkerProfileScreen() {
               backgroundColor: "#FFFFFF",
               borderRadius: 20,
               overflow: "hidden",
-              shadowColor: "#0F172A",
+              shadowColor: "#002018",
               shadowOffset: { width: 0, height: 12 },
               shadowOpacity: 0.2,
               shadowRadius: 24,
@@ -864,16 +864,16 @@ export default function WorkerProfileScreen() {
                 paddingHorizontal: 18,
                 paddingVertical: 14,
                 borderBottomWidth: 1,
-                borderBottomColor: "#F1F5F9",
+                borderBottomColor: "#f4f4f2",
               }}
             >
               <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-                <Star size={17} color="#F59E0B" fill="#F59E0B" />
+                <Star size={17} color="#fcaa33" fill="#fcaa33" />
                 <Text
                   style={{
                     fontSize: 15,
                     fontWeight: "800",
-                    color: "#123B5D",
+                    color: "#002018",
                   }}
                 >
                   Customer Reviews
@@ -884,7 +884,7 @@ export default function WorkerProfileScreen() {
                 hitSlop={8}
                 style={{ padding: 4 }}
               >
-                <X size={18} color="#64748B" />
+                <X size={18} color="#404945" />
               </Pressable>
             </View>
 
@@ -949,7 +949,7 @@ export default function WorkerProfileScreen() {
                       style={{
                         borderRadius: 16,
                         borderWidth: 1,
-                        borderColor: "#E2E8F0",
+                        borderColor: "#c0c8c4",
                         backgroundColor: "#FFFFFF",
                         padding: 18,
                         gap: 16,
@@ -963,17 +963,17 @@ export default function WorkerProfileScreen() {
                               fontWeight: "700",
                               textTransform: "uppercase",
                               letterSpacing: 0.8,
-                              color: "#64748B",
+                              color: "#404945",
                             }}
                           >
                             Rating Breakdown
                           </Text>
                           <View style={{ flexDirection: "row", gap: 3, paddingVertical: 4 }}>
                             {[1, 2, 3, 4, 5].map((i) => (
-                              <Star key={i} size={16} color="#CBD5E1" />
+                              <Star key={i} size={16} color="#c0c8c4" />
                             ))}
                           </View>
-                          <Text style={{ fontSize: 12, color: "#94A3B8" }}>
+                          <Text style={{ fontSize: 12, color: "#707975" }}>
                             0 Total Reviews
                           </Text>
                         </View>
@@ -985,7 +985,7 @@ export default function WorkerProfileScreen() {
                               style={{
                                 fontSize: 44,
                                 fontWeight: "800",
-                                color: "#123B5D",
+                                color: "#002018",
                                 lineHeight: 48,
                               }}
                             >
@@ -996,15 +996,15 @@ export default function WorkerProfileScreen() {
                                 <Star
                                   key={i}
                                   size={16}
-                                  color="#F59E0B"
-                                  fill={i <= Math.round(avgNum) ? "#F59E0B" : "transparent"}
+                                  color="#fcaa33"
+                                  fill={i <= Math.round(avgNum) ? "#fcaa33" : "transparent"}
                                 />
                               ))}
                             </View>
                             <Text
                               style={{
                                 fontSize: 12.5,
-                                color: "#64748B",
+                                color: "#404945",
                                 marginTop: 2,
                               }}
                             >
@@ -1018,7 +1018,7 @@ export default function WorkerProfileScreen() {
                               style={{
                                 fontSize: 13.5,
                                 fontWeight: "600",
-                                color: "#123B5D",
+                                color: "#002018",
                                 marginBottom: 2,
                               }}
                             >
@@ -1042,7 +1042,7 @@ export default function WorkerProfileScreen() {
                                       textAlign: "right",
                                       fontSize: 12,
                                       fontWeight: "600",
-                                      color: "#64748B",
+                                      color: "#404945",
                                     }}
                                   >
                                     {star}
@@ -1062,7 +1062,7 @@ export default function WorkerProfileScreen() {
                                           height: "100%",
                                           width: `${pct}%`,
                                           borderRadius: 999,
-                                          backgroundColor: "#F59E0B",
+                                          backgroundColor: "#fcaa33",
                                         }}
                                       />
                                     ) : null}
@@ -1071,7 +1071,7 @@ export default function WorkerProfileScreen() {
                                     style={{
                                       width: 18,
                                       fontSize: 12,
-                                      color: "#64748B",
+                                      color: "#404945",
                                     }}
                                   >
                                     {count}
@@ -1091,7 +1091,7 @@ export default function WorkerProfileScreen() {
                           paddingVertical: 20,
                           textAlign: "center",
                           fontSize: 12,
-                          color: "#94A3B8",
+                          color: "#707975",
                         }}
                       >
                         No customer reviews yet.
@@ -1121,7 +1121,7 @@ export default function WorkerProfileScreen() {
                               style={{
                                 borderRadius: 16,
                                 borderWidth: 1,
-                                borderColor: "#E2E8F0",
+                                borderColor: "#c0c8c4",
                                 backgroundColor: "#FFFFFF",
                                 padding: 14,
                                 gap: 10,
@@ -1158,7 +1158,7 @@ export default function WorkerProfileScreen() {
                                       style={{
                                         fontSize: 12,
                                         fontWeight: "700",
-                                        color: "#0F8B8D",
+                                        color: "#00372c",
                                       }}
                                     >
                                       {initials}
@@ -1170,7 +1170,7 @@ export default function WorkerProfileScreen() {
                                       style={{
                                         fontSize: 13.5,
                                         fontWeight: "700",
-                                        color: "#123B5D",
+                                        color: "#002018",
                                       }}
                                     >
                                       {displayName}
@@ -1179,7 +1179,7 @@ export default function WorkerProfileScreen() {
                                       numberOfLines={1}
                                       style={{
                                         fontSize: 11.5,
-                                        color: "#64748B",
+                                        color: "#404945",
                                         marginTop: 1,
                                       }}
                                     >
@@ -1196,17 +1196,17 @@ export default function WorkerProfileScreen() {
                                       <Star
                                         key={i}
                                         size={13}
-                                        color="#F59E0B"
+                                        color="#fcaa33"
                                         fill={
                                           i <= Math.round(rev.rating || 0)
-                                            ? "#F59E0B"
+                                            ? "#fcaa33"
                                             : "transparent"
                                         }
                                       />
                                     ))}
                                   </View>
                                   {dateStr ? (
-                                    <Text style={{ fontSize: 11.5, color: "#64748B" }}>
+                                    <Text style={{ fontSize: 11.5, color: "#404945" }}>
                                       {dateStr}
                                     </Text>
                                   ) : null}
@@ -1241,7 +1241,7 @@ export default function WorkerProfileScreen() {
                                         style={{
                                           fontSize: 11,
                                           fontWeight: "600",
-                                          color: "#0F766E",
+                                          color: "#00372c",
                                         }}
                                       >
                                         ✓ {tag}
@@ -1257,7 +1257,7 @@ export default function WorkerProfileScreen() {
                                   style={{
                                     fontSize: 13,
                                     lineHeight: 19,
-                                    color: "#334155",
+                                    color: "#404945",
                                   }}
                                 >
                                   {rev.comment}
@@ -1267,7 +1267,7 @@ export default function WorkerProfileScreen() {
                                   style={{
                                     fontSize: 12.5,
                                     fontStyle: "italic",
-                                    color: "#94A3B8",
+                                    color: "#707975",
                                   }}
                                 >
                                   No review comment provided

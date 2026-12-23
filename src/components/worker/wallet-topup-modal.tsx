@@ -5,6 +5,7 @@ import { Modal, Pressable, Text, View } from "react-native";
 import { Button } from "@/components/ui/button";
 import { WORKERFIX_CONFIG } from "@/lib/config";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 export function WalletTopUpModal({
   visible,
@@ -27,13 +28,13 @@ export function WalletTopUpModal({
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View className="flex-1 items-center justify-center bg-slate-900/60 p-5">
-        <View className="w-full max-w-md rounded-3xl bg-white p-5 gap-4">
+        <View style={Shadows.modalSheet} className="w-full max-w-md rounded-3xl bg-white p-5 gap-4">
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-2">
               <View className="h-9 w-9 items-center justify-center rounded-xl bg-amber-100">
-                <Wallet size={18} color="#D97706" />
+                <Wallet size={18} color="#855400" />
               </View>
-              <Text className="text-base font-extrabold text-[#123B5D]">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Top Up Worker Wallet
               </Text>
             </View>
@@ -41,12 +42,12 @@ export function WalletTopUpModal({
               onPress={onClose}
               className="h-8 w-8 items-center justify-center rounded-full bg-slate-100"
             >
-              <X size={16} color="#475569" />
+              <X size={16} color="#404945" />
             </Pressable>
           </View>
 
           <View className="flex-row items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3">
-            <AlertCircle size={18} color="#D97706" />
+            <AlertCircle size={18} color="#855400" />
             <Text className="flex-1 text-xs leading-4 text-amber-900">
               Current balance is{" "}
               <Text className="font-extrabold">{formatRs(balance)}</Text>. A
@@ -55,11 +56,11 @@ export function WalletTopUpModal({
             </Text>
           </View>
 
-          <View className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 gap-1">
+          <View style={Shadows.innerCard} className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 gap-1">
             <Text className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
               {WORKERFIX_CONFIG.platformAccountLabel}
             </Text>
-            <Text className="text-xs font-semibold text-[#123B5D]">
+            <Text className="text-xs font-semibold text-[#002018]">
               WhatsApp Support: {WORKERFIX_CONFIG.whatsappNumber}
             </Text>
             <Text className="text-xs text-slate-500">

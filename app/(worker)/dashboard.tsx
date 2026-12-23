@@ -49,6 +49,7 @@ import {
 import { formatRs } from "@/lib/money";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 const FALLBACK_COORDS = { lat: 33.98, lng: 71.43 };
 
@@ -225,7 +226,7 @@ function RadarSearchView({ isOnline }: { isOnline: boolean }) {
                 <Path
                   key={idx}
                   d={slice.d}
-                  fill="#0F8B8D"
+                  fill="#00372c"
                   fillOpacity={slice.opacity}
                 />
               ))}
@@ -269,7 +270,7 @@ function RadarSearchView({ isOnline }: { isOnline: boolean }) {
                       width: 10,
                       height: 10,
                       borderRadius: 999,
-                      backgroundColor: "#0F766E",
+                      backgroundColor: "#00372c",
                       borderWidth: 2,
                       borderColor: "#FFFFFF",
                     }}
@@ -310,7 +311,7 @@ function RadarSearchView({ isOnline }: { isOnline: boolean }) {
                 width: 46,
                 height: 46,
                 borderRadius: 999,
-                backgroundColor: "#0F8B8D",
+                backgroundColor: "#00372c",
                 alignItems: "center",
                 justifyContent: "center",
               }}
@@ -328,7 +329,7 @@ function RadarSearchView({ isOnline }: { isOnline: boolean }) {
           marginTop: 28,
           fontSize: 20,
           fontWeight: "800",
-          color: "#123B5D",
+          color: "#002018",
           letterSpacing: -0.3,
         }}
       >
@@ -520,7 +521,7 @@ export default function WorkerDashboardScreen() {
           backgroundColor: "#FFFFFF",
           padding: 14,
           borderBottomWidth: 1.5,
-          borderBottomColor: "#E2E8F0",
+          borderBottomColor: "#c0c8c4",
         }}
       >
         {/* LEFT SIDE — Customer Profile */}
@@ -531,7 +532,7 @@ export default function WorkerDashboardScreen() {
             paddingRight: 10,
             borderRightWidth: matchedSkill || workerSkills.length === 0 ? 2 : 1,
             borderRightColor:
-              matchedSkill || workerSkills.length === 0 ? "#0F8B8D" : "#F1F5F9",
+              matchedSkill || workerSkills.length === 0 ? "#00372c" : "#f4f4f2",
           }}
         >
           <View
@@ -559,7 +560,7 @@ export default function WorkerDashboardScreen() {
                 style={{
                   fontSize: 15,
                   fontWeight: "900",
-                  color: "#123B5D",
+                  color: "#002018",
                 }}
               >
                 {custName.trim().charAt(0).toUpperCase() || "C"}
@@ -571,7 +572,7 @@ export default function WorkerDashboardScreen() {
             style={{
               fontSize: 12.5,
               fontWeight: "800",
-              color: "#123B5D",
+              color: "#002018",
               textAlign: "center",
             }}
             numberOfLines={1}
@@ -587,8 +588,8 @@ export default function WorkerDashboardScreen() {
               gap: 3,
             }}
           >
-            <Star size={11} color="#F59E0B" fill="#F59E0B" />
-            <Text style={{ fontSize: 11, fontWeight: "800", color: "#F59E0B" }}>
+            <Star size={11} color="#fcaa33" fill="#fcaa33" />
+            <Text style={{ fontSize: 11, fontWeight: "800", color: "#fcaa33" }}>
               {(item.customer?.rating ?? 5).toFixed(1)}
             </Text>
           </View>
@@ -598,7 +599,7 @@ export default function WorkerDashboardScreen() {
               marginTop: 2,
               fontSize: 9.5,
               fontWeight: "700",
-              color: "#64748B",
+              color: "#404945",
             }}
             numberOfLines={1}
           >
@@ -610,7 +611,7 @@ export default function WorkerDashboardScreen() {
               marginTop: 2,
               fontSize: 9.5,
               fontWeight: "500",
-              color: "#94A3B8",
+              color: "#707975",
             }}
           >
             {formatRelativeTime(item.createdAt)}
@@ -632,8 +633,8 @@ export default function WorkerDashboardScreen() {
                 paddingVertical: 3,
               }}
             >
-              <MapPin size={12} color="#0F8B8D" />
-              <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#0F8B8D" }}>
+              <MapPin size={12} color="#00372c" />
+              <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#00372c" }}>
                 {typeof item.distanceKm === "number"
                   ? `${item.distanceKm.toFixed(1)} km`
                   : "Nearby"}
@@ -645,7 +646,7 @@ export default function WorkerDashboardScreen() {
                 flex: 1,
                 fontSize: 14.5,
                 fontWeight: "800",
-                color: "#123B5D",
+                color: "#002018",
               }}
               numberOfLines={1}
             >
@@ -669,8 +670,8 @@ export default function WorkerDashboardScreen() {
                   paddingVertical: 2,
                 }}
               >
-                <Zap size={11} color="#D97706" fill="#D97706" />
-                <Text style={{ fontSize: 10.5, fontWeight: "800", color: "#B45309" }}>
+                <Zap size={11} color="#855400" fill="#855400" />
+                <Text style={{ fontSize: 10.5, fontWeight: "800", color: "#6b4200" }}>
                   Immediate
                 </Text>
               </View>
@@ -682,13 +683,13 @@ export default function WorkerDashboardScreen() {
                 alignItems: "center",
                 gap: 4,
                 borderRadius: 999,
-                backgroundColor: "#F1F5F9",
+                backgroundColor: "#f4f4f2",
                 paddingHorizontal: 8,
                 paddingVertical: 3,
               }}
             >
-              <Wrench size={11} color="#0F8B8D" />
-              <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#123B5D" }}>
+              <Wrench size={11} color="#00372c" />
+              <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#002018" }}>
                 {item.category?.name || "Service"}
               </Text>
             </View>
@@ -699,7 +700,7 @@ export default function WorkerDashboardScreen() {
             style={{
               fontSize: 13.5,
               fontWeight: "700",
-              color: "#123B5D",
+              color: "#002018",
               lineHeight: 18,
             }}
             numberOfLines={2}
@@ -723,8 +724,8 @@ export default function WorkerDashboardScreen() {
                 paddingVertical: 3,
               }}
             >
-              <Volume2 size={11} color="#0F8B8D" />
-              <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#0F8B8D" }}>
+              <Volume2 size={11} color="#00372c" />
+              <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#00372c" }}>
                 Voice Note Attached
               </Text>
             </View>
@@ -737,7 +738,7 @@ export default function WorkerDashboardScreen() {
                 marginTop: 4,
                 paddingTop: 6,
                 borderTopWidth: 1,
-                borderTopColor: "#F1F5F9",
+                borderTopColor: "#f4f4f2",
                 flexDirection: "row",
                 gap: 6,
               }}
@@ -751,7 +752,7 @@ export default function WorkerDashboardScreen() {
                     height: 42,
                     borderRadius: 8,
                     borderWidth: 1,
-                    borderColor: "#F1F5F9",
+                    borderColor: "#f4f4f2",
                   }}
                   resizeMode="cover"
                 />
@@ -772,7 +773,7 @@ export default function WorkerDashboardScreen() {
           hitSlop={8}
           className="p-2 rounded-xl"
         >
-          <Menu size={20} color="#334155" />
+          <Menu size={20} color="#404945" />
         </Pressable>
 
         {/* Center: Offline (left) | Online (right) Segmented Pill */}
@@ -783,7 +784,7 @@ export default function WorkerDashboardScreen() {
             width: 148,
             alignItems: "center",
             borderRadius: 999,
-            backgroundColor: "#E2E8F0",
+            backgroundColor: "#c0c8c4",
             overflow: "hidden",
           }}
         >
@@ -795,14 +796,14 @@ export default function WorkerDashboardScreen() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 999,
-              backgroundColor: !isOnline ? "#EF4444" : "transparent",
+              backgroundColor: !isOnline ? "#ba1a1a" : "transparent",
             }}
           >
             <Text
               style={{
                 fontSize: 12,
                 fontWeight: "800",
-                color: !isOnline ? "#FFFFFF" : "#64748B",
+                color: !isOnline ? "#FFFFFF" : "#404945",
               }}
             >
               Offline
@@ -816,14 +817,14 @@ export default function WorkerDashboardScreen() {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 999,
-              backgroundColor: isOnline ? "#16A34A" : "transparent",
+              backgroundColor: isOnline ? "#2a6959" : "transparent",
             }}
           >
             <Text
               style={{
                 fontSize: 12,
                 fontWeight: "800",
-                color: isOnline ? "#FFFFFF" : "#64748B",
+                color: isOnline ? "#FFFFFF" : "#404945",
               }}
             >
               Online
@@ -837,7 +838,7 @@ export default function WorkerDashboardScreen() {
           className="p-2 rounded-xl"
           style={settingsOpen ? { transform: [{ rotate: "45deg" }] } : undefined}
         >
-          <Settings size={20} color={settingsOpen ? "#0F8B8D" : "#334155"} />
+          <Settings size={20} color={settingsOpen ? "#00372c" : "#404945"} />
         </Pressable>
       </View>
 
@@ -847,7 +848,7 @@ export default function WorkerDashboardScreen() {
           className="mx-4 mt-3 flex-row items-center justify-between rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5"
         >
           <View className="flex-row items-center gap-2 flex-1">
-            <AlertTriangle size={16} color="#DC2626" />
+            <AlertTriangle size={16} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-semibold text-rose-800">
               Wallet balance ({formatRs(walletBalance)}) is negative. Tap to top up.
             </Text>
@@ -864,8 +865,8 @@ export default function WorkerDashboardScreen() {
             onPress={() => setHiddenJobIds([])}
             className="flex-row items-center gap-1"
           >
-            <RotateCcw size={12} color="#0F8B8D" />
-            <Text className="text-xs font-bold text-[#0F8B8D]">Reset & show all</Text>
+            <RotateCcw size={12} color="#00372c" />
+            <Text className="text-xs font-bold text-[#00372c]">Reset & show all</Text>
           </Pressable>
         </View>
       ) : null}
@@ -882,7 +883,7 @@ export default function WorkerDashboardScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={() => void refetch()}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
           ListEmptyComponent={<RadarSearchView isOnline={isOnline} />}
@@ -897,7 +898,7 @@ export default function WorkerDashboardScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={() => void refetch()}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
         />
@@ -905,8 +906,11 @@ export default function WorkerDashboardScreen() {
 
       {toastMsg ? (
         <View className="absolute bottom-6 left-6 right-6 items-center">
-          <View className="flex-row items-center gap-2 rounded-full bg-[#123B5D] px-4 py-2.5 shadow-lg">
-            <Clock size={14} color="#F59E0B" />
+          <View
+            className="flex-row items-center gap-2 rounded-full bg-[#002018] px-4 py-2.5"
+            style={Shadows.floatingCta}
+          >
+            <Clock size={14} color="#fcaa33" />
             <Text className="text-xs font-bold text-white">{toastMsg}</Text>
           </View>
         </View>

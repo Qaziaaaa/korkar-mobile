@@ -73,6 +73,7 @@ import {
   saveActiveAsapJob,
   savePostJobDraft,
 } from "@/lib/post-job-draft";
+import { Shadows } from "@/theme/colors";
 import { unwrapRows } from "@/lib/unwrap-rows";
 
 type WizardStep = 1 | 2 | 3 | 4;
@@ -142,16 +143,16 @@ function getCategoryMeta(name: string) {
     return {
       subtitle: "Wiring, DB & Short Circuits",
       Icon: PlugZap,
-      iconColor: "#D97706",
-      iconBg: "#FFFBEB",
+      iconColor: "#855400",
+      iconBg: "#ffddb7",
     };
   }
   if (n.includes("ac") || n.includes("refriger")) {
     return {
       subtitle: "Inverter Gas & Servicing",
       Icon: Snowflake,
-      iconColor: "#0F8B8D",
-      iconBg: "#F0FDFA",
+      iconColor: "#00372c",
+      iconBg: "#bbeddc",
     };
   }
   if (n.includes("carpent")) {
@@ -175,7 +176,7 @@ function getCategoryMeta(name: string) {
       subtitle: "Deep Cleaning & Sofas",
       Icon: Sparkles,
       iconColor: "#059669",
-      iconBg: "#ECFDF5",
+      iconBg: "#bbeddc",
     };
   }
   if (n.includes("solar") || n.includes("ups")) {
@@ -206,15 +207,15 @@ function getCategoryMeta(name: string) {
     return {
       subtitle: "Steel Gates, Grills & Fabrication",
       Icon: Flame,
-      iconColor: "#DC2626",
-      iconBg: "#FEF2F2",
+      iconColor: "#ba1a1a",
+      iconBg: "#ffdad6",
     };
   }
   if (n.includes("garden") || n.includes("mali")) {
     return {
       subtitle: "Lawn Care, Pruning & Landscaping",
       Icon: Sprout,
-      iconColor: "#16A34A",
+      iconColor: "#2a6959",
       iconBg: "#F0FDF4",
     };
   }
@@ -238,15 +239,15 @@ function getCategoryMeta(name: string) {
     return {
       subtitle: "Drilling, Hangings & Small Repairs",
       Icon: Wrench,
-      iconColor: "#0D9488",
-      iconBg: "#F0FDFA",
+      iconColor: "#38675a",
+      iconBg: "#bbeddc",
     };
   }
   return {
     subtitle: `${name || "Home"} Services & Repair`,
     Icon: Briefcase,
-    iconColor: "#0F8B8D",
-    iconBg: "#F0FDFA",
+    iconColor: "#00372c",
+    iconBg: "#bbeddc",
   };
 }
 
@@ -783,14 +784,14 @@ export default function PostJobWizardScreen() {
             style={{ width: 28, height: 28, borderRadius: 7 }}
             resizeMode="cover"
           />
-          <Text className="text-base font-extrabold text-[#123B5D]">Korkar</Text>
+          <Text className="text-base font-extrabold text-[#002018]">Korkar</Text>
         </Pressable>
         <Pressable
           onPress={() => router.back()}
           className="flex-row items-center gap-1 px-2.5 py-1.5 rounded-lg"
         >
           <Text className="text-xs font-semibold text-slate-500">Save & Exit</Text>
-          <X size={16} color="#64748B" />
+          <X size={16} color="#404945" />
         </Pressable>
       </View>
 
@@ -812,7 +813,7 @@ export default function PostJobWizardScreen() {
                   }}
                   className={`flex-row items-center justify-center gap-1.5 py-1.5 rounded-xl ${
                     isActive
-                      ? "bg-[#0F8B8D] px-3.5"
+                      ? "bg-[#00372c] px-3.5"
                       : "bg-transparent px-2"
                   } ${isUpcoming ? "opacity-60" : ""}`}
                 >
@@ -821,7 +822,7 @@ export default function PostJobWizardScreen() {
                       isActive
                         ? "bg-white"
                         : isCompleted
-                        ? "bg-[#0F8B8D]"
+                        ? "bg-[#00372c]"
                         : "bg-slate-200"
                     }`}
                   >
@@ -830,7 +831,7 @@ export default function PostJobWizardScreen() {
                     ) : (
                       <Text
                         className={`text-[11px] font-bold ${
-                          isActive ? "text-[#0F8B8D]" : "text-slate-600"
+                          isActive ? "text-[#00372c]" : "text-slate-600"
                         }`}
                       >
                         {s.step}
@@ -844,7 +845,7 @@ export default function PostJobWizardScreen() {
                   ) : null}
                 </Pressable>
                 {idx < STEPS.length - 1 ? (
-                  <ChevronRight size={13} color="#CBD5E1" />
+                  <ChevronRight size={13} color="#c0c8c4" />
                 ) : null}
               </React.Fragment>
             );
@@ -853,7 +854,7 @@ export default function PostJobWizardScreen() {
 
         <View className="w-full h-1 bg-slate-100 rounded-full mt-2 overflow-hidden">
           <View
-            className="h-full bg-[#0F8B8D] rounded-full"
+            className="h-full bg-[#00372c] rounded-full"
             style={{ width: `${progressPercent}%` }}
           />
         </View>
@@ -877,7 +878,7 @@ export default function PostJobWizardScreen() {
             <View className="gap-4">
               {/* Header */}
               <View className="items-center">
-                <Text className="text-2xl font-extrabold text-[#123B5D] text-center tracking-tight">
+                <Text className="text-2xl font-extrabold text-[#002018] text-center tracking-tight">
                   What service do you need today?
                 </Text>
                 <Text className="text-xs text-slate-600 font-medium text-center mt-1 px-2">
@@ -887,12 +888,15 @@ export default function PostJobWizardScreen() {
 
               {/* Search Input */}
               <View className="gap-2.5">
-                <View className="flex-row items-center bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
-                  <Search size={16} color="#94A3B8" />
+                <View
+                  style={Shadows.subtleCard}
+                  className="flex-row items-center bg-white border border-slate-200 rounded-xl px-3.5 py-2.5"
+                >
+                  <Search size={16} color="#707975" />
                   <TextInput
-                    className="flex-1 ml-2.5 text-xs font-medium text-[#123B5D]"
+                    className="flex-1 ml-2.5 text-xs font-medium text-[#002018]"
                     placeholder="Search service, e.g. AC repair, plumber..."
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor="#707975"
                     value={serviceSearch}
                     onChangeText={setServiceSearch}
                   />
@@ -910,7 +914,7 @@ export default function PostJobWizardScreen() {
                   contentContainerStyle={{ gap: 6, alignItems: "center" }}
                 >
                   <View className="flex-row items-center gap-1 pr-1">
-                    <Sparkles size={12} color="#F59E0B" />
+                    <Sparkles size={12} color="#fcaa33" />
                     <Text className="text-[11px] font-bold text-slate-600">
                       Popular:
                     </Text>
@@ -932,7 +936,7 @@ export default function PostJobWizardScreen() {
               {/* Category List */}
               {categoriesLoading ? (
                 <View className="py-10 items-center">
-                  <ActivityIndicator size="small" color="#0F8B8D" />
+                  <ActivityIndicator size="small" color="#00372c" />
                 </View>
               ) : filteredCategories.length === 0 ? (
                 <View className="py-8 items-center">
@@ -956,23 +960,23 @@ export default function PostJobWizardScreen() {
                         }}
                         className={`p-3.5 rounded-xl border flex-row items-center justify-between gap-3 ${
                           isSelected
-                            ? "bg-[#0F8B8D]/10 border-[#0F8B8D]"
+                            ? "bg-[#00372c]/10 border-[#00372c]"
                             : "bg-white border-slate-200"
                         }`}
                       >
                         <View className="flex-row items-center gap-3 flex-1">
                           <View
                             className={`h-10 w-10 rounded-xl items-center justify-center ${
-                              isSelected ? "bg-[#0F8B8D]" : "bg-slate-100"
+                              isSelected ? "bg-[#00372c]" : "bg-slate-100"
                             }`}
                           >
                             <Icon
                               size={20}
-                              color={isSelected ? "#FFFFFF" : "#334155"}
+                              color={isSelected ? "#FFFFFF" : "#404945"}
                             />
                           </View>
                           <View className="flex-1">
-                            <Text className="text-sm font-extrabold text-[#123B5D]">
+                            <Text className="text-sm font-extrabold text-[#002018]">
                               {cat.name}
                             </Text>
                             <Text
@@ -987,7 +991,7 @@ export default function PostJobWizardScreen() {
                         <View
                           className={`h-5 w-5 rounded-full items-center justify-center border ${
                             isSelected
-                              ? "bg-[#0F8B8D] border-[#0F8B8D]"
+                              ? "bg-[#00372c] border-[#00372c]"
                               : "bg-white border-slate-300"
                           }`}
                         >
@@ -1007,15 +1011,18 @@ export default function PostJobWizardScreen() {
           {currentStep === 2 ? (
             <View className="gap-4">
               {/* Card 1: Service + Common Issues + Title + Description */}
-              <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-4 shadow-sm">
+              <View
+                style={Shadows.subtleCard}
+                className="bg-white rounded-2xl border border-slate-200 p-4 gap-4"
+              >
                 {/* Selected Service Banner */}
                 <View className="flex-row items-center justify-between bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200/80">
                   <View className="flex-row items-center gap-2.5 flex-1">
-                    <View className="h-9 w-9 rounded-lg bg-[#0F8B8D]/10 items-center justify-center">
-                      <SelectedCatIcon size={18} color="#0F8B8D" />
+                    <View className="h-9 w-9 rounded-lg bg-[#00372c]/10 items-center justify-center">
+                      <SelectedCatIcon size={18} color="#00372c" />
                     </View>
                     <Text
-                      className="text-sm font-bold text-[#123B5D] flex-1"
+                      className="text-sm font-bold text-[#002018] flex-1"
                       numberOfLines={1}
                     >
                       {selectedCategoryDisplay}
@@ -1025,8 +1032,8 @@ export default function PostJobWizardScreen() {
                     onPress={() => goToStep(1)}
                     className="flex-row items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200"
                   >
-                    <Edit2 size={12} color="#0F8B8D" />
-                    <Text className="text-xs font-bold text-[#0F8B8D]">
+                    <Edit2 size={12} color="#00372c" />
+                    <Text className="text-xs font-bold text-[#00372c]">
                       Change Service
                     </Text>
                   </Pressable>
@@ -1035,8 +1042,8 @@ export default function PostJobWizardScreen() {
                 {/* Common Issues */}
                 <View className="gap-2">
                   <View className="flex-row items-center gap-1.5">
-                    <Sparkles size={14} color="#0F8B8D" />
-                    <Text className="text-xs font-bold text-[#123B5D]">
+                    <Sparkles size={14} color="#00372c" />
+                    <Text className="text-xs font-bold text-[#002018]">
                       Common Issues (Select to fill title)
                     </Text>
                   </View>
@@ -1056,7 +1063,7 @@ export default function PostJobWizardScreen() {
                           }}
                           className={`flex-row items-center gap-1 px-3 py-1.5 rounded-xl border ${
                             active
-                              ? "bg-[#0F8B8D] border-[#0F8B8D]"
+                              ? "bg-[#00372c] border-[#00372c]"
                               : "bg-slate-50 border-slate-200"
                           }`}
                         >
@@ -1076,13 +1083,13 @@ export default function PostJobWizardScreen() {
 
                 {/* Job Title */}
                 <View className="gap-1.5">
-                  <Text className="text-xs font-bold text-[#123B5D]">
+                  <Text className="text-xs font-bold text-[#002018]">
                     Job Title <Text className="text-red-500">*</Text>
                   </Text>
                   <TextInput
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#123B5D]"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#002018]"
                     placeholder="e.g. AC not cooling or leaking pipe"
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor="#707975"
                     value={title}
                     onChangeText={(t) => {
                       setTitle(t);
@@ -1094,7 +1101,7 @@ export default function PostJobWizardScreen() {
                 {/* Detailed Description */}
                 <View className="gap-1.5">
                   <View className="flex-row items-center justify-between">
-                    <Text className="text-xs font-bold text-[#123B5D]">
+                    <Text className="text-xs font-bold text-[#002018]">
                       Detailed Description{" "}
                       {!voiceUri ? (
                         <Text className="text-red-500">* </Text>
@@ -1104,7 +1111,7 @@ export default function PostJobWizardScreen() {
                           (Required)
                         </Text>
                       ) : (
-                        <Text className="text-[11px] font-medium text-[#0F8B8D]">
+                        <Text className="text-[11px] font-medium text-[#00372c]">
                           (Optional — Voice note recorded)
                         </Text>
                       )}
@@ -1114,9 +1121,9 @@ export default function PostJobWizardScreen() {
                     </Text>
                   </View>
                   <TextInput
-                    className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#123B5D] min-h-[100px]"
+                    className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#002018] min-h-[100px]"
                     placeholder="Describe the issue, symptoms, or work required..."
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor="#707975"
                     multiline
                     maxLength={1000}
                     textAlignVertical="top"
@@ -1131,44 +1138,71 @@ export default function PostJobWizardScreen() {
                       Adding more details helps pros quote accurately
                     </Text>
                   ) : null}
-                  <Text className="text-[11px] font-medium text-slate-500">
+                  <Text className="text-[11px] font-medium text-[#404945]">
                     Mention any specific brand, model, or floor number
                   </Text>
+
+                  {/* ─── OR ─── */}
+                  <View className="flex-row items-center gap-3 my-1.5">
+                    <View className="flex-1 h-px bg-[#c0c8c4]/70" />
+                    <Text className="text-[11px] font-extrabold tracking-widest text-[#707975]">
+                      OR
+                    </Text>
+                    <View className="flex-1 h-px bg-[#c0c8c4]/70" />
+                  </View>
+
+                  {/* Voice Note inside same section */}
+                  <VoiceNoteRecorder
+                    voiceUri={voiceUri}
+                    durationSeconds={voiceDuration}
+                    onRecorded={(uri, dur) => {
+                      setVoiceUri(uri);
+                      setVoiceDuration(dur);
+                      setError(null);
+                    }}
+                    onClear={() => {
+                      setVoiceUri(undefined);
+                      setVoiceDuration(0);
+                    }}
+                  />
                 </View>
               </View>
 
-              {/* Card 2: Photos & Voice Note */}
-              <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5 shadow-sm">
+              {/* Card 2: Photos (Optional) */}
+              <View
+                style={Shadows.subtleCard}
+                className="bg-white rounded-2xl border border-[#c0c8c4]/60 p-4 gap-3.5"
+              >
                 <View>
-                  <Text className="text-sm font-bold text-[#123B5D]">
-                    Photos & Voice Note
+                  <Text className="text-sm font-bold text-[#002018]">
+                    Photos (Optional)
                   </Text>
-                  <Text className="text-xs font-medium text-slate-500 mt-0.5">
-                    Photos or a voice note help pros diagnose accurately
+                  <Text className="text-xs font-medium text-[#404945] mt-0.5">
+                    Photos help pros diagnose the issue accurately
                   </Text>
                 </View>
 
-                {/* Upload Photos Dropzone matching step-2-job-details.tsx */}
-                <View className="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 min-h-[128px] justify-center">
+                {/* Upload Photos Dropzone */}
+                <View className="rounded-2xl bg-[#f4f4f2] border border-[#c0c8c4]/60 p-3.5 min-h-[120px] justify-center">
                   {photos.length === 0 ? (
                     <Pressable
                       onPress={handlePickPhoto}
                       className="items-center justify-center py-2 gap-1.5"
                     >
-                      <View className="h-10 w-10 rounded-xl bg-white border border-slate-200 items-center justify-center">
-                        <Upload size={18} color="#0F8B8D" />
+                      <View className="h-10 w-10 rounded-xl bg-white border border-[#c0c8c4] items-center justify-center">
+                        <Upload size={18} color="#00372c" />
                       </View>
-                      <Text className="text-xs font-bold text-[#0F8B8D]">
+                      <Text className="text-xs font-bold text-[#00372c]">
                         Upload Photos
                       </Text>
-                      <Text className="text-[11px] font-medium text-slate-600">
+                      <Text className="text-[11px] font-medium text-[#404945]">
                         Optional · PNG, JPG up to 3 photos
                       </Text>
                     </Pressable>
                   ) : (
                     <View className="gap-2.5">
                       <View className="flex-row items-center justify-between">
-                        <Text className="text-xs font-bold text-slate-700">
+                        <Text className="text-xs font-bold text-[#1a1c1b]">
                           Photos (Optional - {photos.length}/3)
                         </Text>
                         {photos.length < 3 ? (
@@ -1176,8 +1210,8 @@ export default function PostJobWizardScreen() {
                             onPress={handlePickPhoto}
                             className="flex-row items-center gap-0.5"
                           >
-                            <Plus size={12} color="#0F8B8D" />
-                            <Text className="text-[11px] font-bold text-[#0F8B8D]">
+                            <Plus size={12} color="#00372c" />
+                            <Text className="text-[11px] font-bold text-[#00372c]">
                               Add more
                             </Text>
                           </Pressable>
@@ -1187,7 +1221,7 @@ export default function PostJobWizardScreen() {
                         {photos.map((uri, idx) => (
                           <View
                             key={uri}
-                            className="relative h-14 w-14 rounded-xl overflow-hidden border border-slate-200 bg-white"
+                            className="relative h-14 w-14 rounded-xl overflow-hidden border border-[#c0c8c4] bg-white"
                           >
                             <Image
                               source={{ uri }}
@@ -1208,47 +1242,6 @@ export default function PostJobWizardScreen() {
                     </View>
                   )}
                 </View>
-
-                {/* Voice Note Box matching step-2-job-details.tsx */}
-                <View className="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 gap-2">
-                  <View className="flex-row items-center justify-between">
-                    <Text className="text-xs font-extrabold text-[#123B5D]">
-                      Voice Note
-                    </Text>
-                    {voiceUri ? (
-                      <View className="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200">
-                        <Text className="text-[10.5px] font-bold text-emerald-700">
-                          ✓ Recorded
-                        </Text>
-                      </View>
-                    ) : description.trim().length > 0 ? (
-                      <View className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200">
-                        <Text className="text-[10.5px] font-bold text-slate-500">
-                          Optional (Text provided)
-                        </Text>
-                      </View>
-                    ) : (
-                      <View className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200">
-                        <Text className="text-[10.5px] font-bold text-amber-700">
-                          Voice or Text required *
-                        </Text>
-                      </View>
-                    )}
-                  </View>
-                  <VoiceNoteRecorder
-                    voiceUri={voiceUri}
-                    durationSeconds={voiceDuration}
-                    onRecorded={(uri, dur) => {
-                      setVoiceUri(uri);
-                      setVoiceDuration(dur);
-                      setError(null);
-                    }}
-                    onClear={() => {
-                      setVoiceUri(undefined);
-                      setVoiceDuration(0);
-                    }}
-                  />
-                </View>
               </View>
             </View>
           ) : null}
@@ -1259,7 +1252,7 @@ export default function PostJobWizardScreen() {
               {/* SECTION 1: WHERE SHOULD THE WORKER COME? */}
               <View className="gap-3">
                 <View>
-                  <Text className="text-base font-bold text-[#123B5D]">
+                  <Text className="text-base font-bold text-[#002018]">
                     Where should the worker come?
                   </Text>
                   <Text className="text-xs font-medium text-slate-500 mt-0.5">
@@ -1278,24 +1271,24 @@ export default function PostJobWizardScreen() {
                           onPress={() => handleSelectSavedAddress(addr)}
                           className={`p-3.5 rounded-2xl border flex-row items-center justify-between gap-3 ${
                             isSel
-                              ? "border-[#0F8B8D] bg-[#0F8B8D]/5"
+                              ? "border-[#00372c] bg-[#00372c]/5"
                               : "border-slate-200 bg-white"
                           }`}
                         >
                           <View className="flex-row items-center gap-3 flex-1">
                             <View
                               className={`h-9 w-9 rounded-xl items-center justify-center ${
-                                isSel ? "bg-[#0F8B8D]" : "bg-slate-100"
+                                isSel ? "bg-[#00372c]" : "bg-slate-100"
                               }`}
                             >
                               <Home
                                 size={16}
-                                color={isSel ? "#FFFFFF" : "#475569"}
+                                color={isSel ? "#FFFFFF" : "#404945"}
                               />
                             </View>
                             <View className="flex-1">
                               <View className="flex-row items-center gap-1.5">
-                                <Text className="text-xs font-bold text-[#123B5D]">
+                                <Text className="text-xs font-bold text-[#002018]">
                                   {addr.label || "Saved Address"}
                                 </Text>
                                 {addr.isDefault ? (
@@ -1317,8 +1310,8 @@ export default function PostJobWizardScreen() {
                           </View>
                           {isSel ? (
                             <View className="flex-row items-center gap-1">
-                              <Check size={14} color="#0F8B8D" strokeWidth={3} />
-                              <Text className="text-[11px] font-bold text-[#0F8B8D]">
+                              <Check size={14} color="#00372c" strokeWidth={3} />
+                              <Text className="text-[11px] font-bold text-[#00372c]">
                                 Selected
                               </Text>
                             </View>
@@ -1332,16 +1325,19 @@ export default function PostJobWizardScreen() {
                         setShowCustomLocation(true);
                         setSelectedAddressId(null);
                       }}
-                      className="p-3 rounded-2xl border border-dashed border-[#0F8B8D]/50 bg-white flex-row items-center justify-center gap-1.5"
+                      className="p-3 rounded-2xl border border-dashed border-[#00372c]/50 bg-white flex-row items-center justify-center gap-1.5"
                     >
-                      <Plus size={15} color="#0F8B8D" />
-                      <Text className="text-xs font-bold text-[#0F8B8D]">
+                      <Plus size={15} color="#00372c" />
+                      <Text className="text-xs font-bold text-[#00372c]">
                         Add / Select another address
                       </Text>
                     </Pressable>
                   </View>
                 ) : (
-                  <View className="gap-3 bg-white rounded-2xl border border-slate-200 p-4">
+                  <View
+                    style={Shadows.subtleCard}
+                    className="gap-3 bg-white rounded-2xl border border-slate-200 p-4"
+                  >
                     {savedAddresses.length > 0 ? (
                       <Pressable
                         onPress={() => {
@@ -1353,8 +1349,8 @@ export default function PostJobWizardScreen() {
                         }}
                         className="flex-row items-center gap-1 self-start"
                       >
-                        <ArrowLeft size={13} color="#0F8B8D" />
-                        <Text className="text-xs font-bold text-[#0F8B8D]">
+                        <ArrowLeft size={13} color="#00372c" />
+                        <Text className="text-xs font-bold text-[#00372c]">
                           Use a saved address
                         </Text>
                       </Pressable>
@@ -1383,10 +1379,10 @@ export default function PostJobWizardScreen() {
                     <Pressable
                       onPress={handleUseGps}
                       disabled={gpsLoading}
-                      className="flex-row items-center justify-center gap-1.5 py-2.5 rounded-xl bg-teal-50 border border-[#0F8B8D]/30"
+                      className="flex-row items-center justify-center gap-1.5 py-2.5 rounded-xl bg-teal-50 border border-[#00372c]/30"
                     >
-                      <MapPin size={14} color="#0F8B8D" />
-                      <Text className="text-xs font-bold text-[#0F8B8D]">
+                      <MapPin size={14} color="#00372c" />
+                      <Text className="text-xs font-bold text-[#00372c]">
                         {gpsLoading
                           ? "Detecting GPS..."
                           : "Use My Current GPS Location"}
@@ -1395,29 +1391,29 @@ export default function PostJobWizardScreen() {
 
                     {/* Area Dropdown Selector matching step-3-location-schedule.tsx */}
                     <View className="gap-1.5">
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <Text className="text-xs font-bold text-[#002018]">
                         Area / Sector <Text className="text-red-500">*</Text>
                       </Text>
                       <Pressable
                         onPress={() => setAreaModalOpen(true)}
                         className="flex-row items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3"
                       >
-                        <Text className="text-sm font-medium text-[#123B5D]">
+                        <Text className="text-sm font-medium text-[#002018]">
                           {area || "Select Area / Sector"}
                         </Text>
-                        <ChevronDown size={16} color="#64748B" />
+                        <ChevronDown size={16} color="#404945" />
                       </Pressable>
                     </View>
 
                     {/* Street / House No. */}
                     <View className="gap-1.5">
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <Text className="text-xs font-bold text-[#002018]">
                         Street / House No. <Text className="text-red-500">*</Text>
                       </Text>
                       <TextInput
-                        className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#123B5D]"
+                        className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#002018]"
                         placeholder="e.g. House 14, Street 3, Phase 2"
-                        placeholderTextColor="#94A3B8"
+                        placeholderTextColor="#707975"
                         value={address}
                         onChangeText={(t) => {
                           setAddress(t);
@@ -1428,13 +1424,13 @@ export default function PostJobWizardScreen() {
 
                     {/* Nearest Landmark */}
                     <View className="gap-1.5">
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <Text className="text-xs font-bold text-[#002018]">
                         Nearest Landmark (Optional)
                       </Text>
                       <TextInput
-                        className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#123B5D]"
+                        className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#002018]"
                         placeholder="e.g. Near Bilal Masjid"
-                        placeholderTextColor="#94A3B8"
+                        placeholderTextColor="#707975"
                         value={landmark}
                         onChangeText={setLandmark}
                       />
@@ -1448,7 +1444,7 @@ export default function PostJobWizardScreen() {
               {/* SECTION 2: WHEN DO YOU NEED THE SERVICE? */}
               <View className="gap-3">
                 <View>
-                  <Text className="text-base font-bold text-[#123B5D]">
+                  <Text className="text-base font-bold text-[#002018]">
                     When do you need the service?
                   </Text>
                   <Text className="text-xs font-medium text-slate-500 mt-0.5">
@@ -1465,7 +1461,7 @@ export default function PostJobWizardScreen() {
                     }}
                     className={`p-3.5 rounded-2xl border gap-2 ${
                       scheduleType === "asap"
-                        ? "border-[#0F8B8D] bg-[#0F8B8D]/5"
+                        ? "border-[#00372c] bg-[#00372c]/5"
                         : "border-slate-200 bg-white"
                     }`}
                   >
@@ -1474,26 +1470,26 @@ export default function PostJobWizardScreen() {
                         <View
                           className={`h-9 w-9 rounded-xl items-center justify-center ${
                             scheduleType === "asap"
-                              ? "bg-[#0F8B8D]"
+                              ? "bg-[#00372c]"
                               : "bg-amber-100"
                           }`}
                         >
                           <Zap
                             size={18}
-                            color={scheduleType === "asap" ? "#FFFFFF" : "#B45309"}
+                            color={scheduleType === "asap" ? "#FFFFFF" : "#6b4200"}
                           />
                         </View>
                         <View className="flex-1">
-                          <Text className="text-sm font-bold text-[#123B5D]">
+                          <Text className="text-sm font-bold text-[#002018]">
                             ⚡ As soon as possible
                           </Text>
-                          <Text className="text-xs font-semibold text-[#0F8B8D]">
+                          <Text className="text-xs font-semibold text-[#00372c]">
                             Estimated arrival: 30–60 minutes
                           </Text>
                         </View>
                       </View>
                       {scheduleType === "asap" ? (
-                        <CheckCircle2 size={18} color="#0F8B8D" />
+                        <CheckCircle2 size={18} color="#00372c" />
                       ) : null}
                     </View>
                     <Text className="text-xs font-medium text-slate-500">
@@ -1525,7 +1521,7 @@ export default function PostJobWizardScreen() {
                     }}
                     className={`p-3.5 rounded-2xl border gap-2 ${
                       scheduleType === "scheduled"
-                        ? "border-[#0F8B8D] bg-[#0F8B8D]/5"
+                        ? "border-[#00372c] bg-[#00372c]/5"
                         : "border-slate-200 bg-white"
                     }`}
                   >
@@ -1534,19 +1530,19 @@ export default function PostJobWizardScreen() {
                         <View
                           className={`h-9 w-9 rounded-xl items-center justify-center ${
                             scheduleType === "scheduled"
-                              ? "bg-[#0F8B8D]"
+                              ? "bg-[#00372c]"
                               : "bg-teal-100"
                           }`}
                         >
                           <Calendar
                             size={18}
                             color={
-                              scheduleType === "scheduled" ? "#FFFFFF" : "#0F8B8D"
+                              scheduleType === "scheduled" ? "#FFFFFF" : "#00372c"
                             }
                           />
                         </View>
                         <View className="flex-1">
-                          <Text className="text-sm font-bold text-[#123B5D]">
+                          <Text className="text-sm font-bold text-[#002018]">
                             📅 Schedule for later
                           </Text>
                           <Text className="text-xs font-medium text-slate-500">
@@ -1555,7 +1551,7 @@ export default function PostJobWizardScreen() {
                         </View>
                       </View>
                       {scheduleType === "scheduled" ? (
-                        <CheckCircle2 size={18} color="#0F8B8D" />
+                        <CheckCircle2 size={18} color="#00372c" />
                       ) : null}
                     </View>
                     <Text className="text-xs font-medium text-slate-500">
@@ -1569,7 +1565,7 @@ export default function PostJobWizardScreen() {
                   <View className="gap-4 pt-1">
                     {/* 5-Day Strip */}
                     <View className="gap-2">
-                      <Text className="text-xs font-bold text-[#123B5D] uppercase tracking-wider">
+                      <Text className="text-xs font-bold text-[#002018] uppercase tracking-wider">
                         Choose a day
                       </Text>
                       <View className="flex-row gap-1.5">
@@ -1581,7 +1577,7 @@ export default function PostJobWizardScreen() {
                               onPress={() => setPreferredDate(day.dateString)}
                               className={`flex-1 py-2.5 px-1 rounded-2xl border items-center justify-center ${
                                 isSel
-                                  ? "border-[#0F8B8D] bg-[#0F8B8D]"
+                                  ? "border-[#00372c] bg-[#00372c]"
                                   : "border-slate-200 bg-white"
                               }`}
                             >
@@ -1619,7 +1615,7 @@ export default function PostJobWizardScreen() {
 
                     {/* Arrival Time Windows (2x2 Grid) */}
                     <View className="gap-2">
-                      <Text className="text-xs font-bold text-[#123B5D] uppercase tracking-wider">
+                      <Text className="text-xs font-bold text-[#002018] uppercase tracking-wider">
                         Choose an arrival time
                       </Text>
                       <View className="flex-row flex-wrap gap-2">
@@ -1647,7 +1643,7 @@ export default function PostJobWizardScreen() {
                                 passed
                                   ? "border-slate-200 bg-slate-50 opacity-40"
                                   : isSel
-                                  ? "border-[#0F8B8D] bg-[#0F8B8D]/10"
+                                  ? "border-[#00372c] bg-[#00372c]/10"
                                   : "border-slate-200 bg-white"
                               }`}
                             >
@@ -1656,7 +1652,7 @@ export default function PostJobWizardScreen() {
                                   passed
                                     ? "text-slate-400"
                                     : isSel
-                                    ? "text-[#0F8B8D]"
+                                    ? "text-[#00372c]"
                                     : "text-slate-700"
                                 }`}
                               >
@@ -1674,7 +1670,7 @@ export default function PostJobWizardScreen() {
 
                       {isSpecificSelected ? (
                         <View className="p-3 bg-slate-50 rounded-2xl border border-slate-200 gap-2">
-                          <Text className="text-xs font-bold text-[#123B5D]">
+                          <Text className="text-xs font-bold text-[#002018]">
                             Select exact arrival time:
                           </Text>
                           <ScrollView
@@ -1710,13 +1706,13 @@ export default function PostJobWizardScreen() {
                                     past
                                       ? "bg-slate-100 border-slate-200 opacity-40"
                                       : active
-                                      ? "bg-[#0F8B8D] border-[#0F8B8D]"
+                                      ? "bg-[#00372c] border-[#00372c]"
                                       : "bg-white border-slate-200"
                                   }`}
                                 >
                                   <Text
                                     className={`text-xs font-bold ${
-                                      active ? "text-white" : "text-[#123B5D]"
+                                      active ? "text-white" : "text-[#002018]"
                                     }`}
                                   >
                                     {t}
@@ -1735,16 +1731,16 @@ export default function PostJobWizardScreen() {
                 {address.trim() ? (
                   <View className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 gap-1.5">
                     <View className="flex-row items-center gap-2">
-                      <MapPin size={14} color="#0F8B8D" />
+                      <MapPin size={14} color="#00372c" />
                       <Text
-                        className="text-xs font-bold text-[#123B5D] flex-1"
+                        className="text-xs font-bold text-[#002018] flex-1"
                         numberOfLines={1}
                       >
                         Location: {address} · {area}
                       </Text>
                     </View>
                     <View className="flex-row items-center gap-2">
-                      <Clock size={14} color="#0F8B8D" />
+                      <Clock size={14} color="#00372c" />
                       <Text
                         className="text-xs font-medium text-slate-600 flex-1"
                         numberOfLines={1}
@@ -1766,7 +1762,7 @@ export default function PostJobWizardScreen() {
             <View className="gap-4">
               {/* Header */}
               <View>
-                <Text className="text-xl font-extrabold text-[#123B5D]">
+                <Text className="text-xl font-extrabold text-[#002018]">
                   Review & Post Job
                 </Text>
                 <Text className="text-xs font-medium text-slate-600 mt-0.5">
@@ -1775,12 +1771,15 @@ export default function PostJobWizardScreen() {
               </View>
 
               {/* Card 1: Service & Problem Description */}
-              <View className="bg-white rounded-2xl border border-slate-100 p-4 relative shadow-sm">
+              <View
+                style={Shadows.subtleCard}
+                className="bg-white rounded-2xl border border-slate-100 p-4 relative"
+              >
                 <Pressable
                   onPress={() => goToStep(2)}
                   className="absolute top-3.5 right-3.5 p-1.5 rounded-lg z-10"
                 >
-                  <Edit2 size={16} color="#0F8B8D" />
+                  <Edit2 size={16} color="#00372c" />
                 </Pressable>
 
                 <View className="flex-row items-start gap-3 pr-8">
@@ -1794,12 +1793,12 @@ export default function PostJobWizardScreen() {
                     />
                   </View>
                   <View className="flex-1">
-                    <View className="self-start px-2.5 py-0.5 rounded-full bg-[#0F8B8D]/10 mb-1">
-                      <Text className="text-[11px] font-bold text-[#0F8B8D]">
+                    <View className="self-start px-2.5 py-0.5 rounded-full bg-[#00372c]/10 mb-1">
+                      <Text className="text-[11px] font-bold text-[#00372c]">
                         {selectedCategoryDisplay}
                       </Text>
                     </View>
-                    <Text className="text-sm font-bold text-[#123B5D]">
+                    <Text className="text-sm font-bold text-[#002018]">
                       {title || "Service Request"}
                     </Text>
                     <Text className="text-xs font-medium text-slate-600 mt-1 leading-relaxed">
@@ -1813,17 +1812,20 @@ export default function PostJobWizardScreen() {
               </View>
 
               {/* Card 2: Media Attachments */}
-              <View className="bg-white rounded-2xl border border-slate-100 p-4 relative shadow-sm gap-2.5">
+              <View
+                style={Shadows.subtleCard}
+                className="bg-white rounded-2xl border border-slate-100 p-4 relative gap-2.5"
+              >
                 <Pressable
                   onPress={() => goToStep(2)}
                   className="absolute top-3.5 right-3.5 p-1.5 rounded-lg z-10"
                 >
-                  <Edit2 size={16} color="#0F8B8D" />
+                  <Edit2 size={16} color="#00372c" />
                 </Pressable>
 
                 <View className="flex-row items-center gap-1.5">
-                  <Volume2 size={16} color="#0F8B8D" />
-                  <Text className="text-xs font-bold text-[#123B5D]">
+                  <Volume2 size={16} color="#00372c" />
+                  <Text className="text-xs font-bold text-[#002018]">
                     Media Attachments
                   </Text>
                 </View>
@@ -1859,22 +1861,25 @@ export default function PostJobWizardScreen() {
               </View>
 
               {/* Card 3: Location & Schedule */}
-              <View className="bg-white rounded-2xl border border-slate-100 p-4 relative shadow-sm">
+              <View
+                style={Shadows.subtleCard}
+                className="bg-white rounded-2xl border border-slate-100 p-4 relative"
+              >
                 <Pressable
                   onPress={() => goToStep(3)}
                   className="absolute top-3.5 right-3.5 p-1.5 rounded-lg z-10"
                 >
-                  <Edit2 size={16} color="#0F8B8D" />
+                  <Edit2 size={16} color="#00372c" />
                 </Pressable>
 
                 <View className="gap-1 pr-8">
                   <View className="flex-row items-center gap-1.5">
-                    <MapPin size={15} color="#0F8B8D" />
-                    <Text className="text-xs font-bold text-[#123B5D]">
+                    <MapPin size={15} color="#00372c" />
+                    <Text className="text-xs font-bold text-[#002018]">
                       Location
                     </Text>
                   </View>
-                  <Text className="text-xs font-bold text-[#123B5D]">
+                  <Text className="text-xs font-bold text-[#002018]">
                     {address || "Address not provided"}
                   </Text>
                   <Text className="text-[11px] font-medium text-slate-600">
@@ -1886,20 +1891,20 @@ export default function PostJobWizardScreen() {
 
                 <View className="gap-1.5">
                   <View className="flex-row items-center gap-1.5">
-                    <Clock size={15} color="#0F8B8D" />
-                    <Text className="text-xs font-bold text-[#123B5D]">
+                    <Clock size={15} color="#00372c" />
+                    <Text className="text-xs font-bold text-[#002018]">
                       Preferred Time
                     </Text>
                   </View>
                   <View className="flex-row flex-wrap gap-1.5">
                     <View className="flex-row items-center gap-1 px-2.5 py-1 bg-slate-50 border border-slate-200/80 rounded-lg">
-                      <Calendar size={12} color="#0F8B8D" />
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <Calendar size={12} color="#00372c" />
+                      <Text className="text-xs font-bold text-[#002018]">
                         {formatJobDate(preferredDate)}
                       </Text>
                     </View>
                     <View className="px-2.5 py-1 bg-slate-50 border border-slate-200/80 rounded-lg">
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <Text className="text-xs font-bold text-[#002018]">
                         {scheduleType === "asap"
                           ? "Immediate / ASAP"
                           : preferredTimeSlot}
@@ -1909,7 +1914,7 @@ export default function PostJobWizardScreen() {
                 </View>
 
                 <View className="mt-3 pt-2.5 border-t border-slate-100 flex-row items-center gap-1.5">
-                  <ShieldCheck size={14} color="#16A34A" />
+                  <ShieldCheck size={14} color="#2a6959" />
                   <Text className="text-[11.5px] font-medium text-slate-600 flex-1">
                     Exact coordinates shared with booked technician
                   </Text>
@@ -1917,13 +1922,16 @@ export default function PostJobWizardScreen() {
               </View>
 
               {/* WorkerFIX Verified Service Trust Banner */}
-              <View className="p-3.5 rounded-2xl bg-white border border-slate-100 flex-row items-center justify-between gap-3 shadow-sm">
+              <View
+                style={Shadows.subtleCard}
+                className="p-3.5 rounded-2xl bg-white border border-slate-100 flex-row items-center justify-between gap-3"
+              >
                 <View className="flex-row items-center gap-2.5 flex-1">
                   <View className="h-8 w-8 rounded-xl bg-green-100 items-center justify-center">
-                    <ShieldCheck size={18} color="#15803D" />
+                    <ShieldCheck size={18} color="#1f4f43" />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-xs font-bold text-[#123B5D]">
+                    <Text className="text-xs font-bold text-[#002018]">
                       WorkerFIX Verified Service
                     </Text>
                     <Text className="text-[11px] font-medium text-slate-600 mt-0.5">
@@ -1931,14 +1939,14 @@ export default function PostJobWizardScreen() {
                     </Text>
                   </View>
                 </View>
-                <CheckCircle2 size={18} color="#16A34A" />
+                <CheckCircle2 size={18} color="#2a6959" />
               </View>
             </View>
           ) : null}
 
           {error ? (
             <View className="mt-4 flex-row items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3">
-              <AlertCircle size={16} color="#DC2626" />
+              <AlertCircle size={16} color="#ba1a1a" />
               <Text className="flex-1 text-xs font-semibold text-red-700">
                 {error}
               </Text>
@@ -1950,13 +1958,13 @@ export default function PostJobWizardScreen() {
       {/* Fixed Bottom Actions Bar (matching web rounded-full pills) */}
       <View
         className="border-t border-slate-200 bg-white/95 px-4 pt-3 flex-row items-center justify-between gap-3"
-        style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+        style={[{ paddingBottom: Math.max(insets.bottom, 12) }, Shadows.stickyFooter]}
       >
         {currentStep === 1 ? (
           <>
             <Text className="text-xs font-semibold text-slate-500">
               {categoryId ? (
-                <Text className="text-[#0F8B8D] font-bold">
+                <Text className="text-[#00372c] font-bold">
                   ✓ Service selected
                 </Text>
               ) : (
@@ -1966,8 +1974,9 @@ export default function PostJobWizardScreen() {
             <Pressable
               disabled={!categoryId}
               onPress={() => goToStep(2)}
+              style={categoryId ? Shadows.primaryButton : undefined}
               className={`px-6 py-3 rounded-full flex-row items-center gap-2 ${
-                categoryId ? "bg-[#0F8B8D]" : "bg-slate-200"
+                categoryId ? "bg-[#00372c]" : "bg-slate-200"
               }`}
             >
               <Text
@@ -1979,7 +1988,7 @@ export default function PostJobWizardScreen() {
               </Text>
               <ArrowRight
                 size={15}
-                color={categoryId ? "#FFFFFF" : "#94A3B8"}
+                color={categoryId ? "#FFFFFF" : "#707975"}
               />
             </Pressable>
           </>
@@ -1989,14 +1998,15 @@ export default function PostJobWizardScreen() {
               onPress={() => goToStep((currentStep - 1) as WizardStep)}
               className="px-5 py-3 rounded-full border border-slate-200 bg-white flex-row items-center gap-1.5"
             >
-              <ArrowLeft size={15} color="#334155" />
+              <ArrowLeft size={15} color="#404945" />
               <Text className="text-xs font-bold text-slate-700">Back</Text>
             </Pressable>
 
             {currentStep === 2 ? (
               <Pressable
                 onPress={handleNextFromStep2}
-                className="px-6 py-3 rounded-full bg-[#0F8B8D] flex-row items-center gap-2"
+                style={Shadows.primaryButton}
+                className="px-6 py-3 rounded-full bg-[#00372c] flex-row items-center gap-2"
               >
                 <Text className="text-xs font-bold text-white">
                   Continue to Schedule
@@ -2006,7 +2016,8 @@ export default function PostJobWizardScreen() {
             ) : currentStep === 3 ? (
               <Pressable
                 onPress={handleNextFromStep3}
-                className="px-6 py-3 rounded-full bg-[#0F8B8D] flex-row items-center gap-2"
+                style={Shadows.primaryButton}
+                className="px-6 py-3 rounded-full bg-[#00372c] flex-row items-center gap-2"
               >
                 <Text className="text-xs font-bold text-white">
                   Continue to Review
@@ -2017,7 +2028,8 @@ export default function PostJobWizardScreen() {
               <Pressable
                 disabled={submitting}
                 onPress={handleSubmit}
-                className={`px-6 py-3 rounded-full bg-[#0F8B8D] flex-row items-center gap-2 ${
+                style={Shadows.primaryButton}
+                className={`px-6 py-3 rounded-full bg-[#00372c] flex-row items-center gap-2 ${
                   submitting ? "opacity-60" : ""
                 }`}
               >
@@ -2082,11 +2094,11 @@ export default function PostJobWizardScreen() {
         <View className="flex-1 justify-end bg-slate-900/50">
           <View className="bg-white rounded-t-3xl p-5 max-h-[65%] gap-3">
             <View className="flex-row items-center justify-between border-b border-slate-100 pb-3">
-              <Text className="text-base font-extrabold text-[#123B5D]">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Select Area / Sector
               </Text>
               <Pressable onPress={() => setAreaModalOpen(false)}>
-                <X size={18} color="#475569" />
+                <X size={18} color="#404945" />
               </Pressable>
             </View>
             <ScrollView>
@@ -2100,17 +2112,17 @@ export default function PostJobWizardScreen() {
                       setAreaModalOpen(false);
                     }}
                     className={`flex-row items-center justify-between px-3.5 py-3 rounded-xl mb-1.5 ${
-                      active ? "bg-[#0F8B8D]/10" : "bg-slate-50"
+                      active ? "bg-[#00372c]/10" : "bg-slate-50"
                     }`}
                   >
                     <Text
                       className={`text-sm font-bold ${
-                        active ? "text-[#0F8B8D]" : "text-[#123B5D]"
+                        active ? "text-[#00372c]" : "text-[#002018]"
                       }`}
                     >
                       {a}
                     </Text>
-                    {active ? <Check size={16} color="#0F8B8D" /> : null}
+                    {active ? <Check size={16} color="#00372c" /> : null}
                   </Pressable>
                 );
               })}

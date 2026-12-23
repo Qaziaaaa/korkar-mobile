@@ -59,25 +59,25 @@ export default function WorkerNotificationsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
-          <Text className="text-lg font-extrabold text-[#123B5D]">
+          <Text className="text-lg font-extrabold text-[#002018]">
             Notifications
           </Text>
         </View>
         <Pressable
           onPress={handleMarkAll}
-          className="flex-row items-center gap-1 rounded-full bg-[#0F8B8D]/10 px-3 py-1.5"
+          className="flex-row items-center gap-1 rounded-full bg-[#00372c]/10 px-3 py-1.5"
         >
-          <CheckCheck size={14} color="#0F8B8D" />
-          <Text className="text-xs font-bold text-[#0F8B8D]">Mark all read</Text>
+          <CheckCheck size={14} color="#00372c" />
+          <Text className="text-xs font-bold text-[#00372c]">Mark all read</Text>
         </Pressable>
       </View>
 
@@ -92,7 +92,7 @@ export default function WorkerNotificationsScreen() {
             >
               <Text
                 className={`text-center text-xs font-extrabold capitalize ${
-                  active ? "text-[#123B5D]" : "text-slate-600"
+                  active ? "text-[#002018]" : "text-slate-600"
                 }`}
               >
                 {t}
@@ -113,7 +113,7 @@ export default function WorkerNotificationsScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={() => void refetch()}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
           renderItem={({ item }) => (
@@ -122,11 +122,11 @@ export default function WorkerNotificationsScreen() {
               className={`rounded-2xl border p-3.5 gap-1 ${
                 item.isRead
                   ? "border-slate-200 bg-white"
-                  : "border-[#0F8B8D]/30 bg-[#0F8B8D]/5"
+                  : "border-[#00372c]/30 bg-[#00372c]/5"
               }`}
             >
               <View className="flex-row items-center justify-between">
-                <Text className="flex-1 text-sm font-extrabold text-[#123B5D]">
+                <Text className="flex-1 text-sm font-extrabold text-[#002018]">
                   {item.title}
                 </Text>
                 {!item.isRead ? <Badge label="New" tone="teal" dot /> : null}
@@ -143,7 +143,7 @@ export default function WorkerNotificationsScreen() {
           )}
           ListEmptyComponent={
             <EmptyState
-              icon={<Bell size={30} color="#0F8B8D" />}
+              icon={<Bell size={30} color="#00372c" />}
               title="No notifications"
               description="Job alerts, offer updates, and wallet settlements will appear here."
             />

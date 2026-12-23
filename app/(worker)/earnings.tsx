@@ -24,6 +24,7 @@ import { formatRs } from "@/lib/money";
 import { formatOrderCode } from "@/lib/order-code";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 type PeriodType = "day" | "week" | "month";
 
@@ -183,9 +184,9 @@ export default function WorkerEarningsScreen() {
           hitSlop={8}
           className="h-9 w-9 items-center justify-center rounded-xl"
         >
-          <Menu size={20} color="#334155" />
+          <Menu size={20} color="#404945" />
         </Pressable>
-        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#002018]">
           Earnings
         </Text>
         <View className="h-9 w-9" />
@@ -200,21 +201,22 @@ export default function WorkerEarningsScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={() => void refetch()}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
         >
           {/* Hero Total Income Card (Exact Navy -> Teal gradient) */}
-          <View
-            style={{
-              borderRadius: 20,
-              overflow: "hidden",
-              borderWidth: 1,
-              borderColor: "rgba(15, 139, 141, 0.25)",
-              backgroundColor: "#123B5D",
-              position: "relative",
-            }}
-          >
+          <View style={[{ borderRadius: 20 }, Shadows.elevatedCard]}>
+            <View
+              style={{
+                borderRadius: 20,
+                overflow: "hidden",
+                borderWidth: 1,
+                borderColor: "rgba(15, 139, 141, 0.25)",
+                backgroundColor: "#002018",
+                position: "relative",
+              }}
+            >
             <Svg
               width="100%"
               height="100%"
@@ -222,9 +224,9 @@ export default function WorkerEarningsScreen() {
             >
               <Defs>
                 <LinearGradient id="earningsHeroGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <Stop offset="0%" stopColor="#123B5D" />
-                  <Stop offset="55%" stopColor="#0F6C79" />
-                  <Stop offset="100%" stopColor="#0F8B8D" />
+                  <Stop offset="0%" stopColor="#002018" />
+                  <Stop offset="55%" stopColor="#38675a" />
+                  <Stop offset="100%" stopColor="#00372c" />
                 </LinearGradient>
               </Defs>
               <Rect x="0" y="0" width="100%" height="100%" fill="url(#earningsHeroGrad)" />
@@ -259,7 +261,7 @@ export default function WorkerEarningsScreen() {
                           style={{
                             fontSize: 12,
                             fontWeight: active ? "700" : "600",
-                            color: active ? "#123B5D" : "#FFFFFF",
+                            color: active ? "#002018" : "#FFFFFF",
                             textTransform: "capitalize",
                           }}
                         >
@@ -329,7 +331,7 @@ export default function WorkerEarningsScreen() {
                   style={{
                     fontSize: 11,
                     fontWeight: "700",
-                    color: "#E2E8F0",
+                    color: "#c0c8c4",
                     letterSpacing: 0.8,
                   }}
                 >
@@ -353,12 +355,13 @@ export default function WorkerEarningsScreen() {
                   >
                     {formatRs(totalIncome)}
                   </Text>
-                  <Text style={{ fontSize: 12, fontWeight: "600", color: "#E2E8F0" }}>
+                  <Text style={{ fontSize: 12, fontWeight: "600", color: "#c0c8c4" }}>
                     PKR
                   </Text>
                 </View>
               </View>
             </View>
+          </View>
           </View>
 
           {/* Bottom Section: Earnings by Job */}
@@ -382,9 +385,9 @@ export default function WorkerEarningsScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <TrendingUp size={15} color="#0F8B8D" />
+                  <TrendingUp size={15} color="#00372c" />
                 </View>
-                <Text style={{ fontSize: 14, fontWeight: "700", color: "#123B5D" }}>
+                <Text style={{ fontSize: 14, fontWeight: "700", color: "#002018" }}>
                   Earnings by Job
                 </Text>
               </View>
@@ -393,13 +396,13 @@ export default function WorkerEarningsScreen() {
                 style={{
                   borderRadius: 999,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   backgroundColor: "#FFFFFF",
                   paddingHorizontal: 10,
                   paddingVertical: 3,
                 }}
               >
-                <Text style={{ fontSize: 11.5, fontWeight: "600", color: "#475569" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "600", color: "#404945" }}>
                   {filteredRecords.length}{" "}
                   {filteredRecords.length === 1 ? "Job" : "Jobs"}
                 </Text>
@@ -408,23 +411,26 @@ export default function WorkerEarningsScreen() {
 
             {filteredRecords.length === 0 ? (
               <View
-                style={{
-                  borderRadius: 16,
-                  borderWidth: 1,
-                  borderColor: "#E2E8F0",
-                  backgroundColor: "#FFFFFF",
-                  paddingVertical: 34,
-                  paddingHorizontal: 24,
-                  alignItems: "center",
-                  gap: 6,
-                }}
+                style={[
+                  {
+                    borderRadius: 16,
+                    borderWidth: 1,
+                    borderColor: "#c0c8c4",
+                    backgroundColor: "#FFFFFF",
+                    paddingVertical: 34,
+                    paddingHorizontal: 24,
+                    alignItems: "center",
+                    gap: 6,
+                  },
+                  Shadows.subtleCard,
+                ]}
               >
-                <Briefcase size={36} color="#CBD5E1" />
+                <Briefcase size={36} color="#c0c8c4" />
                 <Text
                   style={{
                     fontSize: 14,
                     fontWeight: "700",
-                    color: "#123B5D",
+                    color: "#002018",
                     marginTop: 4,
                   }}
                 >
@@ -433,7 +439,7 @@ export default function WorkerEarningsScreen() {
                 <Text
                   style={{
                     fontSize: 12,
-                    color: "#64748B",
+                    color: "#404945",
                     textAlign: "center",
                     lineHeight: 18,
                   }}
@@ -446,23 +452,26 @@ export default function WorkerEarningsScreen() {
                 {filteredRecords.map((item) => (
                   <View
                     key={item.id}
-                    style={{
-                      borderRadius: 14,
-                      borderWidth: 1,
-                      borderColor: "rgba(226, 232, 240, 0.85)",
-                      backgroundColor: "#FFFFFF",
-                      padding: 14,
-                      flexDirection: "row",
-                      alignItems: "flex-start",
-                      justifyContent: "space-between",
-                      gap: 12,
-                    }}
+                    style={[
+                      {
+                        borderRadius: 14,
+                        borderWidth: 1,
+                        borderColor: "rgba(226, 232, 240, 0.85)",
+                        backgroundColor: "#FFFFFF",
+                        padding: 14,
+                        flexDirection: "row",
+                        alignItems: "flex-start",
+                        justifyContent: "space-between",
+                        gap: 12,
+                      },
+                      Shadows.subtleCard,
+                    ]}
                   >
                     <View style={{ flex: 1, gap: 4 }}>
                       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
                         <View
                           style={{
-                            backgroundColor: "#123B5D",
+                            backgroundColor: "#002018",
                             borderRadius: 6,
                             paddingHorizontal: 8,
                             paddingVertical: 2,
@@ -478,17 +487,17 @@ export default function WorkerEarningsScreen() {
                             {item.jobId}
                           </Text>
                         </View>
-                        <Text style={{ fontSize: 12, fontWeight: "500", color: "#64748B" }}>
+                        <Text style={{ fontSize: 12, fontWeight: "500", color: "#404945" }}>
                           {item.category}
                         </Text>
                       </View>
                       <Text
-                        style={{ fontSize: 14, fontWeight: "700", color: "#123B5D" }}
+                        style={{ fontSize: 14, fontWeight: "700", color: "#002018" }}
                         numberOfLines={1}
                       >
                         {item.jobTitle}
                       </Text>
-                      <Text style={{ fontSize: 11, color: "#94A3B8" }}>
+                      <Text style={{ fontSize: 11, color: "#707975" }}>
                         {item.dateObj.toLocaleDateString("en-GB", {
                           day: "numeric",
                           month: "short",

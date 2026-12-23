@@ -403,8 +403,8 @@ export default function WorkerOnboardingScreen() {
 
   if (loadingProfile) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-[#F8FAFC]" edges={["top"]}>
-        <ActivityIndicator size="large" color="#0F8B8D" />
+      <SafeAreaView className="flex-1 items-center justify-center bg-[#f9f9f7]" edges={["top"]}>
+        <ActivityIndicator size="large" color="#00372c" />
         {/* Radius Picker Modal */}
       <Modal
         visible={radiusModalOpen}
@@ -436,7 +436,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 fontSize: 14,
                 fontWeight: "800",
-                color: "#123B5D",
+                color: "#002018",
                 marginBottom: 6,
               }}
             >
@@ -458,19 +458,19 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 12,
                     paddingHorizontal: 12,
                     paddingVertical: 10,
-                    backgroundColor: selected ? "#E6F4F1" : "#FFFFFF",
+                    backgroundColor: selected ? "#bbeddc" : "#FFFFFF",
                   }}
                 >
                   <Text
                     style={{
                       fontSize: 13.5,
                       fontWeight: selected ? "700" : "500",
-                      color: selected ? "#0F766E" : "#123B5D",
+                      color: selected ? "#00372c" : "#002018",
                     }}
                   >
                     Up to {r} km
                   </Text>
-                  {selected ? <Check size={16} color="#0F766E" /> : null}
+                  {selected ? <Check size={16} color="#00372c" /> : null}
                 </Pressable>
               );
             })}
@@ -509,7 +509,7 @@ export default function WorkerOnboardingScreen() {
                   width: 42,
                   height: 42,
                   borderRadius: 999,
-                  backgroundColor: "#16A34A",
+                  backgroundColor: "#2a6959",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -524,7 +524,7 @@ export default function WorkerOnboardingScreen() {
                   textAlign: "center",
                   fontSize: 22,
                   fontWeight: "800",
-                  color: "#123B5D",
+                  color: "#002018",
                 }}
               >
                 Profile Submitted! 🎉
@@ -534,7 +534,7 @@ export default function WorkerOnboardingScreen() {
                   textAlign: "center",
                   fontSize: 12.5,
                   lineHeight: 18,
-                  color: "#64748B",
+                  color: "#404945",
                 }}
               >
                 Thank you for joining WorkerFIX. Your verified photo, trade credentials,
@@ -548,7 +548,7 @@ export default function WorkerOnboardingScreen() {
                 width: "100%",
                 borderRadius: 16,
                 borderWidth: 1,
-                borderColor: "#FDE68A",
+                borderColor: "#ffb95d",
                 backgroundColor: "#FFFDF5",
                 padding: 14,
                 gap: 8,
@@ -564,12 +564,12 @@ export default function WorkerOnboardingScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <Clock size={14} color="#D97706" />
+                  <Clock size={14} color="#855400" />
                   <Text
                     style={{
                       fontSize: 12.5,
                       fontWeight: "800",
-                      color: "#92400E",
+                      color: "#653e00",
                     }}
                   >
                     Under Review
@@ -578,7 +578,7 @@ export default function WorkerOnboardingScreen() {
                 <View
                   style={{
                     borderRadius: 999,
-                    backgroundColor: "#FEF3C7",
+                    backgroundColor: "#ffddb7",
                     paddingHorizontal: 8,
                     paddingVertical: 3,
                   }}
@@ -587,7 +587,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       fontSize: 10,
                       fontWeight: "700",
-                      color: "#B45309",
+                      color: "#6b4200",
                     }}
                   >
                     Pending Admin Check
@@ -614,7 +614,7 @@ export default function WorkerOnboardingScreen() {
                 width: "100%",
                 height: 48,
                 borderRadius: 999,
-                backgroundColor: "#0F766E",
+                backgroundColor: "#00372c",
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
@@ -636,16 +636,16 @@ export default function WorkerOnboardingScreen() {
                 height: 46,
                 borderRadius: 999,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
-                backgroundColor: "#F8FAFC",
+                borderColor: "#c0c8c4",
+                backgroundColor: "#f9f9f7",
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
                 gap: 8,
               }}
             >
-              <LayoutGrid size={15} color="#123B5D" />
-              <Text style={{ fontSize: 13, fontWeight: "700", color: "#123B5D" }}>
+              <LayoutGrid size={15} color="#002018" />
+              <Text style={{ fontSize: 13, fontWeight: "700", color: "#002018" }}>
                 Go to Worker Portal
               </Text>
             </Pressable>
@@ -685,7 +685,7 @@ export default function WorkerOnboardingScreen() {
           <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
             {isEditMode ? (
               <Pressable onPress={() => router.back()} hitSlop={8}>
-                <ArrowLeft size={16} color="#123B5D" />
+                <ArrowLeft size={16} color="#002018" />
               </Pressable>
             ) : null}
             <Text
@@ -693,7 +693,7 @@ export default function WorkerOnboardingScreen() {
                 fontSize: 12,
                 fontWeight: "800",
                 letterSpacing: 0.7,
-                color: "#123B5D",
+                color: "#002018",
                 textTransform: "uppercase",
               }}
             >
@@ -705,7 +705,7 @@ export default function WorkerOnboardingScreen() {
               borderRadius: 999,
               borderWidth: 1,
               borderColor: "rgba(15, 118, 110, 0.22)",
-              backgroundColor: "#E6F4F1",
+              backgroundColor: "#bbeddc",
               paddingHorizontal: 12,
               paddingVertical: 4,
             }}
@@ -714,7 +714,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 fontSize: 11.5,
                 fontWeight: "700",
-                color: "#0F766E",
+                color: "#00372c",
               }}
             >
               {STEP_BADGE_LABELS[step - 1]}
@@ -732,7 +732,7 @@ export default function WorkerOnboardingScreen() {
                   flex: 1,
                   height: 6,
                   borderRadius: 999,
-                  backgroundColor: activeOrDone ? "#0F766E" : "#E2E8F0",
+                  backgroundColor: activeOrDone ? "#00372c" : "#c0c8c4",
                 }}
               />
             );
@@ -760,7 +760,7 @@ export default function WorkerOnboardingScreen() {
                     fontSize: 11,
                     fontWeight: "800",
                     letterSpacing: 0.9,
-                    color: "#0F766E",
+                    color: "#00372c",
                     textTransform: "uppercase",
                   }}
                 >
@@ -771,7 +771,7 @@ export default function WorkerOnboardingScreen() {
                     marginTop: 4,
                     fontSize: 23,
                     fontWeight: "800",
-                    color: "#123B5D",
+                    color: "#002018",
                   }}
                 >
                   Tell us about yourself
@@ -781,7 +781,7 @@ export default function WorkerOnboardingScreen() {
                     marginTop: 4,
                     fontSize: 13,
                     lineHeight: 19,
-                    color: "#64748B",
+                    color: "#404945",
                   }}
                 >
                   Enter your basic information and portrait photo to get started.
@@ -796,10 +796,10 @@ export default function WorkerOnboardingScreen() {
                   gap: 14,
                   borderRadius: 16,
                   borderWidth: 1,
-                  borderColor: "#F1F5F9",
+                  borderColor: "#f4f4f2",
                   backgroundColor: "#FFFFFF",
                   padding: 14,
-                  shadowColor: "#0F172A",
+                  shadowColor: "#002018",
                   shadowOffset: { width: 0, height: 2 },
                   shadowOpacity: 0.05,
                   shadowRadius: 8,
@@ -818,15 +818,15 @@ export default function WorkerOnboardingScreen() {
                       borderRadius: 999,
                       borderWidth: 1.5,
                       borderStyle: avatarUrl ? "solid" : "dashed",
-                      borderColor: avatarUrl ? "#0F766E" : "#99F6E4",
-                      backgroundColor: "#F0FDFA",
+                      borderColor: avatarUrl ? "#00372c" : "#9fd1c1",
+                      backgroundColor: "#bbeddc",
                       alignItems: "center",
                       justifyContent: "center",
                       overflow: "hidden",
                     }}
                   >
                     {uploadingField === "avatar" ? (
-                      <ActivityIndicator size="small" color="#0F766E" />
+                      <ActivityIndicator size="small" color="#00372c" />
                     ) : avatarUrl ? (
                       <Image
                         source={{ uri: resolveWorkerMediaUrl(avatarUrl) }}
@@ -834,7 +834,7 @@ export default function WorkerOnboardingScreen() {
                         resizeMode="cover"
                       />
                     ) : (
-                      <Camera size={24} color="#0F766E" />
+                      <Camera size={24} color="#00372c" />
                     )}
                   </View>
                   <View
@@ -845,7 +845,7 @@ export default function WorkerOnboardingScreen() {
                       width: 22,
                       height: 22,
                       borderRadius: 999,
-                      backgroundColor: "#0F766E",
+                      backgroundColor: "#00372c",
                       borderWidth: 2,
                       borderColor: "#FFFFFF",
                       alignItems: "center",
@@ -862,15 +862,15 @@ export default function WorkerOnboardingScreen() {
                       style={{
                         fontSize: 13.5,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                       }}
                     >
-                      Face Portrait <Text style={{ color: "#DC2626" }}>*</Text>
+                      Face Portrait <Text style={{ color: "#ba1a1a" }}>*</Text>
                     </Text>
                     <View
                       style={{
                         borderRadius: 999,
-                        backgroundColor: "#E6F4F1",
+                        backgroundColor: "#bbeddc",
                         paddingHorizontal: 8,
                         paddingVertical: 2,
                       }}
@@ -879,7 +879,7 @@ export default function WorkerOnboardingScreen() {
                         style={{
                           fontSize: 10,
                           fontWeight: "700",
-                          color: "#0F766E",
+                          color: "#00372c",
                         }}
                       >
                         Required
@@ -890,7 +890,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       fontSize: 11.5,
                       lineHeight: 16,
-                      color: "#64748B",
+                      color: "#404945",
                     }}
                   >
                     Tap the circle to upload from files or take a photo.
@@ -907,10 +907,10 @@ export default function WorkerOnboardingScreen() {
                     fontSize: 11,
                     fontWeight: "800",
                     letterSpacing: 0.5,
-                    color: "#123B5D",
+                    color: "#002018",
                   }}
                 >
-                  FULL NAME <Text style={{ color: "#DC2626" }}>*</Text>
+                  FULL NAME <Text style={{ color: "#ba1a1a" }}>*</Text>
                 </Text>
                 <View
                   style={{
@@ -919,18 +919,18 @@ export default function WorkerOnboardingScreen() {
                     height: 48,
                     borderRadius: 999,
                     borderWidth: 1,
-                    borderColor: "#E2E8F0",
+                    borderColor: "#c0c8c4",
                     backgroundColor: "#FFFFFF",
                     paddingHorizontal: 16,
                   }}
                 >
-                  <User size={15} color="#94A3B8" style={{ marginRight: 10 }} />
+                  <User size={15} color="#707975" style={{ marginRight: 10 }} />
                   <TextInput
                     placeholder="e.g. Tariq Mehmood"
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor="#707975"
                     value={fullName}
                     onChangeText={setFullName}
-                    style={{ flex: 1, fontSize: 13.5, color: "#0F172A" }}
+                    style={{ flex: 1, fontSize: 13.5, color: "#1a1c1b" }}
                   />
                 </View>
               </View>
@@ -951,18 +951,18 @@ export default function WorkerOnboardingScreen() {
                       fontSize: 11,
                       fontWeight: "800",
                       letterSpacing: 0.5,
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
-                    PHONE NUMBER <Text style={{ color: "#DC2626" }}>*</Text>
+                    PHONE NUMBER <Text style={{ color: "#ba1a1a" }}>*</Text>
                   </Text>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
-                    <Check size={12} color="#0F766E" />
+                    <Check size={12} color="#00372c" />
                     <Text
                       style={{
                         fontSize: 11,
                         fontWeight: "700",
-                        color: "#0F766E",
+                        color: "#00372c",
                       }}
                     >
                       Verified
@@ -976,8 +976,8 @@ export default function WorkerOnboardingScreen() {
                     height: 48,
                     borderRadius: 999,
                     borderWidth: 1,
-                    borderColor: "#E2E8F0",
-                    backgroundColor: "#F8FAFC",
+                    borderColor: "#c0c8c4",
+                    backgroundColor: "#f9f9f7",
                     paddingHorizontal: 16,
                   }}
                 >
@@ -985,7 +985,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       fontSize: 13,
                       fontWeight: "700",
-                      color: "#94A3B8",
+                      color: "#707975",
                       marginRight: 10,
                     }}
                   >
@@ -996,19 +996,19 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       flex: 1,
                       fontSize: 13.5,
-                      color: "#64748B",
+                      color: "#404945",
                     }}
                   >
                     {displayPhone || "03XX-XXXXXXX"}
                   </Text>
-                  <Lock size={14} color="#94A3B8" />
+                  <Lock size={14} color="#707975" />
                 </View>
                 <Text
                   style={{
                     marginLeft: 4,
                     marginTop: 5,
                     fontSize: 10.5,
-                    color: "#94A3B8",
+                    color: "#707975",
                   }}
                 >
                   Phone number from your registration is locked for account verification.
@@ -1025,7 +1025,7 @@ export default function WorkerOnboardingScreen() {
                       fontSize: 11,
                       fontWeight: "800",
                       letterSpacing: 0.5,
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     CITY
@@ -1039,7 +1039,7 @@ export default function WorkerOnboardingScreen() {
                       height: 46,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 14,
                     }}
@@ -1049,13 +1049,13 @@ export default function WorkerOnboardingScreen() {
                       style={{
                         fontSize: 13,
                         fontWeight: "600",
-                        color: "#123B5D",
+                        color: "#002018",
                         flex: 1,
                       }}
                     >
                       {city}
                     </Text>
-                    <ChevronDown size={15} color="#64748B" />
+                    <ChevronDown size={15} color="#404945" />
                   </Pressable>
                 </View>
 
@@ -1067,7 +1067,7 @@ export default function WorkerOnboardingScreen() {
                       fontSize: 11,
                       fontWeight: "800",
                       letterSpacing: 0.5,
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     EMAIL (OPTIONAL)
@@ -1079,19 +1079,19 @@ export default function WorkerOnboardingScreen() {
                       height: 46,
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 14,
                     }}
                   >
                     <TextInput
                       placeholder="e.g. tariq@pro.pk"
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#707975"
                       value={email}
                       onChangeText={setEmail}
                       autoCapitalize="none"
                       keyboardType="email-address"
-                      style={{ flex: 1, fontSize: 13, color: "#0F172A" }}
+                      style={{ flex: 1, fontSize: 13, color: "#1a1c1b" }}
                     />
                   </View>
                 </View>
@@ -1116,7 +1116,7 @@ export default function WorkerOnboardingScreen() {
                     fontSize: 11,
                     fontWeight: "800",
                     letterSpacing: 0.9,
-                    color: "#0F766E",
+                    color: "#00372c",
                     textTransform: "uppercase",
                   }}
                 >
@@ -1127,7 +1127,7 @@ export default function WorkerOnboardingScreen() {
                     marginTop: 4,
                     fontSize: 23,
                     fontWeight: "800",
-                    color: "#123B5D",
+                    color: "#002018",
                     lineHeight: 28,
                   }}
                 >
@@ -1138,7 +1138,7 @@ export default function WorkerOnboardingScreen() {
                     marginTop: 6,
                     fontSize: 13,
                     lineHeight: 19,
-                    color: "#64748B",
+                    color: "#404945",
                   }}
                 >
                   Select one or more skills to receive matching client jobs.
@@ -1150,7 +1150,7 @@ export default function WorkerOnboardingScreen() {
                   borderRadius: 999,
                   borderWidth: 1,
                   borderColor: "rgba(15, 118, 110, 0.25)",
-                  backgroundColor: "#E6F4F1",
+                  backgroundColor: "#bbeddc",
                   paddingHorizontal: 10,
                   paddingVertical: 4,
                   marginTop: 2,
@@ -1160,7 +1160,7 @@ export default function WorkerOnboardingScreen() {
                   style={{
                     fontSize: 11.5,
                     fontWeight: "700",
-                    color: "#0F766E",
+                    color: "#00372c",
                   }}
                 >
                   {selectedSkills.length} Selected
@@ -1179,7 +1179,7 @@ export default function WorkerOnboardingScreen() {
                       minHeight: 104,
                       borderRadius: 16,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       alignItems: "center",
                       justifyContent: "center",
@@ -1192,7 +1192,7 @@ export default function WorkerOnboardingScreen() {
                         width: 38,
                         height: 38,
                         borderRadius: 999,
-                        backgroundColor: "#E2E8F0",
+                        backgroundColor: "#c0c8c4",
                       }}
                     />
                     <View
@@ -1200,7 +1200,7 @@ export default function WorkerOnboardingScreen() {
                         width: 56,
                         height: 10,
                         borderRadius: 6,
-                        backgroundColor: "#E2E8F0",
+                        backgroundColor: "#c0c8c4",
                       }}
                     />
                   </View>
@@ -1211,19 +1211,19 @@ export default function WorkerOnboardingScreen() {
                 style={{
                   borderRadius: 16,
                   borderWidth: 1,
-                  borderColor: "#FECACA",
-                  backgroundColor: "#FEF2F2",
+                  borderColor: "#ffdad6",
+                  backgroundColor: "#ffdad6",
                   padding: 20,
                   alignItems: "center",
                   gap: 10,
                 }}
               >
-                <AlertCircle size={28} color="#DC2626" />
+                <AlertCircle size={28} color="#ba1a1a" />
                 <Text
                   style={{
                     fontSize: 13,
                     fontWeight: "600",
-                    color: "#1E293B",
+                    color: "#1a1c1b",
                     textAlign: "center",
                   }}
                 >
@@ -1237,13 +1237,13 @@ export default function WorkerOnboardingScreen() {
                     gap: 6,
                     borderRadius: 999,
                     borderWidth: 1,
-                    borderColor: "#0F766E",
+                    borderColor: "#00372c",
                     paddingHorizontal: 14,
                     paddingVertical: 7,
                   }}
                 >
-                  <RefreshCw size={13} color="#0F766E" />
-                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#0F766E" }}>
+                  <RefreshCw size={13} color="#00372c" />
+                  <Text style={{ fontSize: 12, fontWeight: "700", color: "#00372c" }}>
                     Retry
                   </Text>
                 </Pressable>
@@ -1262,7 +1262,7 @@ export default function WorkerOnboardingScreen() {
                         minHeight: 106,
                         borderRadius: 16,
                         borderWidth: isSelected ? 2 : 1,
-                        borderColor: isSelected ? "#0F766E" : "#E2E8F0",
+                        borderColor: isSelected ? "#00372c" : "#c0c8c4",
                         backgroundColor: isSelected
                           ? "rgba(15, 118, 110, 0.08)"
                           : "#FFFFFF",
@@ -1277,7 +1277,7 @@ export default function WorkerOnboardingScreen() {
                           width: 40,
                           height: 40,
                           borderRadius: 999,
-                          backgroundColor: isSelected ? "#123B5D" : "#F1F5F9",
+                          backgroundColor: isSelected ? "#002018" : "#f4f4f2",
                           alignItems: "center",
                           justifyContent: "center",
                           marginBottom: 8,
@@ -1285,7 +1285,7 @@ export default function WorkerOnboardingScreen() {
                       >
                         {renderSkillIcon(
                           cat.name,
-                          isSelected ? "#FFFFFF" : "#334155"
+                          isSelected ? "#FFFFFF" : "#404945"
                         )}
                       </View>
                       <Text
@@ -1295,7 +1295,7 @@ export default function WorkerOnboardingScreen() {
                           textAlign: "center",
                           fontSize: 11.5,
                           fontWeight: "700",
-                          color: "#123B5D",
+                          color: "#002018",
                         }}
                       >
                         {cat.name}
@@ -1309,12 +1309,12 @@ export default function WorkerOnboardingScreen() {
                             marginTop: 4,
                           }}
                         >
-                          <Check size={11} color="#0F766E" />
+                          <Check size={11} color="#00372c" />
                           <Text
                             style={{
                               fontSize: 10.5,
                               fontWeight: "700",
-                              color: "#0F766E",
+                              color: "#00372c",
                             }}
                           >
                             Selected
@@ -1326,7 +1326,7 @@ export default function WorkerOnboardingScreen() {
                             marginTop: 4,
                             fontSize: 10.5,
                             fontWeight: "500",
-                            color: "#94A3B8",
+                            color: "#707975",
                           }}
                         >
                           Tap to select
@@ -1358,7 +1358,7 @@ export default function WorkerOnboardingScreen() {
                       fontSize: 11,
                       fontWeight: "800",
                       letterSpacing: 0.9,
-                      color: "#0F766E",
+                      color: "#00372c",
                       textTransform: "uppercase",
                     }}
                   >
@@ -1369,7 +1369,7 @@ export default function WorkerOnboardingScreen() {
                       marginTop: 4,
                       fontSize: 23,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                       lineHeight: 28,
                     }}
                   >
@@ -1382,7 +1382,7 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 999,
                     borderWidth: 1,
                     borderColor: "rgba(15, 118, 110, 0.22)",
-                    backgroundColor: "#E6F4F1",
+                    backgroundColor: "#bbeddc",
                     paddingHorizontal: 10,
                     paddingVertical: 4,
                     marginTop: 2,
@@ -1392,7 +1392,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       fontSize: 11,
                       fontWeight: "700",
-                      color: "#0F766E",
+                      color: "#00372c",
                     }}
                   >
                     Pro Credential
@@ -1404,7 +1404,7 @@ export default function WorkerOnboardingScreen() {
                   marginTop: 6,
                   fontSize: 13,
                   lineHeight: 19,
-                  color: "#64748B",
+                  color: "#404945",
                 }}
               >
                 Tell clients how long you&apos;ve worked in your trade and attach any skill proof.
@@ -1419,11 +1419,11 @@ export default function WorkerOnboardingScreen() {
                   fontSize: 11,
                   fontWeight: "800",
                   letterSpacing: 0.6,
-                  color: "#123B5D",
+                  color: "#002018",
                   textTransform: "uppercase",
                 }}
               >
-                YEARS OF EXPERIENCE <Text style={{ color: "#DC2626" }}>*</Text>
+                YEARS OF EXPERIENCE <Text style={{ color: "#ba1a1a" }}>*</Text>
               </Text>
               <View style={{ flexDirection: "row", gap: 7 }}>
                 {EXP_OPTIONS.map((opt) => {
@@ -1436,8 +1436,8 @@ export default function WorkerOnboardingScreen() {
                         flex: 1,
                         borderRadius: 14,
                         borderWidth: selected ? 2 : 1,
-                        borderColor: selected ? "#0F766E" : "#E2E8F0",
-                        backgroundColor: selected ? "#E6F4F1" : "#FFFFFF",
+                        borderColor: selected ? "#00372c" : "#c0c8c4",
+                        backgroundColor: selected ? "#bbeddc" : "#FFFFFF",
                         paddingVertical: 11,
                         paddingHorizontal: 4,
                         alignItems: "center",
@@ -1450,7 +1450,7 @@ export default function WorkerOnboardingScreen() {
                         style={{
                           fontSize: 11,
                           fontWeight: "800",
-                          color: selected ? "#0F766E" : "#123B5D",
+                          color: selected ? "#00372c" : "#002018",
                           textAlign: "center",
                         }}
                       >
@@ -1462,7 +1462,7 @@ export default function WorkerOnboardingScreen() {
                           marginTop: 2,
                           fontSize: 9.5,
                           fontWeight: "500",
-                          color: selected ? "#0F766E" : "#64748B",
+                          color: selected ? "#00372c" : "#404945",
                           textAlign: "center",
                         }}
                       >
@@ -1489,19 +1489,19 @@ export default function WorkerOnboardingScreen() {
                     fontSize: 11,
                     fontWeight: "800",
                     letterSpacing: 0.6,
-                    color: "#123B5D",
+                    color: "#002018",
                     textTransform: "uppercase",
                   }}
                 >
-                  WORK SUMMARY / BIO <Text style={{ color: "#DC2626" }}>*</Text>
+                  WORK SUMMARY / BIO <Text style={{ color: "#ba1a1a" }}>*</Text>
                 </Text>
-                <Text style={{ fontSize: 11, color: "#94A3B8" }}>
+                <Text style={{ fontSize: 11, color: "#707975" }}>
                   Shown on your visit quotes
                 </Text>
               </View>
               <TextInput
                 placeholder="Tell clients about your hands-on experience, equipment, and reliability..."
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor="#707975"
                 multiline
                 value={bio}
                 onChangeText={setBio}
@@ -1509,11 +1509,11 @@ export default function WorkerOnboardingScreen() {
                   minHeight: 108,
                   borderRadius: 16,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   backgroundColor: "#FFFFFF",
                   padding: 14,
                   fontSize: 13,
-                  color: "#0F172A",
+                  color: "#1a1c1b",
                   textAlignVertical: "top",
                 }}
               />
@@ -1531,12 +1531,12 @@ export default function WorkerOnboardingScreen() {
               >
                 <View style={{ flex: 1 }}>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <FileText size={15} color="#0F766E" />
+                    <FileText size={15} color="#00372c" />
                     <Text
                       style={{
                         fontSize: 13,
                         fontWeight: "800",
-                        color: "#123B5D",
+                        color: "#002018",
                       }}
                     >
                       Trade Certificate
@@ -1546,7 +1546,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       marginTop: 2,
                       fontSize: 11,
-                      color: "#64748B",
+                      color: "#404945",
                     }}
                   >
                     NAVTTC, TEVTA, apprenticeship letter or trade proof
@@ -1558,7 +1558,7 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 999,
                     borderWidth: 1,
                     borderColor: "rgba(15, 118, 110, 0.25)",
-                    backgroundColor: "#E6F4F1",
+                    backgroundColor: "#bbeddc",
                     paddingHorizontal: 10,
                     paddingVertical: 3,
                   }}
@@ -1567,7 +1567,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       fontSize: 10.5,
                       fontWeight: "700",
-                      color: "#0F766E",
+                      color: "#00372c",
                     }}
                   >
                     Optional
@@ -1583,14 +1583,14 @@ export default function WorkerOnboardingScreen() {
                     justifyContent: "space-between",
                     borderRadius: 16,
                     borderWidth: 1,
-                    borderColor: "#BBF7D0",
+                    borderColor: "#9fd1c1",
                     backgroundColor: "#F0FDF4",
                     paddingHorizontal: 14,
                     paddingVertical: 12,
                   }}
                 >
                   <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
-                    <FileCheck2 size={18} color="#16A34A" />
+                    <FileCheck2 size={18} color="#2a6959" />
                     <Text
                       numberOfLines={1}
                       style={{
@@ -1608,7 +1608,7 @@ export default function WorkerOnboardingScreen() {
                     hitSlop={8}
                     style={{ padding: 4 }}
                   >
-                    <Trash2 size={16} color="#DC2626" />
+                    <Trash2 size={16} color="#ba1a1a" />
                   </Pressable>
                 </View>
               ) : (
@@ -1619,8 +1619,8 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 16,
                     borderWidth: 1.5,
                     borderStyle: "dashed",
-                    borderColor: "#CBD5E1",
-                    backgroundColor: "#F8FAFC",
+                    borderColor: "#c0c8c4",
+                    backgroundColor: "#f9f9f7",
                     paddingVertical: 20,
                     paddingHorizontal: 16,
                     alignItems: "center",
@@ -1633,22 +1633,22 @@ export default function WorkerOnboardingScreen() {
                       width: 36,
                       height: 36,
                       borderRadius: 999,
-                      backgroundColor: "#E6F4F1",
+                      backgroundColor: "#bbeddc",
                       alignItems: "center",
                       justifyContent: "center",
                       marginBottom: 2,
                     }}
                   >
                     {uploadingField === "certificate" ? (
-                      <ActivityIndicator size="small" color="#0F766E" />
+                      <ActivityIndicator size="small" color="#00372c" />
                     ) : (
-                      <Upload size={16} color="#0F766E" />
+                      <Upload size={16} color="#00372c" />
                     )}
                   </View>
-                  <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#123B5D" }}>
+                  <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#002018" }}>
                     <Text
                       style={{
-                        color: "#0F766E",
+                        color: "#00372c",
                         textDecorationLine: "underline",
                       }}
                     >
@@ -1656,7 +1656,7 @@ export default function WorkerOnboardingScreen() {
                     </Text>{" "}
                     certificate
                   </Text>
-                  <Text style={{ fontSize: 11, color: "#94A3B8" }}>
+                  <Text style={{ fontSize: 11, color: "#707975" }}>
                     PDF, JPG, PNG (Max 10MB)
                   </Text>
                 </Pressable>
@@ -1683,7 +1683,7 @@ export default function WorkerOnboardingScreen() {
                       fontSize: 11,
                       fontWeight: "800",
                       letterSpacing: 0.9,
-                      color: "#0F766E",
+                      color: "#00372c",
                       textTransform: "uppercase",
                     }}
                   >
@@ -1694,7 +1694,7 @@ export default function WorkerOnboardingScreen() {
                       marginTop: 4,
                       fontSize: 23,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     Service Areas
@@ -1705,13 +1705,13 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 999,
                     borderWidth: 1,
                     borderColor: "rgba(15, 118, 110, 0.22)",
-                    backgroundColor: "#E6F4F1",
+                    backgroundColor: "#bbeddc",
                     paddingHorizontal: 10,
                     paddingVertical: 4,
                     marginTop: 2,
                   }}
                 >
-                  <Text style={{ fontSize: 11, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 11, fontWeight: "700", color: "#00372c" }}>
                     Matching Radar
                   </Text>
                 </View>
@@ -1721,7 +1721,7 @@ export default function WorkerOnboardingScreen() {
                   marginTop: 4,
                   fontSize: 13,
                   lineHeight: 19,
-                  color: "#64748B",
+                  color: "#404945",
                 }}
               >
                 Select the localities you can visit for client jobs.
@@ -1742,13 +1742,13 @@ export default function WorkerOnboardingScreen() {
                     fontSize: 11,
                     fontWeight: "800",
                     letterSpacing: 0.5,
-                    color: "#123B5D",
+                    color: "#002018",
                     textTransform: "uppercase",
                   }}
                 >
-                  SELECT TOWNS / LOCALITIES <Text style={{ color: "#DC2626" }}>*</Text>
+                  SELECT TOWNS / LOCALITIES <Text style={{ color: "#ba1a1a" }}>*</Text>
                 </Text>
-                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F766E" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                   {selectedAreas.length} Selected
                 </Text>
               </View>
@@ -1763,8 +1763,8 @@ export default function WorkerOnboardingScreen() {
                       style={{
                         borderRadius: 999,
                         borderWidth: active ? 1.5 : 1,
-                        borderColor: active ? "#0F766E" : "#E2E8F0",
-                        backgroundColor: active ? "#E6F4F1" : "#FFFFFF",
+                        borderColor: active ? "#00372c" : "#c0c8c4",
+                        backgroundColor: active ? "#bbeddc" : "#FFFFFF",
                         paddingHorizontal: 12,
                         paddingVertical: 7,
                       }}
@@ -1773,7 +1773,7 @@ export default function WorkerOnboardingScreen() {
                         style={{
                           fontSize: 11.5,
                           fontWeight: active ? "700" : "600",
-                          color: active ? "#0F766E" : "#123B5D",
+                          color: active ? "#00372c" : "#002018",
                         }}
                       >
                         {area}
@@ -1793,11 +1793,11 @@ export default function WorkerOnboardingScreen() {
                   fontSize: 11,
                   fontWeight: "800",
                   letterSpacing: 0.5,
-                  color: "#123B5D",
+                  color: "#002018",
                   textTransform: "uppercase",
                 }}
               >
-                BASE WORKSHOP LOCATION <Text style={{ color: "#DC2626" }}>*</Text>
+                BASE WORKSHOP LOCATION <Text style={{ color: "#ba1a1a" }}>*</Text>
               </Text>
               <View
                 style={{
@@ -1806,18 +1806,18 @@ export default function WorkerOnboardingScreen() {
                   height: 48,
                   borderRadius: 999,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   backgroundColor: "#FFFFFF",
                   paddingHorizontal: 16,
                 }}
               >
-                <MapPin size={15} color="#94A3B8" style={{ marginRight: 10 }} />
+                <MapPin size={15} color="#707975" style={{ marginRight: 10 }} />
                 <TextInput
                   placeholder="e.g. Commercial Area / Main Road"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#707975"
                   value={primaryAddress}
                   onChangeText={setPrimaryAddress}
-                  style={{ flex: 1, fontSize: 13.5, color: "#0F172A" }}
+                  style={{ flex: 1, fontSize: 13.5, color: "#1a1c1b" }}
                 />
               </View>
             </View>
@@ -1831,7 +1831,7 @@ export default function WorkerOnboardingScreen() {
                   fontSize: 11,
                   fontWeight: "800",
                   letterSpacing: 0.5,
-                  color: "#123B5D",
+                  color: "#002018",
                   textTransform: "uppercase",
                 }}
               >
@@ -1846,18 +1846,18 @@ export default function WorkerOnboardingScreen() {
                   height: 48,
                   borderRadius: 999,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   backgroundColor: "#FFFFFF",
                   paddingHorizontal: 16,
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-                  <Compass size={15} color="#94A3B8" />
-                  <Text style={{ fontSize: 13.5, fontWeight: "600", color: "#123B5D" }}>
+                  <Compass size={15} color="#707975" />
+                  <Text style={{ fontSize: 13.5, fontWeight: "600", color: "#002018" }}>
                     Up to {coverageRadius} km
                   </Text>
                 </View>
-                <ChevronDown size={15} color="#64748B" />
+                <ChevronDown size={15} color="#404945" />
               </Pressable>
             </View>
 
@@ -1866,14 +1866,14 @@ export default function WorkerOnboardingScreen() {
               style={{
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
-                backgroundColor: "#F8FAFC",
+                borderColor: "#c0c8c4",
+                backgroundColor: "#f9f9f7",
                 paddingHorizontal: 14,
                 paddingVertical: 11,
               }}
             >
-              <Text style={{ fontSize: 11.5, lineHeight: 17, color: "#475569" }}>
-                📍 <Text style={{ fontWeight: "800", color: "#123B5D" }}>GPS Matching:</Text>{" "}
+              <Text style={{ fontSize: 11.5, lineHeight: 17, color: "#404945" }}>
+                📍 <Text style={{ fontWeight: "800", color: "#002018" }}>GPS Matching:</Text>{" "}
                 Nearby jobs within your chosen radius will match automatically.
               </Text>
             </View>
@@ -1888,7 +1888,7 @@ export default function WorkerOnboardingScreen() {
                 style={{
                   fontSize: 23,
                   fontWeight: "800",
-                  color: "#123B5D",
+                  color: "#002018",
                 }}
               >
                 CNIC Verification
@@ -1898,7 +1898,7 @@ export default function WorkerOnboardingScreen() {
                   marginTop: 4,
                   fontSize: 13,
                   lineHeight: 19,
-                  color: "#64748B",
+                  color: "#404945",
                 }}
               >
                 Upload front and back photos of your National Identity Card.
@@ -1914,7 +1914,7 @@ export default function WorkerOnboardingScreen() {
                   fontSize: 11,
                   fontWeight: "800",
                   letterSpacing: 0.5,
-                  color: "#123B5D",
+                  color: "#002018",
                   textTransform: "uppercase",
                 }}
               >
@@ -1927,18 +1927,18 @@ export default function WorkerOnboardingScreen() {
                   height: 48,
                   borderRadius: 999,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   backgroundColor: "#FFFFFF",
                   paddingHorizontal: 16,
                 }}
               >
-                <CreditCard size={15} color="#94A3B8" style={{ marginRight: 10 }} />
+                <CreditCard size={15} color="#707975" style={{ marginRight: 10 }} />
                 <TextInput
                   placeholder="e.g. 17301-1234567-1"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#707975"
                   value={cnicNumber}
                   onChangeText={setCnicNumber}
-                  style={{ flex: 1, fontSize: 13.5, color: "#0F172A" }}
+                  style={{ flex: 1, fontSize: 13.5, color: "#1a1c1b" }}
                 />
               </View>
             </View>
@@ -1955,18 +1955,18 @@ export default function WorkerOnboardingScreen() {
                     gap: 4,
                   }}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}>
-                    CNIC Front <Text style={{ color: "#DC2626" }}>*</Text>
+                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
+                    CNIC Front <Text style={{ color: "#ba1a1a" }}>*</Text>
                   </Text>
                   <View
                     style={{
                       borderRadius: 999,
-                      backgroundColor: "#E6F4F1",
+                      backgroundColor: "#bbeddc",
                       paddingHorizontal: 7,
                       paddingVertical: 2,
                     }}
                   >
-                    <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#0F766E" }}>
+                    <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#00372c" }}>
                       Required
                     </Text>
                   </View>
@@ -1980,8 +1980,8 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 16,
                     borderWidth: 1.5,
                     borderStyle: cnicFrontUrl ? "solid" : "dashed",
-                    borderColor: cnicFrontUrl ? "#0F766E" : "#CBD5E1",
-                    backgroundColor: "#F8FAFC",
+                    borderColor: cnicFrontUrl ? "#00372c" : "#c0c8c4",
+                    backgroundColor: "#f9f9f7",
                     alignItems: "center",
                     justifyContent: "center",
                     padding: 8,
@@ -1989,7 +1989,7 @@ export default function WorkerOnboardingScreen() {
                   }}
                 >
                   {uploadingField === "cnicFront" ? (
-                    <ActivityIndicator size="small" color="#0F766E" />
+                    <ActivityIndicator size="small" color="#00372c" />
                   ) : cnicFrontUrl ? (
                     <Image
                       source={{ uri: cnicFrontUrl }}
@@ -1998,19 +1998,19 @@ export default function WorkerOnboardingScreen() {
                     />
                   ) : (
                     <View style={{ alignItems: "center", gap: 4 }}>
-                      <Upload size={18} color="#0F766E" />
+                      <Upload size={18} color="#00372c" />
                       <Text
                         style={{
                           fontSize: 12,
                           fontWeight: "700",
-                          color: "#0F766E",
+                          color: "#00372c",
                           textDecorationLine: "underline",
                           marginTop: 2,
                         }}
                       >
                         Upload Front
                       </Text>
-                      <Text style={{ fontSize: 10.5, color: "#94A3B8" }}>Max 5MB</Text>
+                      <Text style={{ fontSize: 10.5, color: "#707975" }}>Max 5MB</Text>
                     </View>
                   )}
                 </Pressable>
@@ -2026,18 +2026,18 @@ export default function WorkerOnboardingScreen() {
                     gap: 4,
                   }}
                 >
-                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}>
-                    CNIC Back <Text style={{ color: "#DC2626" }}>*</Text>
+                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
+                    CNIC Back <Text style={{ color: "#ba1a1a" }}>*</Text>
                   </Text>
                   <View
                     style={{
                       borderRadius: 999,
-                      backgroundColor: "#E6F4F1",
+                      backgroundColor: "#bbeddc",
                       paddingHorizontal: 7,
                       paddingVertical: 2,
                     }}
                   >
-                    <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#0F766E" }}>
+                    <Text style={{ fontSize: 9.5, fontWeight: "700", color: "#00372c" }}>
                       Required
                     </Text>
                   </View>
@@ -2051,8 +2051,8 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 16,
                     borderWidth: 1.5,
                     borderStyle: cnicBackUrl ? "solid" : "dashed",
-                    borderColor: cnicBackUrl ? "#0F766E" : "#CBD5E1",
-                    backgroundColor: "#F8FAFC",
+                    borderColor: cnicBackUrl ? "#00372c" : "#c0c8c4",
+                    backgroundColor: "#f9f9f7",
                     alignItems: "center",
                     justifyContent: "center",
                     padding: 8,
@@ -2060,7 +2060,7 @@ export default function WorkerOnboardingScreen() {
                   }}
                 >
                   {uploadingField === "cnicBack" ? (
-                    <ActivityIndicator size="small" color="#0F766E" />
+                    <ActivityIndicator size="small" color="#00372c" />
                   ) : cnicBackUrl ? (
                     <Image
                       source={{ uri: cnicBackUrl }}
@@ -2069,19 +2069,19 @@ export default function WorkerOnboardingScreen() {
                     />
                   ) : (
                     <View style={{ alignItems: "center", gap: 4 }}>
-                      <Upload size={18} color="#0F766E" />
+                      <Upload size={18} color="#00372c" />
                       <Text
                         style={{
                           fontSize: 12,
                           fontWeight: "700",
-                          color: "#0F766E",
+                          color: "#00372c",
                           textDecorationLine: "underline",
                           marginTop: 2,
                         }}
                       >
                         Upload Back
                       </Text>
-                      <Text style={{ fontSize: 10.5, color: "#94A3B8" }}>Max 5MB</Text>
+                      <Text style={{ fontSize: 10.5, color: "#707975" }}>Max 5MB</Text>
                     </View>
                   )}
                 </Pressable>
@@ -2108,7 +2108,7 @@ export default function WorkerOnboardingScreen() {
                       fontSize: 10.5,
                       fontWeight: "800",
                       letterSpacing: 0.9,
-                      color: "#0F766E",
+                      color: "#00372c",
                       textTransform: "uppercase",
                     }}
                   >
@@ -2119,7 +2119,7 @@ export default function WorkerOnboardingScreen() {
                       marginTop: 2,
                       fontSize: 20,
                       fontWeight: "800",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     Review your profile
@@ -2131,13 +2131,13 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 999,
                     borderWidth: 1,
                     borderColor: "rgba(15, 118, 110, 0.22)",
-                    backgroundColor: "#E6F4F1",
+                    backgroundColor: "#bbeddc",
                     paddingHorizontal: 10,
                     paddingVertical: 3,
                     marginTop: 2,
                   }}
                 >
-                  <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#00372c" }}>
                     Final Step
                   </Text>
                 </View>
@@ -2147,7 +2147,7 @@ export default function WorkerOnboardingScreen() {
                   marginTop: 2,
                   fontSize: 11.5,
                   lineHeight: 16,
-                  color: "#64748B",
+                  color: "#404945",
                 }}
               >
                 Please check your details before submitting for admin verification.
@@ -2159,7 +2159,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "#FFFFFF",
                 paddingHorizontal: 12,
                 paddingVertical: 8,
@@ -2174,13 +2174,13 @@ export default function WorkerOnboardingScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <User size={13} color="#0F766E" />
-                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}>
+                  <User size={13} color="#00372c" />
+                  <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
                     Personal Info
                   </Text>
                 </View>
                 <Pressable onPress={() => setStep(1)} hitSlop={6}>
-                  <Text style={{ fontSize: 11, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 11, fontWeight: "700", color: "#00372c" }}>
                     [Edit]
                   </Text>
                 </Pressable>
@@ -2194,7 +2194,7 @@ export default function WorkerOnboardingScreen() {
                 <View style={{ flex: 1 }}>
                   <Text
                     numberOfLines={1}
-                    style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}
+                    style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}
                   >
                     {fullName || "Worker"}
                   </Text>
@@ -2202,7 +2202,7 @@ export default function WorkerOnboardingScreen() {
                     style={{
                       fontSize: 10.5,
                       fontWeight: "700",
-                      color: avatarUrl ? "#0F766E" : "#94A3B8",
+                      color: avatarUrl ? "#00372c" : "#707975",
                     }}
                   >
                     {avatarUrl ? "✓ Photo Attached" : "No Photo"}
@@ -2210,14 +2210,14 @@ export default function WorkerOnboardingScreen() {
                 </View>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11, color: "#64748B" }}>Phone:</Text>
-                <Text style={{ fontSize: 11, fontWeight: "700", color: "#123B5D" }}>
+                <Text style={{ fontSize: 11, color: "#404945" }}>Phone:</Text>
+                <Text style={{ fontSize: 11, fontWeight: "700", color: "#002018" }}>
                   +92 {displayPhone}
                 </Text>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11, color: "#64748B" }}>City:</Text>
-                <Text style={{ fontSize: 11, fontWeight: "700", color: "#123B5D" }}>
+                <Text style={{ fontSize: 11, color: "#404945" }}>City:</Text>
+                <Text style={{ fontSize: 11, fontWeight: "700", color: "#002018" }}>
                   {city}
                 </Text>
               </View>
@@ -2228,7 +2228,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "#FFFFFF",
                 paddingHorizontal: 13,
                 paddingVertical: 10,
@@ -2243,13 +2243,13 @@ export default function WorkerOnboardingScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <Wrench size={13} color="#0F766E" />
-                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#123B5D" }}>
+                  <Wrench size={13} color="#00372c" />
+                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#002018" }}>
                     Selected Services ({selectedSkills.length})
                   </Text>
                 </View>
                 <Pressable onPress={() => setStep(2)} hitSlop={6}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                     [Edit]
                   </Text>
                 </Pressable>
@@ -2260,12 +2260,12 @@ export default function WorkerOnboardingScreen() {
                     key={s}
                     style={{
                       borderRadius: 999,
-                      backgroundColor: "#E6F4F1",
+                      backgroundColor: "#bbeddc",
                       paddingHorizontal: 10,
                       paddingVertical: 3,
                     }}
                   >
-                    <Text style={{ fontSize: 11, fontWeight: "700", color: "#0F766E" }}>
+                    <Text style={{ fontSize: 11, fontWeight: "700", color: "#00372c" }}>
                       {s}
                     </Text>
                   </View>
@@ -2278,7 +2278,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "#FFFFFF",
                 paddingHorizontal: 13,
                 paddingVertical: 10,
@@ -2294,20 +2294,20 @@ export default function WorkerOnboardingScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <Award size={13} color="#0F766E" />
-                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#123B5D" }}>
+                  <Award size={13} color="#00372c" />
+                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#002018" }}>
                     Experience
                   </Text>
                 </View>
                 <Pressable onPress={() => setStep(3)} hitSlop={6}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                     [Edit]
                   </Text>
                 </Pressable>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11.5, color: "#64748B" }}>Trade Experience:</Text>
-                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#123B5D" }}>
+                <Text style={{ fontSize: 11.5, color: "#404945" }}>Trade Experience:</Text>
+                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#002018" }}>
                   {(() => {
                     const matched = EXP_OPTIONS.find((o) =>
                       isExpBucketSelected(experienceYears, o.value)
@@ -2317,8 +2317,8 @@ export default function WorkerOnboardingScreen() {
                 </Text>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11.5, color: "#64748B" }}>Certificate:</Text>
-                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F766E" }}>
+                <Text style={{ fontSize: 11.5, color: "#404945" }}>Certificate:</Text>
+                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                   {certificateUrl ? "✓ Attached" : "Not Attached"}
                 </Text>
               </View>
@@ -2329,7 +2329,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "#FFFFFF",
                 paddingHorizontal: 13,
                 paddingVertical: 10,
@@ -2345,19 +2345,19 @@ export default function WorkerOnboardingScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <MapPin size={13} color="#0F766E" />
-                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#123B5D" }}>
+                  <MapPin size={13} color="#00372c" />
+                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#002018" }}>
                     Service Coverage
                   </Text>
                 </View>
                 <Pressable onPress={() => setStep(4)} hitSlop={6}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                     [Edit]
                   </Text>
                 </Pressable>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11.5, color: "#64748B" }}>Service Areas:</Text>
+                <Text style={{ fontSize: 11.5, color: "#404945" }}>Service Areas:</Text>
                 <Text
                   numberOfLines={1}
                   style={{
@@ -2365,15 +2365,15 @@ export default function WorkerOnboardingScreen() {
                     textAlign: "right",
                     fontSize: 11.5,
                     fontWeight: "700",
-                    color: "#123B5D",
+                    color: "#002018",
                   }}
                 >
                   {selectedAreas.join(", ")}
                 </Text>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11.5, color: "#64748B" }}>Radius:</Text>
-                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#123B5D" }}>
+                <Text style={{ fontSize: 11.5, color: "#404945" }}>Radius:</Text>
+                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#002018" }}>
                   Up to {coverageRadius} km
                 </Text>
               </View>
@@ -2384,7 +2384,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 borderRadius: 14,
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 backgroundColor: "#FFFFFF",
                 paddingHorizontal: 13,
                 paddingVertical: 10,
@@ -2400,36 +2400,36 @@ export default function WorkerOnboardingScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-                  <CreditCard size={13} color="#0F766E" />
-                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#123B5D" }}>
+                  <CreditCard size={13} color="#00372c" />
+                  <Text style={{ fontSize: 12.5, fontWeight: "800", color: "#002018" }}>
                     NADRA CNIC
                   </Text>
                 </View>
                 <Pressable onPress={() => setStep(5)} hitSlop={6}>
-                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#0F766E" }}>
+                  <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#00372c" }}>
                     [Edit]
                   </Text>
                 </Pressable>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11.5, color: "#64748B" }}>CNIC Front (*):</Text>
+                <Text style={{ fontSize: 11.5, color: "#404945" }}>CNIC Front (*):</Text>
                 <Text
                   style={{
                     fontSize: 11.5,
                     fontWeight: "700",
-                    color: cnicFrontUrl ? "#0F766E" : "#DC2626",
+                    color: cnicFrontUrl ? "#00372c" : "#ba1a1a",
                   }}
                 >
                   {cnicFrontUrl ? "✓ Attached" : "Missing"}
                 </Text>
               </View>
               <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}>
-                <Text style={{ fontSize: 11.5, color: "#64748B" }}>CNIC Back (*):</Text>
+                <Text style={{ fontSize: 11.5, color: "#404945" }}>CNIC Back (*):</Text>
                 <Text
                   style={{
                     fontSize: 11.5,
                     fontWeight: "700",
-                    color: cnicBackUrl ? "#0F766E" : "#DC2626",
+                    color: cnicBackUrl ? "#00372c" : "#ba1a1a",
                   }}
                 >
                   {cnicBackUrl ? "✓ Attached" : "Missing"}
@@ -2454,7 +2454,7 @@ export default function WorkerOnboardingScreen() {
       >
           {error ? (
             <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-              <AlertCircle size={16} color="#DC2626" />
+              <AlertCircle size={16} color="#ba1a1a" />
               <Text className="flex-1 text-xs font-medium text-rose-700">{error}</Text>
             </View>
           ) : null}
@@ -2468,7 +2468,7 @@ export default function WorkerOnboardingScreen() {
                   height: 50,
                   borderRadius: 999,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   backgroundColor: "#FFFFFF",
                   flexDirection: "row",
                   alignItems: "center",
@@ -2477,10 +2477,10 @@ export default function WorkerOnboardingScreen() {
                   paddingHorizontal: 12,
                 }}
               >
-                <ArrowLeft size={15} color="#123B5D" />
+                <ArrowLeft size={15} color="#002018" />
                 <Text
                   numberOfLines={1}
-                  style={{ fontSize: 13.5, fontWeight: "700", color: "#123B5D" }}
+                  style={{ fontSize: 13.5, fontWeight: "700", color: "#002018" }}
                 >
                   Back
                 </Text>
@@ -2495,14 +2495,14 @@ export default function WorkerOnboardingScreen() {
                   flex: 1.5,
                   height: 50,
                   borderRadius: 999,
-                  backgroundColor: "#0F766E",
+                  backgroundColor: "#00372c",
                   flexDirection: "row",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 6,
                   paddingHorizontal: 14,
                   opacity: uploadingField !== null ? 0.6 : 1,
-                  shadowColor: "#0F766E",
+                  shadowColor: "#002018",
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.2,
                   shadowRadius: 8,
@@ -2535,13 +2535,13 @@ export default function WorkerOnboardingScreen() {
                   flex: 1.5,
                   height: 52,
                   borderRadius: 999,
-                  backgroundColor: "#0F766E",
+                  backgroundColor: "#00372c",
                   flexDirection: "row",
                   alignItems: "center",
                   justifyContent: "center",
                   gap: 8,
                   opacity: saving ? 0.7 : 1,
-                  shadowColor: "#0F766E",
+                  shadowColor: "#002018",
                   shadowOffset: { width: 0, height: 4 },
                   shadowOpacity: 0.2,
                   shadowRadius: 8,
@@ -2594,7 +2594,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 fontSize: 14,
                 fontWeight: "800",
-                color: "#123B5D",
+                color: "#002018",
                 marginBottom: 6,
               }}
             >
@@ -2616,19 +2616,19 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 12,
                     paddingHorizontal: 12,
                     paddingVertical: 10,
-                    backgroundColor: selected ? "#E6F4F1" : "#FFFFFF",
+                    backgroundColor: selected ? "#bbeddc" : "#FFFFFF",
                   }}
                 >
                   <Text
                     style={{
                       fontSize: 13.5,
                       fontWeight: selected ? "700" : "500",
-                      color: selected ? "#0F766E" : "#123B5D",
+                      color: selected ? "#00372c" : "#002018",
                     }}
                   >
                     {c}
                   </Text>
-                  {selected ? <Check size={16} color="#0F766E" /> : null}
+                  {selected ? <Check size={16} color="#00372c" /> : null}
                 </Pressable>
               );
             })}
@@ -2666,7 +2666,7 @@ export default function WorkerOnboardingScreen() {
               style={{
                 fontSize: 14,
                 fontWeight: "800",
-                color: "#123B5D",
+                color: "#002018",
                 marginBottom: 6,
               }}
             >
@@ -2688,19 +2688,19 @@ export default function WorkerOnboardingScreen() {
                     borderRadius: 12,
                     paddingHorizontal: 12,
                     paddingVertical: 10,
-                    backgroundColor: selected ? "#E6F4F1" : "#FFFFFF",
+                    backgroundColor: selected ? "#bbeddc" : "#FFFFFF",
                   }}
                 >
                   <Text
                     style={{
                       fontSize: 13.5,
                       fontWeight: selected ? "700" : "500",
-                      color: selected ? "#0F766E" : "#123B5D",
+                      color: selected ? "#00372c" : "#002018",
                     }}
                   >
                     Up to {r} km
                   </Text>
-                  {selected ? <Check size={16} color="#0F766E" /> : null}
+                  {selected ? <Check size={16} color="#00372c" /> : null}
                 </Pressable>
               );
             })}

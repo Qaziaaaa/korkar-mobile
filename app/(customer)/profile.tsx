@@ -43,6 +43,7 @@ import {
 import { http } from "@/lib/api-client";
 import { clearTokens, getAccessToken, getStoredUser } from "@/lib/auth-storage";
 import { unwrapRows } from "@/lib/unwrap-rows";
+import { Shadows } from "@/theme/colors";
 
 type ProfileTab = "personal" | "addresses" | "notifications" | "security";
 
@@ -307,19 +308,19 @@ export default function CustomerProfileScreen() {
     .toUpperCase();
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       {/* Top Bar */}
-      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#F8FAFC]">
+      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#f9f9f7]">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
-          <Text className="text-lg font-extrabold text-[#123B5D]">
+          <Text className="text-lg font-extrabold text-[#002018]">
             Profile & Account
           </Text>
         </View>
@@ -352,9 +353,9 @@ export default function CustomerProfileScreen() {
           {/* Header Banner */}
           <View className="gap-1.5">
             <View className="flex-row items-center gap-2 flex-wrap">
-              <View className="flex-row items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#123B5D]/10">
-                <ShieldCheck size={13} color="#0F766E" />
-                <Text className="text-[11px] font-bold text-[#123B5D]">
+              <View className="flex-row items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#002018]/10">
+                <ShieldCheck size={13} color="#00372c" />
+                <Text className="text-[11px] font-bold text-[#002018]">
                   Verified Customer
                 </Text>
               </View>
@@ -363,34 +364,34 @@ export default function CustomerProfileScreen() {
                 Customer ID CUST-{customerBadgeId}
               </Text>
             </View>
-            <Text className="text-2xl font-extrabold text-[#123B5D]">
+            <Text className="text-2xl font-extrabold text-[#002018]">
               Account Profile
             </Text>
           </View>
 
           {/* Persistent Customer Profile Header Card */}
-          <View className="bg-white rounded-3xl border border-slate-200 p-5 flex-row items-center gap-4">
+          <View style={Shadows.subtleCard} className="bg-white rounded-3xl border border-slate-200 p-5 flex-row items-center gap-4">
             <Pressable onPress={handlePickAvatar} className="relative">
               <Avatar
                 uri={avatarUri}
                 name={fullName || storedUser?.name || "C"}
                 size={68}
               />
-              <View className="absolute bottom-0 right-0 h-6 w-6 rounded-full bg-[#0F766E] items-center justify-center border-2 border-white">
+              <View className="absolute bottom-0 right-0 h-6 w-6 rounded-full bg-[#00372c] items-center justify-center border-2 border-white">
                 <Camera size={11} color="#FFFFFF" />
               </View>
             </Pressable>
 
             <View className="flex-1">
-              <Text className="text-lg font-extrabold text-[#123B5D]">
+              <Text className="text-lg font-extrabold text-[#002018]">
                 {fullName || "Customer"}
               </Text>
               <Text className="text-xs font-medium text-slate-500 mt-0.5">
                 {me?.phone || storedUser?.phone || "Verified Phone"}
               </Text>
               <View className="flex-row items-center gap-1.5 mt-1.5">
-                <CheckCircle2 size={12} color="#16A34A" />
-                <Text className="text-[11px] font-bold text-[#16A34A]">
+                <CheckCircle2 size={12} color="#2a6959" />
+                <Text className="text-[11px] font-bold text-[#2a6959]">
                   Phone Verified • {city}
                 </Text>
               </View>
@@ -414,14 +415,14 @@ export default function CustomerProfileScreen() {
                     onPress={() => setActiveTab(t.key as ProfileTab)}
                     className={`flex-row items-center gap-1.5 rounded-xl px-3.5 py-2 border ${
                       active
-                        ? "bg-[#0F766E] border-[#0F766E]"
+                        ? "bg-[#00372c] border-[#00372c]"
                         : "bg-white border-slate-200"
                     }`}
                   >
-                    <Icon size={14} color={active ? "#FFFFFF" : "#64748B"} />
+                    <Icon size={14} color={active ? "#FFFFFF" : "#404945"} />
                     <Text
                       className={`text-xs font-bold ${
-                        active ? "text-white" : "text-[#123B5D]"
+                        active ? "text-white" : "text-[#002018]"
                       }`}
                     >
                       {t.label}
@@ -434,23 +435,23 @@ export default function CustomerProfileScreen() {
 
           {/* TAB 1: PERSONAL */}
           {activeTab === "personal" ? (
-            <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5">
-              <Text className="text-base font-extrabold text-[#123B5D]">
+            <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Personal Information
               </Text>
               <View>
-                <Text className="text-xs font-bold text-[#123B5D] mb-1">
+                <Text className="text-xs font-bold text-[#002018] mb-1">
                   Full Name
                 </Text>
                 <TextInput
                   value={fullName}
                   onChangeText={setFullName}
                   placeholder="Your full name"
-                  className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#123B5D]"
+                  className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#002018]"
                 />
               </View>
               <View>
-                <Text className="text-xs font-bold text-[#123B5D] mb-1">
+                <Text className="text-xs font-bold text-[#002018] mb-1">
                   Email Address (Optional)
                 </Text>
                 <TextInput
@@ -459,17 +460,17 @@ export default function CustomerProfileScreen() {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   placeholder="you@example.com"
-                  className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#123B5D]"
+                  className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#002018]"
                 />
               </View>
               <View>
-                <Text className="text-xs font-bold text-[#123B5D] mb-1">
+                <Text className="text-xs font-bold text-[#002018] mb-1">
                   Primary City
                 </Text>
                 <TextInput
                   value={city}
                   onChangeText={setCity}
-                  className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#123B5D]"
+                  className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-[#002018]"
                 />
               </View>
               <Button loading={saving} onPress={handleSaveProfile}>
@@ -484,11 +485,12 @@ export default function CustomerProfileScreen() {
               {addresses.map((addr) => (
                 <View
                   key={addr.id}
+                  style={Shadows.subtleCard}
                   className="bg-white rounded-2xl border border-slate-200 p-4 flex-row items-center justify-between gap-3"
                 >
                   <View className="flex-1">
                     <View className="flex-row items-center gap-1.5">
-                      <Text className="text-xs font-extrabold uppercase text-[#0F766E]">
+                      <Text className="text-xs font-extrabold uppercase text-[#00372c]">
                         {addr.label || "Saved Address"}
                       </Text>
                       {(addr as { isDefault?: boolean }).isDefault ? (
@@ -499,7 +501,7 @@ export default function CustomerProfileScreen() {
                         </View>
                       ) : null}
                     </View>
-                    <Text className="text-sm font-bold text-[#123B5D] mt-0.5">
+                    <Text className="text-sm font-bold text-[#002018] mt-0.5">
                       {addr.address}
                     </Text>
                     {addr.area ? (
@@ -512,7 +514,7 @@ export default function CustomerProfileScreen() {
                         onPress={() => handleSetDefaultAddress(addr)}
                         className="px-2.5 py-1.5 rounded-xl bg-slate-100"
                       >
-                        <Text className="text-[10px] font-bold text-[#123B5D]">
+                        <Text className="text-[10px] font-bold text-[#002018]">
                           Set Default
                         </Text>
                       </Pressable>
@@ -526,7 +528,7 @@ export default function CustomerProfileScreen() {
                       }}
                       className="px-2.5 py-1.5 rounded-xl bg-teal-50"
                     >
-                      <Text className="text-[10px] font-bold text-[#0F766E]">
+                      <Text className="text-[10px] font-bold text-[#00372c]">
                         Edit
                       </Text>
                     </Pressable>
@@ -534,39 +536,39 @@ export default function CustomerProfileScreen() {
                       onPress={() => handleDeleteAddress(addr.id)}
                       className="h-8 w-8 rounded-xl bg-rose-50 items-center justify-center"
                     >
-                      <Trash2 size={14} color="#DC2626" />
+                      <Trash2 size={14} color="#ba1a1a" />
                     </Pressable>
                   </View>
                 </View>
               ))}
 
-              <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3">
-                <Text className="text-sm font-extrabold text-[#123B5D]">
+              <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-3">
+                <Text className="text-sm font-extrabold text-[#002018]">
                   {editingAddrId ? "Edit Address" : "Add New Address"}
                 </Text>
                 <TextInput
                   value={newLabel}
                   onChangeText={setNewLabel}
                   placeholder="Label (e.g. Home, Office)"
-                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#123B5D]"
+                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#002018]"
                 />
                 <TextInput
                   value={newArea}
                   onChangeText={setNewArea}
                   placeholder="Area (e.g. Hayatabad)"
-                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#123B5D]"
+                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#002018]"
                 />
                 <TextInput
                   value={newStreet}
                   onChangeText={setNewStreet}
                   placeholder="House #, Street #, Sector"
-                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#123B5D]"
+                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#002018]"
                 />
                 <TextInput
                   value={newLandmark}
                   onChangeText={setNewLandmark}
                   placeholder="Nearest Landmark (Optional)"
-                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#123B5D]"
+                  className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs text-[#002018]"
                 />
                 <Button loading={addingAddr} onPress={handleAddAddress}>
                   <Plus size={15} color="#FFFFFF" />
@@ -580,8 +582,8 @@ export default function CustomerProfileScreen() {
 
           {/* TAB 3: NOTIFICATIONS */}
           {activeTab === "notifications" ? (
-            <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5">
-              <Text className="text-base font-extrabold text-[#123B5D]">
+            <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-3.5">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Notification Preferences
               </Text>
               {(
@@ -596,13 +598,13 @@ export default function CustomerProfileScreen() {
                 ] as const
               ).map((item) => (
                 <View key={item.key} className="flex-row items-center justify-between py-0.5">
-                  <Text className="text-xs font-semibold text-[#123B5D] flex-1 pr-2">
+                  <Text className="text-xs font-semibold text-[#002018] flex-1 pr-2">
                     {item.label}
                   </Text>
                   <Switch
                     value={Boolean(notifMap[item.key])}
                     onValueChange={(v) => handleToggleNotif(item.key, v)}
-                    trackColor={{ false: "#CBD5E1", true: "#0F766E" }}
+                    trackColor={{ false: "#c0c8c4", true: "#00372c" }}
                   />
                 </View>
               ))}
@@ -611,13 +613,13 @@ export default function CustomerProfileScreen() {
 
           {/* TAB 4: SECURITY */}
           {activeTab === "security" ? (
-            <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3">
-              <Text className="text-base font-extrabold text-[#123B5D]">
+            <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-3">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Account & Security
               </Text>
-              <View className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex-row items-center justify-between">
+              <View style={Shadows.innerCard} className="rounded-xl bg-slate-50 border border-slate-200 p-3 flex-row items-center justify-between">
                 <View>
-                  <Text className="text-xs font-bold text-[#123B5D]">
+                  <Text className="text-xs font-bold text-[#002018]">
                     Current Mobile Session
                   </Text>
                   <Text className="text-[11px] text-slate-500">
@@ -632,27 +634,27 @@ export default function CustomerProfileScreen() {
                 value={currentPw}
                 onChangeText={setCurrentPw}
                 placeholder="Current password"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor="#707975"
                 secureTextEntry
-                className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#123B5D]"
+                className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#002018]"
               />
               <TextInput
                 value={newPw}
                 onChangeText={setNewPw}
                 placeholder="New password (min 8 chars)"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor="#707975"
                 secureTextEntry
-                className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#123B5D]"
+                className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#002018]"
               />
               <TextInput
                 value={confirmPw}
                 onChangeText={setConfirmPw}
                 placeholder="Confirm new password"
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor="#707975"
                 secureTextEntry
-                className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#123B5D]"
+                className="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-[#002018]"
               />
-              <Button loading={changingPw} onPress={handleChangePassword} className="bg-[#0F766E]">
+              <Button loading={changingPw} onPress={handleChangePassword} className="bg-[#00372c]">
                 Update Password
               </Button>
               <Button

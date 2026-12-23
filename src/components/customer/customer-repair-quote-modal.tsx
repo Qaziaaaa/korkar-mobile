@@ -17,6 +17,7 @@ import {
   rejectRepairQuote,
 } from "@/features/customer/customer-api";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 export function CustomerRepairQuoteModal({
   visible,
@@ -73,11 +74,11 @@ export function CustomerRepairQuoteModal({
         className="flex-1 items-center justify-center bg-slate-900/70 px-4"
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <View className="w-full max-w-sm bg-white rounded-3xl p-5 gap-3.5">
+        <View style={Shadows.modalSheet} className="w-full max-w-sm bg-white rounded-3xl p-5 gap-3.5">
           <View className="flex-row items-center justify-between border-b border-slate-100 pb-3">
             <View className="flex-row items-center gap-2">
-              <Wrench size={18} color="#0F766E" />
-              <Text className="text-base font-extrabold text-[#123B5D]">
+              <Wrench size={18} color="#00372c" />
+              <Text className="text-base font-extrabold text-[#002018]">
                 Repair Quote Proposed
               </Text>
             </View>
@@ -90,7 +91,7 @@ export function CustomerRepairQuoteModal({
 
           {workerName || workerPhone ? (
             <View className="flex-row items-center justify-between rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5">
-              <Text className="text-xs font-bold text-[#123B5D]">
+              <Text className="text-xs font-bold text-[#002018]">
                 {workerName || "Assigned Technician"}
               </Text>
               {workerPhone ? (
@@ -105,11 +106,11 @@ export function CustomerRepairQuoteModal({
             </View>
           ) : null}
 
-          <View className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-4 gap-2">
+          <View className="rounded-2xl bg-[#f9f9f7] border border-slate-200 p-4 gap-2">
             <Text className="text-xs font-bold uppercase text-slate-400">
               Quoted Repair Charge
             </Text>
-            <Text className="text-3xl font-black text-[#0F766E]">
+            <Text className="text-3xl font-black text-[#00372c]">
               {formatRs(proposedAmount)}
             </Text>
             {description ? (
@@ -129,8 +130,8 @@ export function CustomerRepairQuoteModal({
                 </Text>
               </View>
               <View className="flex-row justify-between pt-1 border-t border-slate-200/70">
-                <Text className="text-xs font-bold text-[#123B5D]">Total Payable</Text>
-                <Text className="text-xs font-extrabold text-[#0F766E]">
+                <Text className="text-xs font-bold text-[#002018]">Total Payable</Text>
+                <Text className="text-xs font-extrabold text-[#00372c]">
                   {formatRs(visitCharge + proposedAmount)}
                 </Text>
               </View>
@@ -139,7 +140,7 @@ export function CustomerRepairQuoteModal({
 
           {counterMode ? (
             <View className="gap-2">
-              <Text className="text-xs font-bold text-[#123B5D]">
+              <Text className="text-xs font-bold text-[#002018]">
                 Your Counter Offer (Rs.)
               </Text>
               <TextInput
@@ -147,20 +148,20 @@ export function CustomerRepairQuoteModal({
                 onChangeText={setCounterAmount}
                 keyboardType="numeric"
                 placeholder="Enter counter amount"
-                className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-bold text-[#123B5D]"
+                className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-bold text-[#002018]"
               />
             </View>
           ) : null}
 
           {error ? (
             <View className="flex-row items-center gap-2 rounded-xl bg-error/10 p-3">
-              <AlertCircle size={15} color="#DC2626" />
+              <AlertCircle size={15} color="#ba1a1a" />
               <Text className="flex-1 text-xs font-medium text-error">{error}</Text>
             </View>
           ) : null}
 
           <View className="flex-row items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 p-2.5">
-            <ShieldCheck size={14} color="#D97706" />
+            <ShieldCheck size={14} color="#855400" />
             <Text className="text-[11px] text-amber-800 flex-1">
               Declining this repair quote only charges the diagnostic visit fee ({formatRs(visitCharge)}).
             </Text>
@@ -176,7 +177,7 @@ export function CustomerRepairQuoteModal({
                 Cancel
               </Button>
               <Button
-                className="flex-1 bg-[#0F766E]"
+                className="flex-1 bg-[#00372c]"
                 loading={loading}
                 onPress={() => handleAction("counter", Number(counterAmount))}
               >
@@ -186,7 +187,7 @@ export function CustomerRepairQuoteModal({
           ) : (
             <View className="gap-2.5">
               <Button
-                className="bg-[#0F766E]"
+                className="bg-[#00372c]"
                 loading={loading}
                 onPress={() => handleAction("accept")}
               >

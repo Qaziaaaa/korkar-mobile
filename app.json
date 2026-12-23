@@ -9,7 +9,7 @@
     "splash": {
       "image": "./assets/splash-full.png",
       "resizeMode": "cover",
-      "backgroundColor": "#0D4A3E"
+      "backgroundColor": "#002018"
     },
     "userInterfaceStyle": "light",
     "ios": {
@@ -33,7 +33,7 @@
         "CAMERA"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#0D4A3E",
+        "backgroundColor": "#002018",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

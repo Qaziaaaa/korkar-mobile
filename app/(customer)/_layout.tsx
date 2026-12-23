@@ -4,6 +4,7 @@ import { Tabs, useRouter } from "expo-router";
 import { Briefcase, Home } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Shadows } from "@/theme/colors";
 import { getAccessToken } from "@/lib/auth-storage";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
@@ -38,8 +39,8 @@ function CustomerBottomBar({
 
   return (
     <View
-      style={{ paddingBottom: Math.max(insets.bottom, 8) }}
-      className="flex-row items-center justify-around border-t border-slate-200 bg-white px-6 pt-2"
+      style={[{ paddingBottom: Math.max(insets.bottom, 8) }, Shadows.bottomNav]}
+      className="flex-row items-center justify-around border-t border-[#c0c8c4] bg-white px-6 pt-2"
     >
       {tabs.map((tab) => {
         const isActive = currentRoute === tab.name;
@@ -59,19 +60,19 @@ function CustomerBottomBar({
               }
             }}
             className={`flex-1 flex-col items-center justify-center gap-1 py-2 px-3 rounded-2xl ${
-              isActive ? "bg-[#0F766E]/10" : "bg-transparent"
+              isActive ? "bg-[#bbeddc]/60" : "bg-transparent"
             }`}
           >
             <Icon
               size={20}
-              color={isActive ? "#0F766E" : "#64748B"}
+              color={isActive ? "#002018" : "#707975"}
               strokeWidth={isActive ? 2.5 : 2}
             />
             <Text
               className={`text-xs leading-none ${
                 isActive
-                  ? "font-bold text-[#0F766E]"
-                  : "font-medium text-slate-500"
+                  ? "font-bold text-[#002018]"
+                  : "font-medium text-[#404945]"
               }`}
             >
               {tab.label}

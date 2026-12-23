@@ -72,8 +72,8 @@ export default function WorkerTabsLayout() {
 
   if (!authChecked || !authorized) {
     return (
-      <View className="flex-1 items-center justify-center bg-[#F8FAFC]">
-        <ActivityIndicator size="large" color="#0F8B8D" />
+      <View className="flex-1 items-center justify-center bg-[#f9f9f7]">
+        <ActivityIndicator size="large" color="#00372c" />
       </View>
     );
   }
@@ -83,20 +83,24 @@ export default function WorkerTabsLayout() {
       backBehavior="history"
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: "#0F8B8D",
-        tabBarInactiveTintColor: "#64748B",
+        tabBarActiveTintColor: "#002018",
+        tabBarInactiveTintColor: "#707975",
         tabBarActiveBackgroundColor: "transparent",
         tabBarItemStyle: {
           paddingVertical: 4,
         },
         tabBarStyle: {
           backgroundColor: "#FFFFFF",
-          borderTopColor: "#E2E8F0",
+          borderTopColor: "#c0c8c4",
           borderTopWidth: 1,
           height: 54 + bottomPad,
           paddingBottom: bottomPad,
           paddingTop: 4,
-          elevation: 0,
+          shadowColor: "#002018",
+          shadowOffset: { width: 0, height: -4 },
+          shadowOpacity: 0.06,
+          shadowRadius: 12,
+          elevation: 8,
         },
         tabBarLabelStyle: {
           fontSize: 11,

@@ -84,12 +84,12 @@ export function VoiceNotePlayer({
           width: 18,
           height: 18,
           borderRadius: 999,
-          backgroundColor: isMine ? "#123B5D" : "#FFFFFF",
+          backgroundColor: isMine ? "#002018" : "#FFFFFF",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <Mic size={12} color={isMine ? "#38BDF8" : "#0F8B8D"} />
+        <Mic size={12} color={isMine ? "#9fd1c1" : "#00372c"} />
       </View>
     </View>
   );
@@ -108,14 +108,14 @@ export function VoiceNotePlayer({
       {status.playing ? (
         <Pause
           size={20}
-          color={isMine ? "#E2E8F0" : "#64748B"}
-          fill={isMine ? "#E2E8F0" : "#64748B"}
+          color={isMine ? "#c0c8c4" : "#404945"}
+          fill={isMine ? "#c0c8c4" : "#404945"}
         />
       ) : (
         <Play
           size={20}
-          color={isMine ? "#E2E8F0" : "#64748B"}
-          fill={isMine ? "#E2E8F0" : "#64748B"}
+          color={isMine ? "#c0c8c4" : "#404945"}
+          fill={isMine ? "#c0c8c4" : "#404945"}
         />
       )}
     </Pressable>
@@ -141,7 +141,7 @@ export function VoiceNotePlayer({
             width: 11,
             height: 11,
             borderRadius: 999,
-            backgroundColor: isMine ? "#38BDF8" : "#0F8B8D",
+            backgroundColor: isMine ? "#9fd1c1" : "#00372c",
           }}
         />
         {DEFAULT_WAVEFORM.map((h, i) => {
@@ -156,11 +156,11 @@ export function VoiceNotePlayer({
                 borderRadius: 999,
                 backgroundColor: isMine
                   ? isPlayed
-                    ? "#38BDF8"
+                    ? "#9fd1c1"
                     : "rgba(255,255,255,0.34)"
                   : isPlayed
-                  ? "#0F8B8D"
-                  : "#CBD5E1",
+                  ? "#00372c"
+                  : "#c0c8c4",
               }}
             />
           );
@@ -180,7 +180,7 @@ export function VoiceNotePlayer({
             style={{
               fontSize: 10.5,
               fontWeight: "500",
-              color: isMine ? "#CBD5E1" : "#64748B",
+              color: isMine ? "#c0c8c4" : "#404945",
             }}
           >
             {formatSecs(displaySecs)}
@@ -190,7 +190,7 @@ export function VoiceNotePlayer({
               <Text
                 style={{
                   fontSize: 10.5,
-                  color: isMine ? "#CBD5E1" : "#64748B",
+                  color: isMine ? "#c0c8c4" : "#404945",
                 }}
               >
                 {timestamp}
@@ -198,14 +198,14 @@ export function VoiceNotePlayer({
             ) : null}
             {isMine ? (
               isRead ? (
-                <CheckCheck size={13} color="#38BDF8" />
+                <CheckCheck size={13} color="#9fd1c1" />
               ) : (
-                <Check size={13} color="#94A3B8" />
+                <Check size={13} color="#707975" />
               )
             ) : null}
             {onDelete ? (
               <Pressable onPress={onDelete} hitSlop={6}>
-                <Trash2 size={12} color="#DC2626" />
+                <Trash2 size={12} color="#ba1a1a" />
               </Pressable>
             ) : null}
           </View>
@@ -225,13 +225,13 @@ export function VoiceNotePlayer({
         borderRadius: 16,
         ...(isMine
           ? {
-              backgroundColor: "#123B5D",
+              backgroundColor: "#002018",
               borderBottomRightRadius: 4,
             }
           : {
               backgroundColor: "#FFFFFF",
               borderWidth: 1,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               borderBottomLeftRadius: 4,
             }),
       }}
@@ -350,61 +350,112 @@ export function VoiceNoteRecorder({
   };
 
   return (
-    <View className="bg-white rounded-xl p-2.5 gap-2">
-      <View className="flex-row items-center justify-between gap-1">
-        <View className="flex-row items-center gap-1.5">
-          <Volume2 size={14} color="#0F8B8D" />
-          <Text className="text-xs font-bold text-[#123B5D]">Voice Note</Text>
-        </View>
-        <View className="bg-slate-50 px-2 py-0.5 rounded-full">
-          <Text className="text-[10px] font-medium text-slate-500">
-            Up to 2 mins
-          </Text>
-        </View>
-      </View>
-
+    <View style={{ gap: 6 }}>
       {isRecording ? (
-        <View className="gap-2.5 bg-rose-50 border border-red-200 rounded-2xl p-3">
-          <View className="flex-row items-center justify-between gap-2">
-            <View className="flex-row items-center gap-2">
-              <View className="h-2.5 w-2.5 rounded-full bg-red-600" />
-              <Text className="text-xs font-extrabold text-red-700 uppercase tracking-wide">
-                Recording...
+        <View
+          style={{
+            backgroundColor: "#002018",
+            borderRadius: 18,
+            paddingHorizontal: 14,
+            paddingVertical: 12,
+            gap: 10,
+            shadowColor: "#002018",
+            shadowOffset: { width: 0, height: 4 },
+            shadowOpacity: 0.2,
+            shadowRadius: 8,
+            elevation: 4,
+          }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
+              <View
+                style={{
+                  width: 8,
+                  height: 8,
+                  borderRadius: 999,
+                  backgroundColor: "#fcaa33",
+                }}
+              />
+              <Text style={{ fontSize: 12, fontWeight: "700", color: "#FFFFFF" }}>
+                Listening...
               </Text>
             </View>
-            <View className="flex-row items-center gap-1 bg-white/80 px-2 py-0.5 rounded-md border border-red-200">
-              <Text className="text-xs font-bold text-red-700">
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 3,
+                backgroundColor: "#00372c",
+                paddingHorizontal: 9,
+                paddingVertical: 3,
+                borderRadius: 999,
+              }}
+            >
+              <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#bbeddc" }}>
                 {formatSecs(elapsed)}
               </Text>
-              <Text className="text-xs text-red-400">/ 2:00</Text>
+              <Text style={{ fontSize: 10.5, color: "#71a192" }}>/ 2:00</Text>
             </View>
           </View>
 
-          <View className="flex-row items-center justify-between gap-1 h-10 px-1.5 bg-white/80 rounded-xl border border-red-100">
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 3,
+              height: 32,
+              paddingHorizontal: 10,
+              backgroundColor: "#00372c",
+              borderRadius: 12,
+            }}
+          >
             {liveWave.map((h, i) => (
               <View
                 key={i}
-                style={{ height: `${h}%` }}
-                className="flex-1 rounded-full bg-red-500"
+                style={{
+                  width: 2.5,
+                  height: `${Math.max(22, h)}%`,
+                  borderRadius: 999,
+                  backgroundColor: i % 3 === 0 ? "#fcaa33" : "#9fd1c1",
+                }}
               />
             ))}
           </View>
 
-          <View className="flex-row items-center justify-between gap-2 pt-0.5">
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
             <Pressable
               onPress={cancelRecording}
-              className="flex-row items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-200 bg-white"
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                paddingHorizontal: 12,
+                paddingVertical: 8,
+                borderRadius: 12,
+                backgroundColor: "rgba(255,255,255,0.1)",
+              }}
             >
-              <Trash2 size={12} color="#DC2626" />
-              <Text className="text-[11px] font-bold text-red-600">Discard</Text>
+              <Trash2 size={13} color="#ffdad6" />
+              <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#FFFFFF" }}>
+                Discard
+              </Text>
             </Pressable>
             <Pressable
               onPress={stopRecording}
-              className="flex-row items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-red-600"
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                paddingHorizontal: 16,
+                paddingVertical: 8,
+                borderRadius: 12,
+                backgroundColor: "#fcaa33",
+              }}
             >
-              <Square size={11} color="#FFFFFF" />
-              <Text className="text-[11px] font-bold text-white">
-                Stop Recording
+              <Square size={11} color="#002018" fill="#002018" />
+              <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
+                Save Voice
               </Text>
             </Pressable>
           </View>
@@ -418,17 +469,36 @@ export function VoiceNoteRecorder({
       ) : (
         <Pressable
           onPress={startRecording}
-          className="w-full py-3.5 px-3 rounded-2xl bg-teal-50/40 border border-dashed border-teal-300 items-center justify-center gap-1.5"
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 12,
+            backgroundColor: "#FFFFFF",
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: "#c0c8c4",
+            paddingHorizontal: 12,
+            paddingVertical: 11,
+          }}
         >
-          <View className="h-9 w-9 rounded-full bg-[#0F8B8D]/10 items-center justify-center">
-            <Mic size={18} color="#0F8B8D" />
+          <View
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 999,
+              backgroundColor: "#00372c",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Mic size={18} color="#FFFFFF" />
           </View>
-          <View className="items-center">
-            <Text className="text-xs font-bold text-[#123B5D]">
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 13, fontWeight: "800", color: "#1a1c1b" }}>
               Tap to Record Voice Note
             </Text>
-            <Text className="text-[10px] font-medium text-slate-500 mt-0.5">
-              Describe the problem in your own words
+            <Text style={{ fontSize: 11, color: "#404945", marginTop: 1 }}>
+              Describe the problem in your own words · Up to 2 mins
             </Text>
           </View>
         </Pressable>

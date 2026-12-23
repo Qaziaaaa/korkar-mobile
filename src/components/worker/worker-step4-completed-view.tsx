@@ -23,6 +23,7 @@ import {
   type WorkerJobItem,
 } from "@/features/worker/worker-api";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 const REVIEW_TAGS = [
   "Polite & Cooperative",
@@ -79,7 +80,7 @@ export function WorkerStep4CompletedView({
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top", "bottom"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top", "bottom"]}>
       {/* Top Customer Mini Bar */}
       <View
         style={{
@@ -87,7 +88,7 @@ export function WorkerStep4CompletedView({
           alignItems: "center",
           backgroundColor: "#FFFFFF",
           borderBottomWidth: 1,
-          borderBottomColor: "#E2E8F0",
+          borderBottomColor: "#c0c8c4",
           paddingHorizontal: 16,
           paddingVertical: 12,
           gap: 10,
@@ -98,9 +99,9 @@ export function WorkerStep4CompletedView({
             width: 38,
             height: 38,
             borderRadius: 999,
-            backgroundColor: "#F1F5F9",
+            backgroundColor: "#f4f4f2",
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             alignItems: "center",
             justifyContent: "center",
             overflow: "hidden",
@@ -113,7 +114,7 @@ export function WorkerStep4CompletedView({
               size={38}
             />
           ) : (
-            <Text style={{ fontSize: 12, fontWeight: "800", color: "#123B5D" }}>
+            <Text style={{ fontSize: 12, fontWeight: "800", color: "#002018" }}>
               {customerName.slice(0, 2).toUpperCase()}
             </Text>
           )}
@@ -121,14 +122,14 @@ export function WorkerStep4CompletedView({
         <View style={{ flex: 1 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
             <Text
-              style={{ fontSize: 13, fontWeight: "800", color: "#123B5D" }}
+              style={{ fontSize: 13, fontWeight: "800", color: "#002018" }}
               numberOfLines={1}
             >
               {customerName}
             </Text>
-            <ShieldCheck size={14} color="#16A34A" />
+            <ShieldCheck size={14} color="#2a6959" />
           </View>
-          <Text style={{ fontSize: 11, color: "#64748B" }} numberOfLines={1}>
+          <Text style={{ fontSize: 11, color: "#404945" }} numberOfLines={1}>
             {areaCity}
           </Text>
         </View>
@@ -137,22 +138,25 @@ export function WorkerStep4CompletedView({
       <ScrollView contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 36 }}>
         {/* Card 1: Job Completed & Settled Summary */}
         <View
-          style={{
-            borderRadius: 24,
-            borderWidth: 1,
-            borderColor: "#E2E8F0",
-            backgroundColor: "#FFFFFF",
-            padding: 22,
-            alignItems: "center",
-            gap: 10,
-          }}
+          style={[
+            {
+              borderRadius: 24,
+              borderWidth: 1,
+              borderColor: "#c0c8c4",
+              backgroundColor: "#FFFFFF",
+              padding: 22,
+              alignItems: "center",
+              gap: 10,
+            },
+            Shadows.elevatedCard,
+          ]}
         >
           <View
             style={{
               width: 64,
               height: 64,
               borderRadius: 999,
-              backgroundColor: "#ECFDF5",
+              backgroundColor: "#bbeddc",
               alignItems: "center",
               justifyContent: "center",
             }}
@@ -164,28 +168,31 @@ export function WorkerStep4CompletedView({
             style={{
               fontSize: 18,
               fontWeight: "900",
-              color: "#0F172A",
+              color: "#1a1c1b",
               textAlign: "center",
               marginTop: 2,
             }}
           >
             Job Completed & Settled! 🎉
           </Text>
-          <Text style={{ fontSize: 12, color: "#64748B", textAlign: "center" }}>
+          <Text style={{ fontSize: 12, color: "#404945", textAlign: "center" }}>
             Payment collected directly from customer.
           </Text>
 
           <View
-            style={{
-              width: "100%",
-              marginTop: 6,
-              borderRadius: 16,
-              backgroundColor: "rgba(236, 253, 245, 0.8)",
-              borderWidth: 1,
-              borderColor: "#A7F3D0",
-              padding: 14,
-              gap: 8,
-            }}
+            style={[
+              {
+                width: "100%",
+                marginTop: 6,
+                borderRadius: 16,
+                backgroundColor: "rgba(236, 253, 245, 0.8)",
+                borderWidth: 1,
+                borderColor: "#A7F3D0",
+                padding: 14,
+                gap: 8,
+              },
+              Shadows.innerCard,
+            ]}
           >
             <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
               <Text style={{ fontSize: 12, color: "#065F46" }}>
@@ -229,20 +236,23 @@ export function WorkerStep4CompletedView({
 
         {/* Card 2: Rate Your Experience */}
         <View
-          style={{
-            borderRadius: 24,
-            borderWidth: 1,
-            borderColor: "#E2E8F0",
-            backgroundColor: "#FFFFFF",
-            padding: 18,
-            gap: 14,
-          }}
+          style={[
+            {
+              borderRadius: 24,
+              borderWidth: 1,
+              borderColor: "#c0c8c4",
+              backgroundColor: "#FFFFFF",
+              padding: 18,
+              gap: 14,
+            },
+            Shadows.subtleCard,
+          ]}
         >
           <Text
             style={{
               fontSize: 13.5,
               fontWeight: "800",
-              color: "#0F172A",
+              color: "#1a1c1b",
               textAlign: "center",
             }}
           >
@@ -254,7 +264,7 @@ export function WorkerStep4CompletedView({
               <Pressable key={star} onPress={() => setRating(star)} style={{ padding: 2 }}>
                 <Star
                   size={30}
-                  color={star <= rating ? "#FBBF24" : "#CBD5E1"}
+                  color={star <= rating ? "#FBBF24" : "#c0c8c4"}
                   fill={star <= rating ? "#FBBF24" : "transparent"}
                 />
               </Pressable>
@@ -280,15 +290,15 @@ export function WorkerStep4CompletedView({
                     paddingVertical: 7,
                     borderRadius: 999,
                     borderWidth: 1,
-                    backgroundColor: active ? "#123B5D" : "#FFFFFF",
-                    borderColor: active ? "#123B5D" : "#E2E8F0",
+                    backgroundColor: active ? "#002018" : "#FFFFFF",
+                    borderColor: active ? "#002018" : "#c0c8c4",
                   }}
                 >
                   <Text
                     style={{
                       fontSize: 11,
                       fontWeight: "700",
-                      color: active ? "#FFFFFF" : "#475569",
+                      color: active ? "#FFFFFF" : "#404945",
                     }}
                   >
                     {tag}
@@ -305,64 +315,69 @@ export function WorkerStep4CompletedView({
             numberOfLines={2}
             textAlignVertical="top"
             placeholder="Write a note or comment (optional)..."
-            placeholderTextColor="#94A3B8"
-            style={{
-              minHeight: 72,
-              borderRadius: 12,
-              borderWidth: 1,
-              borderColor: "#E2E8F0",
-              backgroundColor: "#F8FAFC",
-              padding: 12,
-              fontSize: 12.5,
-              color: "#1E293B",
-            }}
+            placeholderTextColor="#707975"
+            style={[
+              {
+                minHeight: 72,
+                borderRadius: 12,
+                borderWidth: 1,
+                borderColor: "#c0c8c4",
+                backgroundColor: "#f9f9f7",
+                padding: 12,
+                fontSize: 12.5,
+                color: "#1a1c1b",
+              },
+              Shadows.innerCard,
+            ]}
           />
         </View>
 
         {error ? (
           <View className="flex-row items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3">
-            <AlertCircle size={15} color="#DC2626" />
+            <AlertCircle size={15} color="#ba1a1a" />
             <Text className="flex-1 text-xs font-medium text-rose-700">{error}</Text>
           </View>
         ) : null}
 
         {/* Submit Rating & Return CTA */}
-        <Pressable
-          disabled={submitting}
-          onPress={() => void handleSubmitAndReturn()}
-          style={{
-            borderRadius: 16,
-            overflow: "hidden",
-            height: 54,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "#123B5D",
-            opacity: submitting ? 0.8 : 1,
-          }}
-        >
-          <Svg
-            width="100%"
-            height="100%"
-            style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+        <View style={[{ borderRadius: 16 }, Shadows.primaryButton]}>
+          <Pressable
+            disabled={submitting}
+            onPress={() => void handleSubmitAndReturn()}
+            style={{
+              borderRadius: 16,
+              overflow: "hidden",
+              height: 54,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: "#002018",
+              opacity: submitting ? 0.8 : 1,
+            }}
           >
-            <Defs>
-              <LinearGradient id="completedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <Stop offset="0%" stopColor="#123B5D" />
-                <Stop offset="100%" stopColor="#0F8B8D" />
-              </LinearGradient>
-            </Defs>
-            <Rect x="0" y="0" width="100%" height="100%" fill="url(#completedGrad)" />
-          </Svg>
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-            {submitting ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
-            ) : null}
-            <Text style={{ fontSize: 15, fontWeight: "800", color: "#FFFFFF" }}>
-              {submitting ? "Saving Feedback..." : "Submit Rating & Return"}
-            </Text>
-            {!submitting ? <ArrowRight size={16} color="#FFFFFF" /> : null}
-          </View>
-        </Pressable>
+            <Svg
+              width="100%"
+              height="100%"
+              style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+            >
+              <Defs>
+                <LinearGradient id="completedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <Stop offset="0%" stopColor="#002018" />
+                  <Stop offset="100%" stopColor="#00372c" />
+                </LinearGradient>
+              </Defs>
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#completedGrad)" />
+            </Svg>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+              {submitting ? (
+                <ActivityIndicator size="small" color="#FFFFFF" />
+              ) : null}
+              <Text style={{ fontSize: 15, fontWeight: "800", color: "#FFFFFF" }}>
+                {submitting ? "Saving Feedback..." : "Submit Rating & Return"}
+              </Text>
+              {!submitting ? <ArrowRight size={16} color="#FFFFFF" /> : null}
+            </View>
+          </Pressable>
+        </View>
 
         <Pressable onPress={onDone} style={{ paddingVertical: 4 }}>
           <Text
@@ -370,7 +385,7 @@ export function WorkerStep4CompletedView({
               textAlign: "center",
               fontSize: 12,
               fontWeight: "600",
-              color: "#94A3B8",
+              color: "#707975",
             }}
           >
             Skip review and return

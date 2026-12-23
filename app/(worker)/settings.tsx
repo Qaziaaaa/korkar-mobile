@@ -126,16 +126,16 @@ export default function WorkerSettingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
-          <Text className="text-lg font-extrabold text-[#123B5D]">Settings</Text>
+          <Text className="text-lg font-extrabold text-[#002018]">Settings</Text>
         </View>
       </View>
 
@@ -143,8 +143,8 @@ export default function WorkerSettingsScreen() {
         {/* Privacy */}
         <Card className="gap-3">
           <View className="flex-row items-center gap-2">
-            <ShieldCheck size={16} color="#0F8B8D" />
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <ShieldCheck size={16} color="#00372c" />
+            <Text className="text-sm font-extrabold text-[#002018]">
               Privacy & Visibility
             </Text>
           </View>
@@ -155,7 +155,7 @@ export default function WorkerSettingsScreen() {
             <Switch
               value={profileVisible}
               onValueChange={(v) => void handleTogglePrivacy("profileVisible", v)}
-              trackColor={{ false: "#CBD5E1", true: "#0F8B8D" }}
+              trackColor={{ false: "#c0c8c4", true: "#00372c" }}
             />
           </View>
           <View className="flex-row items-center justify-between">
@@ -165,14 +165,14 @@ export default function WorkerSettingsScreen() {
             <Switch
               value={showVisitCharge}
               onValueChange={(v) => void handleTogglePrivacy("showVisitCharge", v)}
-              trackColor={{ false: "#CBD5E1", true: "#0F8B8D" }}
+              trackColor={{ false: "#c0c8c4", true: "#00372c" }}
             />
           </View>
         </Card>
 
         {/* Notifications */}
         <Card className="gap-3">
-          <Text className="text-sm font-extrabold text-[#123B5D]">
+          <Text className="text-sm font-extrabold text-[#002018]">
             Notification Channels
           </Text>
           <View className="flex-row items-center justify-between">
@@ -182,7 +182,7 @@ export default function WorkerSettingsScreen() {
             <Switch
               value={pushEnabled}
               onValueChange={(v) => void handleToggleNotif("PUSH", v)}
-              trackColor={{ false: "#CBD5E1", true: "#0F8B8D" }}
+              trackColor={{ false: "#c0c8c4", true: "#00372c" }}
             />
           </View>
           <View className="flex-row items-center justify-between">
@@ -192,7 +192,7 @@ export default function WorkerSettingsScreen() {
             <Switch
               value={jobAlertsEnabled}
               onValueChange={(v) => void handleToggleNotif("JOB_MATCHED", v)}
-              trackColor={{ false: "#CBD5E1", true: "#0F8B8D" }}
+              trackColor={{ false: "#c0c8c4", true: "#00372c" }}
             />
           </View>
         </Card>
@@ -200,8 +200,8 @@ export default function WorkerSettingsScreen() {
         {/* Change Password */}
         <Card className="gap-3">
           <View className="flex-row items-center gap-2">
-            <Lock size={16} color="#123B5D" />
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <Lock size={16} color="#002018" />
+            <Text className="text-sm font-extrabold text-[#002018]">
               Change Password
             </Text>
           </View>
@@ -219,13 +219,13 @@ export default function WorkerSettingsScreen() {
           />
           {pwError ? (
             <View className="flex-row items-center gap-1.5">
-              <AlertCircle size={14} color="#DC2626" />
+              <AlertCircle size={14} color="#ba1a1a" />
               <Text className="text-xs text-rose-600">{pwError}</Text>
             </View>
           ) : null}
           {pwMsg ? (
             <View className="flex-row items-center gap-1.5">
-              <CheckCircle2 size={14} color="#16A34A" />
+              <CheckCircle2 size={14} color="#2a6959" />
               <Text className="text-xs text-emerald-700">{pwMsg}</Text>
             </View>
           ) : null}
@@ -256,15 +256,15 @@ export default function WorkerSettingsScreen() {
               router.replace("/(auth)/worker/sign-in");
             }}
           >
-            <LogOut size={15} color="#123B5D" />
-            <Text className="text-xs font-bold text-[#123B5D]">Sign Out</Text>
+            <LogOut size={15} color="#002018" />
+            <Text className="text-xs font-bold text-[#002018]">Sign Out</Text>
           </Button>
         </Card>
 
         {/* Delete Account */}
         <Card className="gap-3 border-rose-200">
           <View className="flex-row items-center gap-2">
-            <Trash2 size={16} color="#DC2626" />
+            <Trash2 size={16} color="#ba1a1a" />
             <Text className="text-sm font-extrabold text-rose-700">
               Delete Worker Account
             </Text>

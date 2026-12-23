@@ -6,6 +6,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { http } from "@/lib/api-client";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 export interface WorkerProfileModalProps {
   visible: boolean;
@@ -74,7 +75,7 @@ export function WorkerProfileModal({
         <View className="bg-white rounded-t-3xl p-5 max-h-[85%]">
           <View className="flex-row items-center justify-between pb-3 border-b border-slate-100">
             <View className="flex-row items-center gap-2">
-              <Text className="text-base font-extrabold text-[#123B5D]">
+              <Text className="text-base font-extrabold text-[#002018]">
                 Technician Profile
               </Text>
               <View className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200">
@@ -87,7 +88,7 @@ export function WorkerProfileModal({
               onPress={onClose}
               className="h-8 w-8 rounded-full bg-slate-100 items-center justify-center"
             >
-              <X size={16} color="#475569" />
+              <X size={16} color="#404945" />
             </Pressable>
           </View>
 
@@ -95,21 +96,21 @@ export function WorkerProfileModal({
             <View className="items-center gap-2">
               <View className="relative">
                 <Avatar uri={fullProfile?.avatarUrl || worker?.avatarUrl} name={name} size={76} />
-                <View className="absolute bottom-0 right-0 h-6 w-6 rounded-full bg-[#16A34A] items-center justify-center border-2 border-white">
+                <View className="absolute bottom-0 right-0 h-6 w-6 rounded-full bg-[#2a6959] items-center justify-center border-2 border-white">
                   <CheckCircle2 size={13} color="#FFFFFF" />
                 </View>
               </View>
 
-              <Text className="text-xl font-extrabold text-[#123B5D]">{name}</Text>
+              <Text className="text-xl font-extrabold text-[#002018]">{name}</Text>
               {fullProfile?.businessName || worker?.businessName ? (
                 <Text className="text-xs font-semibold text-slate-500">
                   {fullProfile?.businessName || worker?.businessName}
                 </Text>
               ) : null}
 
-              <View className="flex-row items-center gap-1.5 px-3 py-1 rounded-full bg-[#0F766E]/10">
-                <ShieldCheck size={13} color="#0F766E" />
-                <Text className="text-xs font-bold text-[#0F766E]">
+              <View className="flex-row items-center gap-1.5 px-3 py-1 rounded-full bg-[#00372c]/10">
+                <ShieldCheck size={13} color="#00372c" />
+                <Text className="text-xs font-bold text-[#00372c]">
                   CNIC Verified Pro
                   {fullProfile?.experienceYears ? ` • ${fullProfile.experienceYears} yrs exp` : ""}
                 </Text>
@@ -118,36 +119,36 @@ export function WorkerProfileModal({
 
             {/* 4-Stat Bento Grid */}
             <View className="mt-4 flex-row flex-wrap gap-2">
-              <View style={{ width: "48.5%" }} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <View style={[{ width: "48.5%" }, Shadows.innerCard]} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                 <Text className="text-[10px] font-bold uppercase text-slate-400">Rating</Text>
                 <View className="flex-row items-center gap-1 mt-0.5">
-                  <Star size={14} color="#F59E0B" />
-                  <Text className="text-sm font-extrabold text-[#123B5D]">
+                  <Star size={14} color="#fcaa33" />
+                  <Text className="text-sm font-extrabold text-[#002018]">
                     {rating ? rating.toFixed(1) : "New"}
                   </Text>
                 </View>
               </View>
-              <View style={{ width: "48.5%" }} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <View style={[{ width: "48.5%" }, Shadows.innerCard]} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                 <Text className="text-[10px] font-bold uppercase text-slate-400">Jobs Done</Text>
-                <Text className="text-sm font-extrabold text-[#123B5D] mt-0.5">
+                <Text className="text-sm font-extrabold text-[#002018] mt-0.5">
                   {completedCount}
                 </Text>
               </View>
-              <View style={{ width: "48.5%" }} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <View style={[{ width: "48.5%" }, Shadows.innerCard]} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                 <Text className="text-[10px] font-bold uppercase text-slate-400">Success Rate</Text>
                 <Text className="text-sm font-extrabold text-emerald-700 mt-0.5">
                   {fullProfile?.jobSuccessRate ? `${fullProfile.jobSuccessRate}%` : "98%"}
                 </Text>
               </View>
-              <View style={{ width: "48.5%" }} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <View style={[{ width: "48.5%" }, Shadows.innerCard]} className="rounded-xl bg-slate-50 border border-slate-200 p-3">
                 <Text className="text-[10px] font-bold uppercase text-slate-400">Response</Text>
-                <Text className="text-sm font-extrabold text-[#0F766E] mt-0.5">
+                <Text className="text-sm font-extrabold text-[#00372c] mt-0.5">
                   {fullProfile?.responseTime || "< 15 min"}
                 </Text>
               </View>
             </View>
 
-            <View className="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-4 gap-2">
+            <View style={Shadows.innerCard} className="mt-4 rounded-2xl bg-slate-50 border border-slate-200 p-4 gap-2">
               <Text className="text-xs font-bold uppercase text-slate-400">
                 About Technician
               </Text>
@@ -156,7 +157,7 @@ export function WorkerProfileModal({
                   "Verified Korkar technician serving Peshawar with transparent visit & repair pricing."}
               </Text>
               <View className="flex-row items-center gap-1.5 pt-1">
-                <MapPin size={13} color="#0F766E" />
+                <MapPin size={13} color="#00372c" />
                 <Text className="text-xs font-semibold text-slate-700">
                   Peshawar Service Area
                 </Text>
@@ -172,9 +173,9 @@ export function WorkerProfileModal({
                   {fullProfile.skills.map((s) => (
                     <View
                       key={s}
-                      className="px-2.5 py-1 rounded-full bg-[#0F766E]/10 border border-[#0F766E]/20"
+                      className="px-2.5 py-1 rounded-full bg-[#00372c]/10 border border-[#00372c]/20"
                     >
-                      <Text className="text-[11px] font-bold text-[#0F766E]">{s}</Text>
+                      <Text className="text-[11px] font-bold text-[#00372c]">{s}</Text>
                     </View>
                   ))}
                 </View>
@@ -182,9 +183,9 @@ export function WorkerProfileModal({
             ) : null}
 
             {note ? (
-              <View className="mt-3 rounded-2xl bg-[#0F766E]/10 border border-[#0F766E]/20 p-4 gap-1">
-                <Text className="text-xs font-bold text-[#0F766E]">Pro Note</Text>
-                <Text className="text-xs text-[#123B5D]">{note}</Text>
+              <View className="mt-3 rounded-2xl bg-[#00372c]/10 border border-[#00372c]/20 p-4 gap-1">
+                <Text className="text-xs font-bold text-[#00372c]">Pro Note</Text>
+                <Text className="text-xs text-[#002018]">{note}</Text>
               </View>
             ) : null}
 
@@ -199,12 +200,12 @@ export function WorkerProfileModal({
                     className="rounded-xl border border-slate-200 bg-white p-3 gap-1"
                   >
                     <View className="flex-row items-center justify-between">
-                      <Text className="text-xs font-bold text-[#123B5D]">
+                      <Text className="text-xs font-bold text-[#002018]">
                         {r.customerName || "Customer"}
                       </Text>
                       <View className="flex-row items-center gap-0.5">
-                        <Star size={11} color="#F59E0B" />
-                        <Text className="text-xs font-bold text-[#F59E0B]">
+                        <Star size={11} color="#fcaa33" />
+                        <Text className="text-xs font-bold text-[#fcaa33]">
                           {r.rating.toFixed(1)}
                         </Text>
                       </View>
@@ -224,12 +225,12 @@ export function WorkerProfileModal({
                 <Text className="text-[10px] font-bold uppercase text-slate-400">
                   Visit Fee
                 </Text>
-                <Text className="text-lg font-extrabold text-[#123B5D]">
+                <Text className="text-lg font-extrabold text-[#002018]">
                   {formatRs(visitCharge)}
                 </Text>
               </View>
               <Button
-                className="flex-1 bg-[#0F766E]"
+                className="flex-1 bg-[#00372c]"
                 loading={isConfirming}
                 onPress={onConfirmBooking}
               >

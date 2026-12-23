@@ -2,3 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Primary (Deep Forest Green) */
+  --color-primary: #002018;
+  --color-primary-container: #00372c;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #71a192;
+  --color-primary-fixed: #bbeddc;
+  --color-primary-fixed-dim: #9fd1c1;
+  --color-on-primary-fixed: #002019;
+  --color-on-primary-fixed-variant: #1f4f43;
+  --color-inverse-primary: #9fd1c1;
+
+  /* Secondary (Warm Amber) */
+  --color-secondary: #855400;
+  --color-secondary-container: #fcaa33;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #6b4200;
+  --color-secondary-fixed: #ffddb7;
+  --color-secondary-fixed-dim: #ffb95d;
+  --color-on-secondary-fixed: #2a1700;
+  --color-on-secondary-fixed-variant: #653e00;
+
+  /* Tertiary (Deep Bronze) */
+  --color-tertiary: #291700;
+  --color-tertiary-container: #462a00;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #c78c3b;
+  --color-tertiary-fixed: #ffddb7;
+  --color-tertiary-fixed-dim: #fcba64;
+  --color-on-tertiary-fixed: #2a1700;
+  --color-on-tertiary-fixed-variant: #653e00;
+
+  /* Surfaces & Backgrounds */
+  --color-background: #f9f9f7;
+  --color-surface: #f9f9f7;
+  --color-surface-bright: #f9f9f7;
+  --color-surface-cream: #f9f9f7;
+  --color-surface-dim: #dadad8;
+  --color-surface-tint: #38675a;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4f4f2;
+  --color-surface-container: #eeeeec;
+  --color-surface-container-high: #e8e8e6;
+  --color-surface-container-highest: #e2e3e1;
+  --color-surface-variant: #e2e3e1;
+  --color-inverse-surface: #2f3130;
+  --color-inverse-on-surface: #f1f1ef;
+
+  /* Text & Outlines */
+  --color-on-background: #1a1c1b;
+  --color-on-surface: #1a1c1b;
+  --color-on-surface-variant: #404945;
+  --color-outline: #707975;
+  --color-outline-variant: #c0c8c4;
+
+  /* Semantic & Overlays */
+  --color-success: #2a6959;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-jali-texture: rgba(0, 55, 44, 0.05);
+  --color-shadow-ambient: rgba(0, 32, 24, 0.06);
+}

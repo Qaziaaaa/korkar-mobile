@@ -110,7 +110,7 @@ function getStatusPill(status: string) {
   if (s === "ARRIVED" || s === "VISIT_IN_PROGRESS") {
     return { label: "On Site", bg: "bg-amber-50", text: "text-amber-700" };
   }
-  return { label: "Scheduled", bg: "bg-teal-50", text: "text-[#0F766E]" };
+  return { label: "Scheduled", bg: "bg-teal-50", text: "text-[#00372c]" };
 }
 
 function formatTime(iso?: string) {
@@ -742,7 +742,7 @@ export default function CustomerChatScreen() {
             alignItems: "center",
             justifyContent: "space-between",
             borderBottomWidth: 1,
-            borderBottomColor: "#E2E8F0",
+            borderBottomColor: "#c0c8c4",
             backgroundColor: "#FFFFFF",
             paddingHorizontal: 16,
             paddingVertical: 12,
@@ -757,7 +757,7 @@ export default function CustomerChatScreen() {
               hitSlop={8}
               style={{ padding: 4 }}
             >
-              <ArrowLeft size={20} color="#334155" />
+              <ArrowLeft size={20} color="#404945" />
             </Pressable>
             <View style={{ position: "relative" }}>
               <Avatar
@@ -773,7 +773,7 @@ export default function CustomerChatScreen() {
                   width: 11,
                   height: 11,
                   borderRadius: 999,
-                  backgroundColor: "#10B981",
+                  backgroundColor: "#38675a",
                   borderWidth: 2,
                   borderColor: "#FFFFFF",
                 }}
@@ -785,18 +785,18 @@ export default function CustomerChatScreen() {
                 style={{
                   fontSize: 14.5,
                   fontWeight: "800",
-                  color: "#0F172A",
+                  color: "#1a1c1b",
                 }}
               >
                 {selectedTarget.technicianName}
               </Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 1 }}>
-                <ShieldCheck size={12} color="#0F8B8D" />
+                <ShieldCheck size={12} color="#00372c" />
                 <Text
                   numberOfLines={1}
                   style={{
                     fontSize: 11.5,
-                    color: "#64748B",
+                    color: "#404945",
                     flex: 1,
                   }}
                 >
@@ -818,14 +818,14 @@ export default function CustomerChatScreen() {
                   width: 36,
                   height: 36,
                   borderRadius: 999,
-                  backgroundColor: "#ECFDF5",
+                  backgroundColor: "#bbeddc",
                   borderWidth: 1,
-                  borderColor: "#BBF7D0",
+                  borderColor: "#9fd1c1",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <Phone size={16} color="#16A34A" />
+                <Phone size={16} color="#2a6959" />
               </Pressable>
             ) : null}
           </View>
@@ -837,9 +837,9 @@ export default function CustomerChatScreen() {
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            backgroundColor: "#F0FDFA",
+            backgroundColor: "#bbeddc",
             borderBottomWidth: 1,
-            borderBottomColor: "#CCFBF1",
+            borderBottomColor: "#bbeddc",
             paddingHorizontal: 16,
             paddingVertical: 8,
             gap: 8,
@@ -851,7 +851,7 @@ export default function CustomerChatScreen() {
               flex: 1,
               fontSize: 12,
               fontWeight: "700",
-              color: "#0F8B8D",
+              color: "#00372c",
             }}
           >
             {selectedTarget.jobTitle}
@@ -862,9 +862,9 @@ export default function CustomerChatScreen() {
               alignItems: "center",
               gap: 5,
               borderRadius: 999,
-              backgroundColor: "#FEF3C7",
+              backgroundColor: "#ffddb7",
               borderWidth: 1,
-              borderColor: "#FDE68A",
+              borderColor: "#ffb95d",
               paddingHorizontal: 10,
               paddingVertical: 3,
             }}
@@ -874,10 +874,10 @@ export default function CustomerChatScreen() {
                 width: 6,
                 height: 6,
                 borderRadius: 999,
-                backgroundColor: "#D97706",
+                backgroundColor: "#855400",
               }}
             />
-            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#92400E" }}>
+            <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#653e00" }}>
               {pill.label}
             </Text>
           </View>
@@ -902,21 +902,21 @@ export default function CustomerChatScreen() {
                   width: 48,
                   height: 48,
                   borderRadius: 16,
-                  backgroundColor: "#F0FDFA",
+                  backgroundColor: "#bbeddc",
                   borderWidth: 1,
-                  borderColor: "#99F6E4",
+                  borderColor: "#9fd1c1",
                   alignItems: "center",
                   justifyContent: "center",
                   marginBottom: 4,
                 }}
               >
-                <ShieldCheck size={24} color="#0F8B8D" />
+                <ShieldCheck size={24} color="#00372c" />
               </View>
               <Text
                 style={{
                   fontSize: 15,
                   fontWeight: "800",
-                  color: "#0F172A",
+                  color: "#1a1c1b",
                   textAlign: "center",
                 }}
               >
@@ -925,7 +925,7 @@ export default function CustomerChatScreen() {
               <Text
                 style={{
                   fontSize: 12,
-                  color: "#64748B",
+                  color: "#404945",
                   textAlign: "center",
                   lineHeight: 18,
                   maxWidth: 260,
@@ -952,7 +952,7 @@ export default function CustomerChatScreen() {
                     onPress={() => setMsgLimit((prev) => prev + 50)}
                     className="self-center px-3 py-1.5 rounded-full bg-white border border-slate-200 mb-2"
                   >
-                    <Text className="text-[11px] font-bold text-[#0F8B8D]">
+                    <Text className="text-[11px] font-bold text-[#00372c]">
                       Load older messages
                     </Text>
                   </Pressable>
@@ -999,7 +999,7 @@ export default function CustomerChatScreen() {
                 <View
                   className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 ${
                     isMine
-                      ? "self-end bg-[#123B5D] rounded-br-sm"
+                      ? "self-end bg-[#002018] rounded-br-sm"
                       : "self-start border border-slate-200 bg-white rounded-bl-sm"
                   }`}
                 >
@@ -1020,7 +1020,7 @@ export default function CustomerChatScreen() {
                   ) : showText ? (
                     <Text
                       className={`text-[13.5px] leading-5 ${
-                        isMine ? "text-white" : "text-[#123B5D]"
+                        isMine ? "text-white" : "text-[#002018]"
                       }`}
                     >
                       {body}
@@ -1036,9 +1036,9 @@ export default function CustomerChatScreen() {
                     </Text>
                     {isMine ? (
                       item.isRead ? (
-                        <CheckCheck size={12} color="#38BDF8" />
+                        <CheckCheck size={12} color="#9fd1c1" />
                       ) : (
-                        <Check size={12} color="#94A3B8" />
+                        <Check size={12} color="#707975" />
                       )
                     ) : null}
                   </View>
@@ -1051,7 +1051,7 @@ export default function CustomerChatScreen() {
           {isOtherTyping ? (
             <View className="px-4 pb-1.5 flex-row items-center gap-1.5">
               <View className="px-3 py-1.5 rounded-2xl bg-white border border-slate-200">
-                <Text className="text-[11px] font-semibold text-[#0F8B8D]">
+                <Text className="text-[11px] font-semibold text-[#00372c]">
                   {selectedTarget.technicianName} is typing...
                 </Text>
               </View>
@@ -1063,7 +1063,7 @@ export default function CustomerChatScreen() {
             <View
               style={{
                 borderTopWidth: 1,
-                borderTopColor: "#F1F5F9",
+                borderTopColor: "#f4f4f2",
                 backgroundColor: "#FFFFFF",
                 paddingVertical: 8,
               }}
@@ -1078,12 +1078,12 @@ export default function CustomerChatScreen() {
                 }}
               >
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Sparkles size={13} color="#0F8B8D" />
+                  <Sparkles size={13} color="#00372c" />
                   <Text
                     style={{
                       fontSize: 11.5,
                       fontWeight: "700",
-                      color: "#0F8B8D",
+                      color: "#00372c",
                     }}
                   >
                     Quick Reply:
@@ -1096,7 +1096,7 @@ export default function CustomerChatScreen() {
                     style={{
                       borderRadius: 999,
                       borderWidth: 1,
-                      borderColor: "#E2E8F0",
+                      borderColor: "#c0c8c4",
                       backgroundColor: "#FFFFFF",
                       paddingHorizontal: 12,
                       paddingVertical: 6,
@@ -1106,7 +1106,7 @@ export default function CustomerChatScreen() {
                       style={{
                         fontSize: 11.5,
                         fontWeight: "500",
-                        color: "#334155",
+                        color: "#404945",
                       }}
                     >
                       {qr}
@@ -1124,9 +1124,9 @@ export default function CustomerChatScreen() {
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 8,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderTopWidth: 1,
-                borderTopColor: "#E2E8F0",
+                borderTopColor: "#c0c8c4",
                 paddingHorizontal: 10,
                 paddingVertical: 8,
               }}
@@ -1140,7 +1140,7 @@ export default function CustomerChatScreen() {
                   backgroundColor: "#FFFFFF",
                   borderRadius: 26,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   paddingHorizontal: 14,
                   height: 46,
                 }}
@@ -1151,13 +1151,13 @@ export default function CustomerChatScreen() {
                       width: 10,
                       height: 10,
                       borderRadius: 999,
-                      backgroundColor: "#EF4444",
+                      backgroundColor: "#ba1a1a",
                     }}
                   />
-                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#0F172A" }}>
+                  <Text style={{ fontSize: 14, fontWeight: "700", color: "#1a1c1b" }}>
                     {formatSecs(recElapsed)}
                   </Text>
-                  <Text style={{ fontSize: 12, color: "#64748B" }}>
+                  <Text style={{ fontSize: 12, color: "#404945" }}>
                     Recording voice...
                   </Text>
                 </View>
@@ -1171,7 +1171,7 @@ export default function CustomerChatScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <Trash2 size={18} color="#DC2626" />
+                  <Trash2 size={18} color="#ba1a1a" />
                 </Pressable>
               </View>
               <Pressable
@@ -1180,7 +1180,7 @@ export default function CustomerChatScreen() {
                   height: 46,
                   width: 46,
                   borderRadius: 999,
-                  backgroundColor: "#0F8B8D",
+                  backgroundColor: "#00372c",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -1194,9 +1194,9 @@ export default function CustomerChatScreen() {
                 flexDirection: "row",
                 alignItems: "flex-end",
                 gap: 8,
-                backgroundColor: "#F8FAFC",
+                backgroundColor: "#f9f9f7",
                 borderTopWidth: 1,
-                borderTopColor: "#E2E8F0",
+                borderTopColor: "#c0c8c4",
                 paddingHorizontal: 10,
                 paddingVertical: 8,
               }}
@@ -1209,7 +1209,7 @@ export default function CustomerChatScreen() {
                   backgroundColor: "#FFFFFF",
                   borderRadius: 26,
                   borderWidth: 1,
-                  borderColor: "#E2E8F0",
+                  borderColor: "#c0c8c4",
                   paddingHorizontal: 14,
                   paddingVertical: 4,
                   minHeight: 46,
@@ -1246,12 +1246,12 @@ export default function CustomerChatScreen() {
                     }
                   }}
                   placeholder="Message"
-                  placeholderTextColor="#94A3B8"
+                  placeholderTextColor="#707975"
                   multiline
                   style={{
                     flex: 1,
                     fontSize: 15,
-                    color: "#0F172A",
+                    color: "#1a1c1b",
                     maxHeight: 110,
                     paddingHorizontal: 4,
                     paddingVertical: 7,
@@ -1268,7 +1268,7 @@ export default function CustomerChatScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <Paperclip size={20} color="#64748B" />
+                  <Paperclip size={20} color="#404945" />
                 </Pressable>
                 <Pressable
                   onPress={handleTakePhoto}
@@ -1281,7 +1281,7 @@ export default function CustomerChatScreen() {
                     justifyContent: "center",
                   }}
                 >
-                  <Camera size={20} color="#64748B" />
+                  <Camera size={20} color="#404945" />
                 </Pressable>
               </View>
               <Pressable
@@ -1293,7 +1293,7 @@ export default function CustomerChatScreen() {
                   height: 46,
                   width: 46,
                   borderRadius: 999,
-                  backgroundColor: "#0F8B8D",
+                  backgroundColor: "#00372c",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -1313,7 +1313,7 @@ export default function CustomerChatScreen() {
 
   // CONVERSATIONS LIST VIEW
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
@@ -1322,10 +1322,10 @@ export default function CustomerChatScreen() {
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
           <View>
-            <Text className="text-lg font-extrabold text-[#123B5D]">
+            <Text className="text-lg font-extrabold text-[#002018]">
               Messages
             </Text>
             <Text className="text-[11px] text-slate-500">
@@ -1338,17 +1338,17 @@ export default function CustomerChatScreen() {
       {/* Search Bar */}
       <View className="px-4 pt-3 pb-2">
         <View className="flex-row items-center h-10 rounded-xl border border-slate-200 bg-white px-3">
-          <Search size={15} color="#94A3B8" />
+          <Search size={15} color="#707975" />
           <TextInput
             value={searchQuery}
             onChangeText={setSearchQuery}
             placeholder="Search by technician or job..."
-            placeholderTextColor="#94A3B8"
-            className="flex-1 ml-2 text-xs font-medium text-[#123B5D]"
+            placeholderTextColor="#707975"
+            className="flex-1 ml-2 text-xs font-medium text-[#002018]"
           />
           {searchQuery ? (
             <Pressable onPress={() => setSearchQuery("")}>
-              <X size={14} color="#94A3B8" />
+              <X size={14} color="#707975" />
             </Pressable>
           ) : null}
         </View>
@@ -1385,12 +1385,12 @@ export default function CustomerChatScreen() {
                   ? "Try searching with a different technician name or job title."
                   : "Once you confirm a technician for a job, your chat thread will appear here."
               }
-              icon={<MessageSquare size={28} color="#64748B" />}
+              icon={<MessageSquare size={28} color="#404945" />}
               action={
                 !searchQuery.trim() ? (
                   <Button
                     onPress={() => router.push("/(customer)/jobs")}
-                    className="bg-[#0F8B8D]"
+                    className="bg-[#00372c]"
                   >
                     View My Bookings
                   </Button>
@@ -1401,7 +1401,7 @@ export default function CustomerChatScreen() {
           ListFooterComponent={
             filteredTargets.length > 0 ? (
               <View className="flex-row items-center justify-center gap-1.5 py-3">
-                <ShieldCheck size={14} color="#16A34A" />
+                <ShieldCheck size={14} color="#2a6959" />
                 <Text className="text-[11px] font-semibold text-slate-500">
                   100% Verified Technicians
                 </Text>
@@ -1427,12 +1427,12 @@ export default function CustomerChatScreen() {
                   <View className="flex-row items-center justify-between gap-2">
                     <View className="flex-row items-center gap-1 flex-1">
                       <Text
-                        className="text-sm font-extrabold text-[#123B5D]"
+                        className="text-sm font-extrabold text-[#002018]"
                         numberOfLines={1}
                       >
                         {item.technicianName}
                       </Text>
-                      <ShieldCheck size={13} color="#0F766E" />
+                      <ShieldCheck size={13} color="#00372c" />
                     </View>
                     <View className={`px-2 py-0.5 rounded-full ${pill.bg}`}>
                       <Text className={`text-[10px] font-bold ${pill.text}`}>
@@ -1441,9 +1441,9 @@ export default function CustomerChatScreen() {
                     </View>
                   </View>
                   <View className="flex-row items-center gap-1">
-                    <Wrench size={11} color="#0F766E" />
+                    <Wrench size={11} color="#00372c" />
                     <Text
-                      className="text-xs font-semibold text-[#0F766E] flex-1"
+                      className="text-xs font-semibold text-[#00372c] flex-1"
                       numberOfLines={1}
                     >
                       {item.jobTitle}
@@ -1461,7 +1461,7 @@ export default function CustomerChatScreen() {
                     </Text>
                   ) : null}
                   {item.unreadCount > 0 ? (
-                    <View className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#0F8B8D] items-center justify-center">
+                    <View className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#00372c] items-center justify-center">
                       <Text className="text-[10px] font-extrabold text-white">
                         {item.unreadCount > 99 ? "99+" : item.unreadCount}
                       </Text>

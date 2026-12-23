@@ -35,6 +35,7 @@ import { formatRs } from "@/lib/money";
 import { formatOrderCode } from "@/lib/order-code";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
+import { Shadows } from "@/theme/colors";
 
 type HubTab = "upcoming" | "past";
 
@@ -207,15 +208,18 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
     return (
       <Pressable
         onPress={() => router.push(`/(worker)/jobs/${item.id}`)}
-        style={{
-          marginBottom: 14,
-          borderRadius: 20,
-          borderWidth: 1,
-          borderColor: "rgba(226, 232, 240, 0.9)",
-          backgroundColor: "#FFFFFF",
-          padding: 16,
-          gap: 12,
-        }}
+        style={[
+          {
+            marginBottom: 14,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: "rgba(226, 232, 240, 0.9)",
+            backgroundColor: "#FFFFFF",
+            padding: 16,
+            gap: 12,
+          },
+          Shadows.subtleCard,
+        ]}
       >
         {/* Top Badges Row */}
         <View style={{ gap: 6 }}>
@@ -235,17 +239,17 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 paddingHorizontal: 10,
                 paddingVertical: 3,
                 borderRadius: 999,
-                backgroundColor: isToday ? "#FFFBEB" : "#EFF6FF",
+                backgroundColor: isToday ? "#ffddb7" : "#EFF6FF",
                 borderWidth: 1,
-                borderColor: isToday ? "#FDE68A" : "#BFDBFE",
+                borderColor: isToday ? "#ffb95d" : "#BFDBFE",
               }}
             >
-              <Calendar size={12} color={isToday ? "#B45309" : "#1D4ED8"} />
+              <Calendar size={12} color={isToday ? "#6b4200" : "#1D4ED8"} />
               <Text
                 style={{
                   fontSize: 11,
                   fontWeight: "800",
-                  color: isToday ? "#B45309" : "#1D4ED8",
+                  color: isToday ? "#6b4200" : "#1D4ED8",
                 }}
               >
                 {dateLabel}
@@ -260,22 +264,22 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 paddingHorizontal: 9,
                 paddingVertical: 3,
                 borderRadius: 999,
-                backgroundColor: isUrgent ? "#FFFBEB" : "#F1F5F9",
+                backgroundColor: isUrgent ? "#ffddb7" : "#f4f4f2",
                 borderWidth: isUrgent ? 1 : 0,
-                borderColor: "#FDE68A",
+                borderColor: "#ffb95d",
                 maxWidth: 180,
               }}
             >
               {isUrgent ? (
-                <Zap size={11} color="#D97706" fill="#D97706" />
+                <Zap size={11} color="#855400" fill="#855400" />
               ) : (
-                <Clock size={11} color="#334155" />
+                <Clock size={11} color="#404945" />
               )}
               <Text
                 style={{
                   fontSize: 10.5,
                   fontWeight: "700",
-                  color: isUrgent ? "#B45309" : "#334155",
+                  color: isUrgent ? "#6b4200" : "#404945",
                 }}
                 numberOfLines={1}
               >
@@ -284,7 +288,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
             </View>
           </View>
 
-          <Text style={{ fontSize: 11, fontWeight: "700", color: "#94A3B8" }}>
+          <Text style={{ fontSize: 11, fontWeight: "700", color: "#707975" }}>
             {code.startsWith("#") ? code : `#${code}`}
           </Text>
         </View>
@@ -306,7 +310,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
               style={{
                 fontSize: 10,
                 fontWeight: "800",
-                color: "#0F8B8D",
+                color: "#00372c",
                 letterSpacing: 0.5,
               }}
             >
@@ -315,7 +319,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
           </View>
 
           <Text
-            style={{ fontSize: 15, fontWeight: "800", color: "#0F172A" }}
+            style={{ fontSize: 15, fontWeight: "800", color: "#1a1c1b" }}
             numberOfLines={2}
           >
             {item.title}
@@ -338,9 +342,9 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 width: 34,
                 height: 34,
                 borderRadius: 999,
-                backgroundColor: "#F1F5F9",
+                backgroundColor: "#f4f4f2",
                 borderWidth: 1,
-                borderColor: "#E2E8F0",
+                borderColor: "#c0c8c4",
                 alignItems: "center",
                 justifyContent: "center",
                 overflow: "hidden",
@@ -353,21 +357,21 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                   size={34}
                 />
               ) : (
-                <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#334155" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "800", color: "#404945" }}>
                   {custName.slice(0, 2).toUpperCase()}
                 </Text>
               )}
             </View>
             <View style={{ flex: 1 }}>
               <Text
-                style={{ fontSize: 12.5, fontWeight: "700", color: "#1E293B" }}
+                style={{ fontSize: 12.5, fontWeight: "700", color: "#1a1c1b" }}
                 numberOfLines={1}
               >
                 {custName}
               </Text>
               <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
-                <Star size={10.5} color="#F59E0B" fill="#F59E0B" />
-                <Text style={{ fontSize: 10.5, fontWeight: "600", color: "#64748B" }}>
+                <Star size={10.5} color="#fcaa33" fill="#fcaa33" />
+                <Text style={{ fontSize: 10.5, fontWeight: "600", color: "#404945" }}>
                   {custRating}
                 </Text>
               </View>
@@ -375,10 +379,10 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
           </View>
 
           <View style={{ alignItems: "flex-end" }}>
-            <Text style={{ fontSize: 9, fontWeight: "700", color: "#94A3B8" }}>
+            <Text style={{ fontSize: 9, fontWeight: "700", color: "#707975" }}>
               AGREED FEE
             </Text>
-            <Text style={{ fontSize: 14, fontWeight: "800", color: "#123B5D" }}>
+            <Text style={{ fontSize: 14, fontWeight: "800", color: "#002018" }}>
               {formatRs(visitFee)}
             </Text>
           </View>
@@ -388,7 +392,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
         <View
           style={{
             borderTopWidth: 1,
-            borderTopColor: "#F1F5F9",
+            borderTopColor: "#f4f4f2",
             paddingTop: 12,
           }}
         >
@@ -408,7 +412,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
               gap: 8,
               height: 40,
               borderRadius: 999,
-              backgroundColor: "#0F8B8D",
+              backgroundColor: "#00372c",
               opacity: startingId === item.id ? 0.75 : 1,
             }}
           >
@@ -452,15 +456,18 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
     return (
       <Pressable
         onPress={() => router.push(`/(worker)/jobs/${item.id}`)}
-        style={{
-          marginBottom: 14,
-          borderRadius: 20,
-          borderWidth: 1,
-          borderColor: "rgba(226, 232, 240, 0.9)",
-          backgroundColor: "#FFFFFF",
-          padding: 16,
-          gap: 12,
-        }}
+        style={[
+          {
+            marginBottom: 14,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: "rgba(226, 232, 240, 0.9)",
+            backgroundColor: "#FFFFFF",
+            padding: 16,
+            gap: 12,
+          },
+          Shadows.subtleCard,
+        ]}
       >
         {/* Row 1: Completed Pill + #OrderCode | Date */}
         <View className="flex-row items-center justify-between gap-2">
@@ -473,7 +480,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 paddingHorizontal: 10,
                 paddingVertical: 3,
                 borderRadius: 999,
-                backgroundColor: "#ECFDF5",
+                backgroundColor: "#bbeddc",
                 borderWidth: 1,
                 borderColor: "#A7F3D0",
               }}
@@ -485,7 +492,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
             </View>
             <View
               style={{
-                backgroundColor: "#F1F5F9",
+                backgroundColor: "#f4f4f2",
                 paddingHorizontal: 8,
                 paddingVertical: 3,
                 borderRadius: 6,
@@ -495,7 +502,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 style={{
                   fontSize: 11,
                   fontWeight: "700",
-                  color: "#64748B",
+                  color: "#404945",
                 }}
               >
                 {code.startsWith("#") ? code : `#${code}`}
@@ -504,8 +511,8 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
           </View>
 
           <View className="flex-row items-center gap-1">
-            <Calendar size={12} color="#94A3B8" />
-            <Text style={{ fontSize: 11, color: "#94A3B8" }}>{dateLabel}</Text>
+            <Calendar size={12} color="#707975" />
+            <Text style={{ fontSize: 11, color: "#707975" }}>{dateLabel}</Text>
           </View>
         </View>
 
@@ -526,7 +533,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
               style={{
                 fontSize: 10,
                 fontWeight: "800",
-                color: "#0F8B8D",
+                color: "#00372c",
                 letterSpacing: 0.5,
               }}
             >
@@ -534,7 +541,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
             </Text>
           </View>
           <Text
-            style={{ fontSize: 15, fontWeight: "800", color: "#0F172A" }}
+            style={{ fontSize: 15, fontWeight: "800", color: "#1a1c1b" }}
             numberOfLines={2}
           >
             {item.title}
@@ -543,14 +550,17 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
 
         {/* Row 3: Emerald Earnings Highlight Box */}
         <View
-          style={{
-            backgroundColor: "rgba(236, 253, 245, 0.7)",
-            borderRadius: 14,
-            borderWidth: 1,
-            borderColor: "rgba(167, 243, 208, 0.65)",
-            padding: 12,
-            gap: 4,
-          }}
+          style={[
+            {
+              backgroundColor: "rgba(236, 253, 245, 0.7)",
+              borderRadius: 14,
+              borderWidth: 1,
+              borderColor: "rgba(167, 243, 208, 0.65)",
+              padding: 12,
+              gap: 4,
+            },
+            Shadows.innerCard,
+          ]}
         >
           <View className="flex-row items-center gap-2">
             <Text
@@ -568,16 +578,16 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 paddingHorizontal: 6,
                 paddingVertical: 2,
                 borderRadius: 5,
-                backgroundColor: hasRepair ? "#D1FAE5" : "#F1F5F9",
+                backgroundColor: hasRepair ? "#D1FAE5" : "#f4f4f2",
                 borderWidth: 1,
-                borderColor: hasRepair ? "#A7F3D0" : "#E2E8F0",
+                borderColor: hasRepair ? "#A7F3D0" : "#c0c8c4",
               }}
             >
               <Text
                 style={{
                   fontSize: 9,
                   fontWeight: "800",
-                  color: hasRepair ? "#065F46" : "#334155",
+                  color: hasRepair ? "#065F46" : "#404945",
                 }}
               >
                 {hasRepair ? "REPAIR DONE" : "VISIT ONLY"}
@@ -591,14 +601,17 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
 
         {/* Row 4: Customer Rating Bar */}
         <View
-          style={{
-            backgroundColor: "#F8FAFC",
-            borderRadius: 12,
-            borderWidth: 1,
-            borderColor: "#F1F5F9",
-            padding: 10,
-            gap: 6,
-          }}
+          style={[
+            {
+              backgroundColor: "#f9f9f7",
+              borderRadius: 12,
+              borderWidth: 1,
+              borderColor: "#f4f4f2",
+              padding: 10,
+              gap: 6,
+            },
+            Shadows.innerCard,
+          ]}
         >
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-0.5">
@@ -606,27 +619,27 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 <Star
                   key={i}
                   size={12}
-                  color={i < Math.floor(reviewRating) ? "#F59E0B" : "#E2E8F0"}
-                  fill={i < Math.floor(reviewRating) ? "#F59E0B" : "transparent"}
+                  color={i < Math.floor(reviewRating) ? "#fcaa33" : "#c0c8c4"}
+                  fill={i < Math.floor(reviewRating) ? "#fcaa33" : "transparent"}
                 />
               ))}
               <Text
                 style={{
                   fontSize: 11,
                   fontWeight: "700",
-                  color: "#334155",
+                  color: "#404945",
                   marginLeft: 4,
                 }}
               >
                 {reviewRating.toFixed(1)}
               </Text>
             </View>
-            <Text style={{ fontSize: 11, color: "#94A3B8" }} numberOfLines={1}>
+            <Text style={{ fontSize: 11, color: "#707975" }} numberOfLines={1}>
               {item.customer?.name || "Customer"}
             </Text>
           </View>
           {item.customerReview?.comment ? (
-            <Text style={{ fontSize: 11, color: "#475569", fontStyle: "italic" }}>
+            <Text style={{ fontSize: 11, color: "#404945", fontStyle: "italic" }}>
               &quot;{item.customerReview.comment}&quot;
             </Text>
           ) : null}
@@ -636,7 +649,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
         <View
           style={{
             borderTopWidth: 1,
-            borderTopColor: "#F1F5F9",
+            borderTopColor: "#f4f4f2",
             paddingTop: 10,
             flexDirection: "row",
             justifyContent: "flex-end",
@@ -648,14 +661,14 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
               flexDirection: "row",
               alignItems: "center",
               gap: 6,
-              backgroundColor: "#F1F5F9",
+              backgroundColor: "#f4f4f2",
               paddingHorizontal: 14,
               paddingVertical: 8,
               borderRadius: 12,
             }}
           >
-            <FileText size={14} color="#0F8B8D" />
-            <Text style={{ fontSize: 12, fontWeight: "700", color: "#1E293B" }}>
+            <FileText size={14} color="#00372c" />
+            <Text style={{ fontSize: 12, fontWeight: "700", color: "#1a1c1b" }}>
               View Receipt
             </Text>
           </Pressable>
@@ -673,9 +686,9 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
           hitSlop={8}
           className="h-9 w-9 items-center justify-center rounded-xl"
         >
-          <Menu size={20} color="#334155" />
+          <Menu size={20} color="#404945" />
         </Pressable>
-        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#002018]">
           My Jobs
         </Text>
         <View className="h-9 w-9" />
@@ -687,7 +700,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
           marginHorizontal: 16,
           marginTop: 4,
           padding: 0,
-          backgroundColor: "#F1F5F9",
+          backgroundColor: "#f4f4f2",
           borderRadius: 16,
           borderWidth: 1,
           borderColor: "rgba(226, 232, 240, 0.8)",
@@ -714,19 +727,19 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 gap: 6,
                 paddingVertical: 12,
                 paddingHorizontal: 10,
-                backgroundColor: active ? "#123B5D" : "transparent",
+                backgroundColor: active ? "#002018" : "transparent",
               }}
             >
               {t.key === "upcoming" ? (
-                <Calendar size={16} color={active ? "#FFFFFF" : "#475569"} />
+                <Calendar size={16} color={active ? "#FFFFFF" : "#404945"} />
               ) : (
-                <CheckCircle2 size={16} color={active ? "#FFFFFF" : "#475569"} />
+                <CheckCircle2 size={16} color={active ? "#FFFFFF" : "#404945"} />
               )}
               <Text
                 style={{
                   fontSize: 13,
                   fontWeight: "800",
-                  color: active ? "#FFFFFF" : "#475569",
+                  color: active ? "#FFFFFF" : "#404945",
                 }}
                 numberOfLines={1}
               >
@@ -739,14 +752,14 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                   borderRadius: 999,
                   backgroundColor: active
                     ? "rgba(45, 212, 191, 0.25)"
-                    : "#E2E8F0",
+                    : "#c0c8c4",
                 }}
               >
                 <Text
                   style={{
                     fontSize: 10.5,
                     fontWeight: "900",
-                    color: active ? "#99F6E4" : "#334155",
+                    color: active ? "#9fd1c1" : "#404945",
                   }}
                 >
                   {t.count}
@@ -774,32 +787,35 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
                 if (tab === "upcoming") void refetchActive();
                 else void refetchHistory();
               }}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
           ListEmptyComponent={
             <View
-              style={{
-                backgroundColor: "#FFFFFF",
-                borderRadius: 24,
-                borderWidth: 1,
-                borderColor: "rgba(226, 232, 240, 0.8)",
-                paddingVertical: 40,
-                paddingHorizontal: 24,
-                alignItems: "center",
-                gap: 8,
-              }}
+              style={[
+                {
+                  backgroundColor: "#FFFFFF",
+                  borderRadius: 24,
+                  borderWidth: 1,
+                  borderColor: "rgba(226, 232, 240, 0.8)",
+                  paddingVertical: 40,
+                  paddingHorizontal: 24,
+                  alignItems: "center",
+                  gap: 8,
+                },
+                Shadows.subtleCard,
+              ]}
             >
               {tab === "upcoming" ? (
-                <Calendar size={32} color="#CBD5E1" />
+                <Calendar size={32} color="#c0c8c4" />
               ) : (
-                <CheckCircle2 size={32} color="#CBD5E1" />
+                <CheckCircle2 size={32} color="#c0c8c4" />
               )}
               <Text
                 style={{
                   fontSize: 14,
                   fontWeight: "700",
-                  color: "#334155",
+                  color: "#404945",
                   marginTop: 4,
                 }}
               >
@@ -808,7 +824,7 @@ function extractSlotLabel(iso?: string, fallback?: string): string {
               <Text
                 style={{
                   fontSize: 12,
-                  color: "#64748B",
+                  color: "#404945",
                   textAlign: "center",
                   lineHeight: 18,
                   maxWidth: 280,

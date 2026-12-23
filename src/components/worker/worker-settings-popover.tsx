@@ -64,10 +64,10 @@ export function WorkerSettingsPopover({
             width: 292,
             borderRadius: 16,
             borderWidth: 1,
-            borderColor: "#E2E8F0",
+            borderColor: "#c0c8c4",
             backgroundColor: "#FFFFFF",
             padding: 16,
-            shadowColor: "#0F172A",
+            shadowColor: "#002018",
             shadowOffset: { width: 0, height: 10 },
             shadowOpacity: 0.14,
             shadowRadius: 20,
@@ -82,11 +82,11 @@ export function WorkerSettingsPopover({
               justifyContent: "space-between",
               paddingBottom: 12,
               borderBottomWidth: 1,
-              borderBottomColor: "#F1F5F9",
+              borderBottomColor: "#f4f4f2",
             }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <Settings size={16} color="#0F8B8D" />
+              <Settings size={16} color="#00372c" />
               <Text
                 style={{
                   fontSize: 14,
@@ -105,7 +105,7 @@ export function WorkerSettingsPopover({
                 borderRadius: 8,
               }}
             >
-              <X size={16} color="#94A3B8" />
+              <X size={16} color="#707975" />
             </Pressable>
           </View>
 
@@ -117,7 +117,7 @@ export function WorkerSettingsPopover({
                 fontWeight: "700",
                 textTransform: "uppercase",
                 letterSpacing: 0.8,
-                color: "#64748B",
+                color: "#404945",
                 marginBottom: 8,
               }}
             >
@@ -135,8 +135,8 @@ export function WorkerSettingsPopover({
                   gap: 8,
                   borderRadius: 12,
                   borderWidth: isUr ? 1.5 : 1,
-                  borderColor: isUr ? "#0F8B8D" : "#E2E8F0",
-                  backgroundColor: isUr ? "#F0FDFA" : "#FFFFFF",
+                  borderColor: isUr ? "#00372c" : "#c0c8c4",
+                  backgroundColor: isUr ? "#bbeddc" : "#FFFFFF",
                   paddingHorizontal: 10,
                   paddingVertical: 10,
                 }}
@@ -147,7 +147,7 @@ export function WorkerSettingsPopover({
                     height: 15,
                     borderRadius: 999,
                     borderWidth: 1.5,
-                    borderColor: isUr ? "#0F8B8D" : "#64748B",
+                    borderColor: isUr ? "#00372c" : "#404945",
                     alignItems: "center",
                     justifyContent: "center",
                     backgroundColor: "#FFFFFF",
@@ -159,7 +159,7 @@ export function WorkerSettingsPopover({
                         width: 8,
                         height: 8,
                         borderRadius: 999,
-                        backgroundColor: "#0F8B8D",
+                        backgroundColor: "#00372c",
                       }}
                     />
                   ) : null}
@@ -168,7 +168,7 @@ export function WorkerSettingsPopover({
                   style={{
                     fontSize: 12,
                     fontWeight: "700",
-                    color: isUr ? "#0F8B8D" : "#334155",
+                    color: isUr ? "#00372c" : "#404945",
                   }}
                 >
                   اردو
@@ -185,8 +185,8 @@ export function WorkerSettingsPopover({
                   gap: 8,
                   borderRadius: 12,
                   borderWidth: !isUr ? 1.5 : 1,
-                  borderColor: !isUr ? "#0F8B8D" : "#E2E8F0",
-                  backgroundColor: !isUr ? "#F0FDFA" : "#FFFFFF",
+                  borderColor: !isUr ? "#00372c" : "#c0c8c4",
+                  backgroundColor: !isUr ? "#bbeddc" : "#FFFFFF",
                   paddingHorizontal: 10,
                   paddingVertical: 10,
                 }}
@@ -197,7 +197,7 @@ export function WorkerSettingsPopover({
                     height: 15,
                     borderRadius: 999,
                     borderWidth: 1.5,
-                    borderColor: !isUr ? "#0F8B8D" : "#64748B",
+                    borderColor: !isUr ? "#00372c" : "#404945",
                     alignItems: "center",
                     justifyContent: "center",
                     backgroundColor: "#FFFFFF",
@@ -209,7 +209,7 @@ export function WorkerSettingsPopover({
                         width: 8,
                         height: 8,
                         borderRadius: 999,
-                        backgroundColor: "#0F8B8D",
+                        backgroundColor: "#00372c",
                       }}
                     />
                   ) : null}
@@ -218,7 +218,7 @@ export function WorkerSettingsPopover({
                   style={{
                     fontSize: 12,
                     fontWeight: "700",
-                    color: !isUr ? "#0F8B8D" : "#334155",
+                    color: !isUr ? "#00372c" : "#404945",
                   }}
                 >
                   English
@@ -228,7 +228,7 @@ export function WorkerSettingsPopover({
           </View>
 
           {/* Divider */}
-          <View style={{ height: 1, backgroundColor: "#F1F5F9" }} />
+          <View style={{ height: 1, backgroundColor: "#f4f4f2" }} />
 
           {/* Show Relevant Jobs Toggle */}
           <View
@@ -258,7 +258,7 @@ export function WorkerSettingsPopover({
                 height: 22,
                 borderRadius: 999,
                 padding: 2,
-                backgroundColor: showRelevantJobs ? "#0F8B8D" : "#E2E8F0",
+                backgroundColor: showRelevantJobs ? "#00372c" : "#c0c8c4",
                 justifyContent: "center",
                 alignItems: showRelevantJobs ? "flex-end" : "flex-start",
               }}
@@ -269,7 +269,7 @@ export function WorkerSettingsPopover({
                   height: 18,
                   borderRadius: 999,
                   backgroundColor: "#FFFFFF",
-                  shadowColor: "#0F172A",
+                  shadowColor: "#002018",
                   shadowOffset: { width: 0, height: 1 },
                   shadowOpacity: 0.18,
                   shadowRadius: 2,

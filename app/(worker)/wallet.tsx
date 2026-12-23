@@ -27,6 +27,7 @@ import { formatOrderCode } from "@/lib/order-code";
 import { getSocket } from "@/lib/socket";
 import { SOCKET_EVENTS } from "@/lib/socket-events";
 import { useRouter } from "expo-router";
+import { Shadows } from "@/theme/colors";
 
 function formatLedgerDateHeader(iso?: string): string {
   if (!iso) return "RECENT TRANSACTIONS";
@@ -128,9 +129,9 @@ export default function WorkerWalletScreen() {
           hitSlop={8}
           className="h-9 w-9 items-center justify-center rounded-xl"
         >
-          <Menu size={20} color="#334155" />
+          <Menu size={20} color="#404945" />
         </Pressable>
-        <Text className="flex-1 text-center text-xl font-extrabold text-[#123B5D]">
+        <Text className="flex-1 text-center text-xl font-extrabold text-[#002018]">
           Wallet
         </Text>
         <View className="h-9 w-9" />
@@ -148,20 +149,23 @@ export default function WorkerWalletScreen() {
                 void refetchBal();
                 void refetchLedger();
               }}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
         >
           {/* Current Balance Card */}
           <View
-            style={{
-              borderRadius: 14,
-              borderWidth: 1,
-              borderColor: "rgba(15, 139, 141, 0.2)",
-              backgroundColor: "rgba(15, 139, 141, 0.05)",
-              padding: 16,
-              gap: 12,
-            }}
+            style={[
+              {
+                borderRadius: 14,
+                borderWidth: 1,
+                borderColor: "rgba(15, 139, 141, 0.2)",
+                backgroundColor: "rgba(15, 139, 141, 0.05)",
+                padding: 16,
+                gap: 12,
+              },
+              Shadows.subtleCard,
+            ]}
           >
             <View
               style={{
@@ -177,7 +181,7 @@ export default function WorkerWalletScreen() {
                     width: 44,
                     height: 44,
                     borderRadius: 12,
-                    backgroundColor: "#0F8B8D",
+                    backgroundColor: "#00372c",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
@@ -189,7 +193,7 @@ export default function WorkerWalletScreen() {
                     style={{
                       fontSize: 10.5,
                       fontWeight: "700",
-                      color: "#64748B",
+                      color: "#404945",
                       letterSpacing: 0.6,
                     }}
                   >
@@ -199,7 +203,7 @@ export default function WorkerWalletScreen() {
                     style={{
                       fontSize: 24,
                       fontWeight: "900",
-                      color: "#123B5D",
+                      color: "#002018",
                     }}
                   >
                     {formatRs(balance)}
@@ -210,7 +214,7 @@ export default function WorkerWalletScreen() {
               <Pressable
                 disabled
                 style={{
-                  backgroundColor: "#0F8B8D",
+                  backgroundColor: "#00372c",
                   borderRadius: 12,
                   paddingHorizontal: 14,
                   paddingVertical: 9,
@@ -241,7 +245,7 @@ export default function WorkerWalletScreen() {
                   Contact admin for top up
                 </Text>
                 <Pressable onPress={() => setShowTopUpNotice(false)} hitSlop={8}>
-                  <X size={14} color="#94A3B8" />
+                  <X size={14} color="#707975" />
                 </Pressable>
               </View>
             ) : null}
@@ -266,23 +270,23 @@ export default function WorkerWalletScreen() {
                 paddingHorizontal: 16,
                 paddingVertical: 14,
                 borderBottomWidth: 1,
-                borderBottomColor: "#F1F5F9",
+                borderBottomColor: "#f4f4f2",
               }}
             >
-              <Text style={{ fontSize: 15, fontWeight: "800", color: "#123B5D" }}>
+              <Text style={{ fontSize: 15, fontWeight: "800", color: "#002018" }}>
                 Transaction History
               </Text>
               <View
                 style={{
                   borderRadius: 999,
-                  backgroundColor: "#F1F5F9",
+                  backgroundColor: "#f4f4f2",
                   borderWidth: 1,
                   borderColor: "rgba(226, 232, 240, 0.9)",
                   paddingHorizontal: 12,
                   paddingVertical: 4,
                 }}
               >
-                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#334155" }}>
+                <Text style={{ fontSize: 11.5, fontWeight: "700", color: "#404945" }}>
                   {ledger.length} Records
                 </Text>
               </View>
@@ -292,14 +296,14 @@ export default function WorkerWalletScreen() {
             <View style={{ padding: 16, gap: 18 }}>
               {groupedLedger.length === 0 ? (
                 <View style={{ alignItems: "center", paddingVertical: 24, gap: 6 }}>
-                  <Calendar size={32} color="#CBD5E1" />
-                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#123B5D" }}>
+                  <Calendar size={32} color="#c0c8c4" />
+                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#002018" }}>
                     No Transactions Yet
                   </Text>
                   <Text
                     style={{
                       fontSize: 11.5,
-                      color: "#64748B",
+                      color: "#404945",
                       textAlign: "center",
                     }}
                   >
@@ -321,13 +325,13 @@ export default function WorkerWalletScreen() {
                           justifyContent: "center",
                         }}
                       >
-                        <Calendar size={12} color="#123B5D" />
+                        <Calendar size={12} color="#002018" />
                       </View>
                       <Text
                         style={{
                           fontSize: 11.5,
                           fontWeight: "800",
-                          color: "#123B5D",
+                          color: "#002018",
                           letterSpacing: 0.6,
                         }}
                       >
@@ -337,7 +341,7 @@ export default function WorkerWalletScreen() {
                         style={{
                           flex: 1,
                           height: 1,
-                          backgroundColor: "#E2E8F0",
+                          backgroundColor: "#c0c8c4",
                         }}
                       />
                     </View>
@@ -358,14 +362,17 @@ export default function WorkerWalletScreen() {
                         return (
                           <View
                             key={tx.id || idx}
-                            style={{
-                              borderRadius: 14,
-                              borderWidth: 1,
-                              borderColor: "rgba(226, 232, 240, 0.85)",
-                              backgroundColor: "#FFFFFF",
-                              padding: 14,
-                              gap: 10,
-                            }}
+                            style={[
+                              {
+                                borderRadius: 14,
+                                borderWidth: 1,
+                                borderColor: "rgba(226, 232, 240, 0.85)",
+                                backgroundColor: "#FFFFFF",
+                                padding: 14,
+                                gap: 10,
+                              },
+                              Shadows.innerCard,
+                            ]}
                           >
                             <View style={{ flexDirection: "row", alignItems: "flex-start", gap: 12 }}>
                               <View
@@ -375,15 +382,15 @@ export default function WorkerWalletScreen() {
                                   borderRadius: 12,
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  backgroundColor: isTopUp ? "#ECFDF5" : "#FEF2F2",
+                                  backgroundColor: isTopUp ? "#bbeddc" : "#ffdad6",
                                   borderWidth: 1,
-                                  borderColor: isTopUp ? "#A7F3D0" : "#FECACA",
+                                  borderColor: isTopUp ? "#A7F3D0" : "#ffdad6",
                                 }}
                               >
                                 {isTopUp ? (
                                   <ArrowDownLeft size={18} color="#059669" />
                                 ) : (
-                                  <ArrowUpRight size={18} color="#DC2626" />
+                                  <ArrowUpRight size={18} color="#ba1a1a" />
                                 )}
                               </View>
 
@@ -400,7 +407,7 @@ export default function WorkerWalletScreen() {
                                     style={{
                                       fontSize: 13.5,
                                       fontWeight: "800",
-                                      color: "#123B5D",
+                                      color: "#002018",
                                     }}
                                   >
                                     {isTopUp
@@ -424,12 +431,12 @@ export default function WorkerWalletScreen() {
                                         paddingVertical: 2,
                                       }}
                                     >
-                                      <Briefcase size={10} color="#0F8B8D" />
+                                      <Briefcase size={10} color="#00372c" />
                                       <Text
                                         style={{
                                           fontSize: 10.5,
                                           fontWeight: "700",
-                                          color: "#123B5D",
+                                          color: "#002018",
                                         }}
                                       >
                                         Job {jobTag}
@@ -441,7 +448,7 @@ export default function WorkerWalletScreen() {
                                 <Text
                                   style={{
                                     fontSize: 11.5,
-                                    color: "#64748B",
+                                    color: "#404945",
                                     lineHeight: 16,
                                   }}
                                 >
@@ -457,7 +464,7 @@ export default function WorkerWalletScreen() {
                             <View
                               style={{
                                 borderTopWidth: 1,
-                                borderTopColor: "#F1F5F9",
+                                borderTopColor: "#f4f4f2",
                                 paddingTop: 10,
                                 flexDirection: "row",
                                 alignItems: "center",
@@ -468,7 +475,7 @@ export default function WorkerWalletScreen() {
                                 style={{
                                   fontSize: 15,
                                   fontWeight: "900",
-                                  color: isTopUp ? "#059669" : "#0F172A",
+                                  color: isTopUp ? "#059669" : "#1a1c1b",
                                 }}
                               >
                                 {isTopUp ? "+" : "-"}
@@ -476,9 +483,9 @@ export default function WorkerWalletScreen() {
                               </Text>
 
                               {typeof tx.resultingBalance === "number" ? (
-                                <Text style={{ fontSize: 11, color: "#64748B" }}>
+                                <Text style={{ fontSize: 11, color: "#404945" }}>
                                   Balance:{" "}
-                                  <Text style={{ fontWeight: "800", color: "#123B5D" }}>
+                                  <Text style={{ fontWeight: "800", color: "#002018" }}>
                                     {formatRs(tx.resultingBalance)}
                                   </Text>
                                 </Text>

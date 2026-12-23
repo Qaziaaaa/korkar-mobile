@@ -42,7 +42,7 @@ export function AuthShell({
             onPress={() => (router.canGoBack() ? router.back() : router.replace("/(auth)/login"))}
             className="h-9 w-9 items-center justify-center rounded-full bg-slate-100"
           >
-            <ArrowLeft size={17} color="#334155" />
+            <ArrowLeft size={17} color="#404945" />
           </Pressable>
 
           <View className="flex-row items-center gap-2">
@@ -60,7 +60,7 @@ export function AuthShell({
             onPress={() => Linking.openURL(`tel:${WORKERFIX_CONFIG.rawSupportPhone}`)}
             className="h-9 w-9 items-center justify-center rounded-full bg-slate-100"
           >
-            <HelpCircle size={17} color="#475569" />
+            <HelpCircle size={17} color="#404945" />
           </Pressable>
         </View>
 
@@ -79,22 +79,22 @@ export function AuthShell({
             <View className="border-t border-slate-200/80 pt-3.5">
               <View className="flex-row items-center justify-center gap-3.5">
                 <View className="flex-row items-center gap-1.5">
-                  <ShieldCheck size={14} color="#0F766E" />
-                  <Text className="text-[11px] font-bold text-[#123B5D]">
+                  <ShieldCheck size={14} color="#00372c" />
+                  <Text className="text-[11px] font-bold text-[#002018]">
                     {isWorkerfix ? "Verified" : "CNIC Verified"}
                   </Text>
                 </View>
                 <View className="h-1 w-1 rounded-full bg-slate-300" />
                 <View className="flex-row items-center gap-1.5">
-                  <Lock size={14} color="#0F766E" />
-                  <Text className="text-[11px] font-bold text-[#123B5D]">
+                  <Lock size={14} color="#00372c" />
+                  <Text className="text-[11px] font-bold text-[#002018]">
                     {isWorkerfix ? "100% Secure & Encrypted" : "256-bit Secure"}
                   </Text>
                 </View>
               </View>
               <Text className="mt-1.5 text-center text-[10px] text-slate-400">
                 {isWorkerfix
-                  ? "© 2026 WorkerFIX Services Inc. All rights reserved."
+                  ? "© 2026 Korkar Services. All rights reserved."
                   : `© ${new Date().getFullYear()} Korkar • Verified Home Services`}
               </Text>
             </View>

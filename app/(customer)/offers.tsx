@@ -38,6 +38,7 @@ import {
 } from "@/features/customer/customer-api";
 import { getAccessToken } from "@/lib/auth-storage";
 import { formatRs } from "@/lib/money";
+import { Shadows } from "@/theme/colors";
 
 interface FlatOfferRow {
   offer: CustomerOfferItem;
@@ -118,7 +119,7 @@ export default function CustomerOffersScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
       <WorkerProfileModal
         visible={Boolean(profileOffer)}
@@ -136,16 +137,16 @@ export default function CustomerOffersScreen() {
         }}
       />
 
-      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#F8FAFC]">
+      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#f9f9f7]">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
           <View>
-            <Text className="text-lg font-extrabold text-[#123B5D]">
+            <Text className="text-lg font-extrabold text-[#002018]">
               Offers Hub
             </Text>
             <Text className="text-[11px] font-medium text-slate-500">
@@ -165,17 +166,17 @@ export default function CustomerOffersScreen() {
         <>
           <View className="px-4 pb-3 gap-2">
             <View className="flex-row items-center h-10 rounded-xl border border-slate-200 bg-white px-3">
-              <Search size={15} color="#94A3B8" />
+              <Search size={15} color="#707975" />
               <TextInput
                 value={searchQuery}
                 onChangeText={setSearchQuery}
                 placeholder="Search offers, technicians, or jobs..."
-                placeholderTextColor="#94A3B8"
-                className="flex-1 ml-2 text-xs font-medium text-[#123B5D]"
+                placeholderTextColor="#707975"
+                className="flex-1 ml-2 text-xs font-medium text-[#002018]"
               />
               {searchQuery ? (
                 <Pressable onPress={() => setSearchQuery("")}>
-                  <X size={14} color="#94A3B8" />
+                  <X size={14} color="#707975" />
                 </Pressable>
               ) : null}
             </View>
@@ -192,7 +193,7 @@ export default function CustomerOffersScreen() {
                   onPress={() => setStatusFilter(tab.id)}
                   className={`px-3 py-1 rounded-full border ${
                     statusFilter === tab.id
-                      ? "bg-[#123B5D] border-[#123B5D]"
+                      ? "bg-[#002018] border-[#002018]"
                       : "bg-white border-slate-200"
                   }`}
                 >
@@ -221,7 +222,7 @@ export default function CustomerOffersScreen() {
                   onPress={() => setSortBy(s.id)}
                   className={`px-3 py-1 rounded-full border ${
                     sortBy === s.id
-                      ? "bg-[#0F8B8D] border-[#0F8B8D]"
+                      ? "bg-[#00372c] border-[#00372c]"
                       : "bg-white border-slate-200"
                   }`}
                 >
@@ -256,7 +257,7 @@ export default function CustomerOffersScreen() {
                 <EmptyState
                   title="No pending offers"
                   description="Post a service request to receive quotes from verified pros."
-                  icon={<Tag size={28} color="#64748B" />}
+                  icon={<Tag size={28} color="#404945" />}
                   action={
                     <Button onPress={() => router.push("/(customer)/post-job")}>
                       Post a Job
@@ -270,19 +271,19 @@ export default function CustomerOffersScreen() {
                 const isAccepting = acceptingId === offer.id;
 
                 return (
-                  <View className="rounded-3xl border border-slate-200 bg-white p-4 gap-3 shadow-sm">
+                  <View style={Shadows.subtleCard} className="rounded-3xl border border-slate-200 bg-white p-4 gap-3">
                     <Pressable
                       onPress={() => router.push(`/(customer)/jobs/${job.id}`)}
                       className="flex-row items-center justify-between border-b border-slate-100 pb-2"
                     >
                       <Text
-                        className="text-xs font-bold text-[#0F8B8D] flex-1 pr-2"
+                        className="text-xs font-bold text-[#00372c] flex-1 pr-2"
                         numberOfLines={1}
                       >
                         {job.title}
                       </Text>
                       <View className="flex-row items-center gap-1">
-                        <MapPin size={11} color="#64748B" />
+                        <MapPin size={11} color="#404945" />
                         <Text className="text-[11px] text-slate-500">
                           {job.area || "Peshawar"}
                         </Text>
@@ -297,27 +298,27 @@ export default function CustomerOffersScreen() {
                           size={44}
                         />
                         <View className="flex-1">
-                          <Text className="text-sm font-bold text-[#123B5D]">
+                          <Text className="text-sm font-bold text-[#002018]">
                             {workerName}
                           </Text>
                           <View className="flex-row items-center gap-2 mt-0.5 flex-wrap">
                             <View className="flex-row items-center gap-0.5">
-                              <Star size={12} color="#F59E0B" />
-                              <Text className="text-xs font-bold text-[#F59E0B]">
+                              <Star size={12} color="#fcaa33" />
+                              <Text className="text-xs font-bold text-[#fcaa33]">
                                 {offer.worker?.rating
                                   ? offer.worker.rating.toFixed(1)
                                   : "New"}
                               </Text>
                             </View>
                             <View className="flex-row items-center gap-0.5">
-                              <ShieldCheck size={12} color="#16A34A" />
+                              <ShieldCheck size={12} color="#2a6959" />
                               <Text className="text-[11px] font-semibold text-emerald-700">
                                 Verified
                               </Text>
                             </View>
                             {offer.estimatedArrivalMinutes ? (
                               <View className="flex-row items-center gap-0.5">
-                                <Clock size={11} color="#64748B" />
+                                <Clock size={11} color="#404945" />
                                 <Text className="text-[11px] text-slate-500">
                                   ~{offer.estimatedArrivalMinutes}m
                                 </Text>
@@ -329,7 +330,7 @@ export default function CustomerOffersScreen() {
 
                       <View className="items-end">
                         <Text className="text-[10px] text-slate-400">Visit Fee</Text>
-                        <Text className="text-base font-extrabold text-[#0F766E]">
+                        <Text className="text-base font-extrabold text-[#00372c]">
                           {formatRs(fee)}
                         </Text>
                       </View>
@@ -347,7 +348,7 @@ export default function CustomerOffersScreen() {
                           onPress={() => setProfileOffer(offer)}
                           className="py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 flex-row items-center gap-1"
                         >
-                          <User size={13} color="#64748B" />
+                          <User size={13} color="#404945" />
                           <Text className="text-xs font-semibold text-slate-700">
                             Profile
                           </Text>
@@ -370,7 +371,7 @@ export default function CustomerOffersScreen() {
                         <Pressable
                           disabled={isAccepting}
                           onPress={() => handleConfirm(offer, job.id)}
-                          className="flex-1 py-2.5 px-3 rounded-xl bg-[#0F766E] flex-row items-center justify-center gap-1.5"
+                          className="flex-1 py-2.5 px-3 rounded-xl bg-[#00372c] flex-row items-center justify-center gap-1.5"
                         >
                           <CheckCircle2 size={14} color="#FFFFFF" />
                           <Text className="text-xs font-bold text-white">

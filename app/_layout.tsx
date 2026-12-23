@@ -64,7 +64,7 @@ export default function RootLayout() {
     return (
       <SafeAreaProvider>
         <StatusBar style="light" />
-        <View style={{ flex: 1, backgroundColor: "#0D4A3E" }}>
+        <View style={{ flex: 1, backgroundColor: "#002018" }}>
           <Image
             source={require("../assets/splash-full.png")}
             style={{ width: "100%", height: "100%" }}
@@ -79,7 +79,7 @@ export default function RootLayout() {
               alignItems: "center",
             }}
           >
-            <ActivityIndicator size="small" color="#FDB415" />
+            <ActivityIndicator size="small" color="#fcaa33" />
           </View>
         </View>
       </SafeAreaProvider>

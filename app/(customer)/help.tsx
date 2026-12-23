@@ -25,6 +25,7 @@ import {
 } from "@/features/customer/customer-api";
 import { getAccessToken } from "@/lib/auth-storage";
 import { WORKERFIX_CONFIG } from "@/lib/config";
+import { Shadows } from "@/theme/colors";
 
 const FAQS = [
   {
@@ -144,20 +145,20 @@ export default function CustomerHelpScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       {/* Top Bar */}
-      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#F8FAFC]">
+      <View className="flex-row items-center justify-between px-4 py-2.5 bg-[#f9f9f7]">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
           <View>
-            <Text className="text-lg font-extrabold text-[#123B5D]">
+            <Text className="text-lg font-extrabold text-[#002018]">
               Help & Support
             </Text>
             <Text className="text-[11px] font-medium text-slate-500">
@@ -173,10 +174,10 @@ export default function CustomerHelpScreen() {
       >
       <ScrollView contentContainerClassName="p-4 gap-4 pb-10">
         {/* Hero Helpline Card */}
-        <View className="bg-[#123B5D] rounded-3xl p-5 gap-3">
+        <View style={Shadows.elevatedCard} className="bg-[#002018] rounded-3xl p-5 gap-3">
           <View className="flex-row items-center gap-2">
-            <ShieldCheck size={18} color="#0F8B8D" />
-            <Text className="text-xs font-bold uppercase tracking-wider text-[#0F8B8D]">
+            <ShieldCheck size={18} color="#00372c" />
+            <Text className="text-xs font-bold uppercase tracking-wider text-[#00372c]">
               24/7 Peshawar Helpline
             </Text>
           </View>
@@ -188,7 +189,7 @@ export default function CustomerHelpScreen() {
           </Text>
           <View className="flex-row gap-2.5 pt-1">
             <Button
-              className="flex-1 bg-[#0F766E]"
+              className="flex-1 bg-[#00372c]"
               onPress={() =>
                 Linking.openURL(`tel:${WORKERFIX_CONFIG.rawSupportPhone}`)
               }
@@ -205,8 +206,8 @@ export default function CustomerHelpScreen() {
                 Linking.openURL(`https://wa.me/${WORKERFIX_CONFIG.rawWhatsapp}`)
               }
             >
-              <MessageCircle size={15} color="#0F766E" />
-              <Text className="text-xs font-bold text-[#0F766E]">WhatsApp</Text>
+              <MessageCircle size={15} color="#00372c" />
+              <Text className="text-xs font-bold text-[#00372c]">WhatsApp</Text>
             </Button>
           </View>
         </View>
@@ -214,7 +215,7 @@ export default function CustomerHelpScreen() {
         {/* Active Cases / Disputes */}
         {isSignedIn && disputes.length > 0 ? (
           <View className="gap-2.5">
-            <Text className="text-base font-extrabold text-[#123B5D]">
+            <Text className="text-base font-extrabold text-[#002018]">
               Active Support Cases ({disputes.length})
             </Text>
             {(disputes as Array<{ id: string; type?: string; status?: string; description?: string }>).map(
@@ -224,10 +225,11 @@ export default function CustomerHelpScreen() {
                 return (
                 <View
                   key={d.id}
+                  style={Shadows.subtleCard}
                   className="bg-white rounded-2xl border border-slate-200 p-3.5 gap-2"
                 >
                   <View className="flex-row items-center justify-between">
-                    <Text className="text-xs font-extrabold text-[#0F766E]">
+                    <Text className="text-xs font-extrabold text-[#00372c]">
                       {d.type || "SUPPORT"}
                     </Text>
                     <Text className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">
@@ -242,12 +244,12 @@ export default function CustomerHelpScreen() {
                       <View key={lbl} className="flex-1 gap-1">
                         <View
                           className={`h-1 rounded-full ${
-                            idx <= stage ? "bg-[#0F766E]" : "bg-slate-200"
+                            idx <= stage ? "bg-[#00372c]" : "bg-slate-200"
                           }`}
                         />
                         <Text
                           className={`text-[9px] font-bold ${
-                            idx <= stage ? "text-[#0F766E]" : "text-slate-400"
+                            idx <= stage ? "text-[#00372c]" : "text-slate-400"
                           }`}
                         >
                           {lbl}
@@ -265,20 +267,20 @@ export default function CustomerHelpScreen() {
         {/* Interactive FAQ Accordion */}
         <View className="gap-2.5">
           <View className="flex-row items-center gap-1.5">
-            <HelpCircle size={16} color="#0F766E" />
-            <Text className="text-base font-extrabold text-[#123B5D]">
+            <HelpCircle size={16} color="#00372c" />
+            <Text className="text-base font-extrabold text-[#002018]">
               Frequently Asked Questions
             </Text>
           </View>
 
           <View className="flex-row items-center h-10 rounded-xl border border-slate-200 bg-white px-3">
-            <Search size={14} color="#94A3B8" />
+            <Search size={14} color="#707975" />
             <TextInput
               value={faqQuery}
               onChangeText={setFaqQuery}
               placeholder="Search FAQs..."
-              placeholderTextColor="#94A3B8"
-              className="flex-1 ml-2 text-xs text-[#123B5D]"
+              placeholderTextColor="#707975"
+              className="flex-1 ml-2 text-xs text-[#002018]"
             />
           </View>
 
@@ -288,16 +290,17 @@ export default function CustomerHelpScreen() {
               <Pressable
                 key={item.q}
                 onPress={() => setOpenIndex(isOpen ? null : idx)}
+                style={Shadows.subtleCard}
                 className="bg-white rounded-2xl border border-slate-200 p-4 gap-2"
               >
                 <View className="flex-row items-center justify-between gap-2">
-                  <Text className="flex-1 text-sm font-bold text-[#123B5D]">
+                  <Text className="flex-1 text-sm font-bold text-[#002018]">
                     {item.q}
                   </Text>
                   {isOpen ? (
-                    <ChevronUp size={16} color="#0F766E" />
+                    <ChevronUp size={16} color="#00372c" />
                   ) : (
-                    <ChevronDown size={16} color="#64748B" />
+                    <ChevronDown size={16} color="#404945" />
                   )}
                 </View>
                 {isOpen ? (
@@ -311,8 +314,8 @@ export default function CustomerHelpScreen() {
         </View>
 
         {/* Direct Support Ticket */}
-        <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-3">
-          <Text className="text-base font-extrabold text-[#123B5D]">
+        <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-3">
+          <Text className="text-base font-extrabold text-[#002018]">
             Submit a Support Ticket
           </Text>
           {ticketSent ? (
@@ -329,7 +332,7 @@ export default function CustomerHelpScreen() {
                 onPress={() => setIssueType(t.id)}
                 className={`px-2.5 py-1 rounded-full border ${
                   issueType === t.id
-                    ? "bg-[#0F766E] border-[#0F766E]"
+                    ? "bg-[#00372c] border-[#00372c]"
                     : "bg-slate-50 border-slate-200"
                 }`}
               >
@@ -352,7 +355,7 @@ export default function CustomerHelpScreen() {
                   onPress={() => setSelectedJobId(selectedJobId === j.id ? "" : j.id)}
                   className={`px-2.5 py-1 rounded-full border ${
                     selectedJobId === j.id
-                      ? "bg-[#123B5D] border-[#123B5D]"
+                      ? "bg-[#002018] border-[#002018]"
                       : "bg-slate-50 border-slate-200"
                   }`}
                 >
@@ -398,7 +401,7 @@ export default function CustomerHelpScreen() {
                   onPress={() => setResolutionPref(r)}
                   className={`px-2.5 py-1 rounded-full border ${
                     resolutionPref === r
-                      ? "bg-[#0F766E] border-[#0F766E]"
+                      ? "bg-[#00372c] border-[#00372c]"
                       : "bg-slate-50 border-slate-200"
                   }`}
                 >
@@ -418,41 +421,41 @@ export default function CustomerHelpScreen() {
             value={subject}
             onChangeText={setSubject}
             placeholder="Subject (e.g. Booking or Payment issue)"
-            placeholderTextColor="#94A3B8"
-            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#123B5D]"
+            placeholderTextColor="#707975"
+            className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs text-[#002018]"
           />
           <TextInput
             value={ticketMsg}
             onChangeText={setTicketMsg}
             placeholder="Describe your issue..."
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#707975"
             multiline
             numberOfLines={3}
             textAlignVertical="top"
-            className="h-24 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-[#123B5D]"
+            className="h-24 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-[#002018]"
           />
           <Pressable
             onPress={handlePickEvidence}
             className="flex-row items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 py-2.5"
           >
-            <Plus size={14} color="#0F766E" />
-            <Text className="text-xs font-bold text-[#0F766E]">
+            <Plus size={14} color="#00372c" />
+            <Text className="text-xs font-bold text-[#00372c]">
               Attach Evidence Photo ({evidenceUris.length}/3)
             </Text>
           </Pressable>
           <Button
             loading={sendingTicket}
             onPress={handleSendTicket}
-            className="bg-[#0F766E]"
+            className="bg-[#00372c]"
           >
             {isSignedIn ? "Send Support Ticket" : "Sign In to Submit Ticket"}
           </Button>
         </View>
         {/* Peace of Mind Checklist */}
-        <View className="bg-white rounded-2xl border border-slate-200 p-4 gap-2">
+        <View style={Shadows.subtleCard} className="bg-white rounded-2xl border border-slate-200 p-4 gap-2">
           <View className="flex-row items-center gap-1.5">
-            <ShieldCheck size={16} color="#0F766E" />
-            <Text className="text-sm font-extrabold text-[#123B5D]">
+            <ShieldCheck size={16} color="#00372c" />
+            <Text className="text-sm font-extrabold text-[#002018]">
               Korkar Peace-of-Mind Checklist
             </Text>
           </View>

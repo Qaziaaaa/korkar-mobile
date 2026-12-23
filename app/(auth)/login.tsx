@@ -35,12 +35,12 @@ export default function LoginScreen() {
             width: 38,
             height: 38,
             borderRadius: 999,
-            backgroundColor: "#F1F5F9",
+            backgroundColor: "#f4f4f2",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <HelpCircle size={18} color="#475569" />
+          <HelpCircle size={18} color="#404945" />
         </Pressable>
       </View>
 
@@ -58,7 +58,7 @@ export default function LoginScreen() {
           <View
             style={{
               borderRadius: 22,
-              shadowColor: "#0D4A3E",
+              shadowColor: "#002018",
               shadowOffset: { width: 0, height: 8 },
               shadowOpacity: 0.18,
               shadowRadius: 16,
@@ -78,7 +78,7 @@ export default function LoginScreen() {
               textAlign: "center",
               fontSize: 25,
               fontWeight: "800",
-              color: "#123B5D",
+              color: "#002018",
             }}
           >
             Welcome to Korkar
@@ -88,7 +88,7 @@ export default function LoginScreen() {
               textAlign: "center",
               fontSize: 13.5,
               lineHeight: 19,
-              color: "#64748B",
+              color: "#404945",
               maxWidth: 290,
             }}
           >
@@ -113,15 +113,15 @@ export default function LoginScreen() {
                   alignItems: "center",
                   gap: 4,
                   borderRadius: 999,
-                  backgroundColor: "#F0FDFA",
+                  backgroundColor: "#bbeddc",
                   borderWidth: 1,
-                  borderColor: "#CCFBF1",
+                  borderColor: "#bbeddc",
                   paddingHorizontal: 10,
                   paddingVertical: 4,
                 }}
               >
-                <Sparkles size={10} color="#0F766E" />
-                <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#0F766E" }}>
+                <Sparkles size={10} color="#00372c" />
+                <Text style={{ fontSize: 10.5, fontWeight: "700", color: "#00372c" }}>
                   {tag}
                 </Text>
               </View>
@@ -140,10 +140,10 @@ export default function LoginScreen() {
               gap: 14,
               borderRadius: 20,
               borderWidth: 1.5,
-              borderColor: "#0F766E",
-              backgroundColor: "#0F766E",
+              borderColor: "#00372c",
+              backgroundColor: "#00372c",
               padding: 16,
-              shadowColor: "#0F766E",
+              shadowColor: "#002018",
               shadowOffset: { width: 0, height: 6 },
               shadowOpacity: 0.2,
               shadowRadius: 12,
@@ -182,10 +182,10 @@ export default function LoginScreen() {
               gap: 14,
               borderRadius: 20,
               borderWidth: 1.5,
-              borderColor: "#E2E8F0",
+              borderColor: "#c0c8c4",
               backgroundColor: "#FFFFFF",
               padding: 16,
-              shadowColor: "#0F172A",
+              shadowColor: "#002018",
               shadowOffset: { width: 0, height: 3 },
               shadowOpacity: 0.05,
               shadowRadius: 8,
@@ -197,22 +197,22 @@ export default function LoginScreen() {
                 width: 46,
                 height: 46,
                 borderRadius: 14,
-                backgroundColor: "#E6F4F1",
+                backgroundColor: "#bbeddc",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <Wrench size={21} color="#0F766E" />
+              <Wrench size={21} color="#00372c" />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={{ fontSize: 15.5, fontWeight: "800", color: "#123B5D" }}>
+              <Text style={{ fontSize: 15.5, fontWeight: "800", color: "#002018" }}>
                 Sign In as Worker / Pro
               </Text>
-              <Text style={{ fontSize: 12, color: "#64748B", lineHeight: 17 }}>
+              <Text style={{ fontSize: 12, color: "#404945", lineHeight: 17 }}>
                 Go online, send visit offers, and track earnings
               </Text>
             </View>
-            <ChevronRight size={20} color="#0F766E" />
+            <ChevronRight size={20} color="#00372c" />
           </Pressable>
 
           {/* Guest Mode Shortcut */}
@@ -225,14 +225,14 @@ export default function LoginScreen() {
               marginTop: 2,
             }}
           >
-            <Text style={{ fontSize: 13, fontWeight: "700", color: "#0F766E" }}>
+            <Text style={{ fontSize: 13, fontWeight: "700", color: "#00372c" }}>
               Browse Services as Guest →
             </Text>
           </Pressable>
         </View>
 
         {/* Trust Footer */}
-        <View style={{ borderTopWidth: 1, borderTopColor: "#F1F5F9", paddingTop: 14 }}>
+        <View style={{ borderTopWidth: 1, borderTopColor: "#f4f4f2", paddingTop: 14 }}>
           <View
             style={{
               flexDirection: "row",
@@ -242,8 +242,8 @@ export default function LoginScreen() {
             }}
           >
             <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-              <ShieldCheck size={14} color="#0F766E" />
-              <Text style={{ fontSize: 11, fontWeight: "700", color: "#123B5D" }}>
+              <ShieldCheck size={14} color="#00372c" />
+              <Text style={{ fontSize: 11, fontWeight: "700", color: "#002018" }}>
                 CNIC Verified
               </Text>
             </View>
@@ -252,12 +252,12 @@ export default function LoginScreen() {
                 width: 4,
                 height: 4,
                 borderRadius: 999,
-                backgroundColor: "#CBD5E1",
+                backgroundColor: "#c0c8c4",
               }}
             />
             <View style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
-              <Lock size={14} color="#0F766E" />
-              <Text style={{ fontSize: 11, fontWeight: "700", color: "#123B5D" }}>
+              <Lock size={14} color="#00372c" />
+              <Text style={{ fontSize: 11, fontWeight: "700", color: "#002018" }}>
                 100% Secure &amp; Encrypted
               </Text>
             </View>
@@ -267,7 +267,7 @@ export default function LoginScreen() {
               marginTop: 6,
               textAlign: "center",
               fontSize: 10.5,
-              color: "#94A3B8",
+              color: "#707975",
             }}
           >
             © {new Date().getFullYear()} Korkar • Verified Home Services

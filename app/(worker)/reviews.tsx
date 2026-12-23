@@ -34,16 +34,16 @@ export default function WorkerReviewsScreen() {
   const total = data?.totalReviews ?? me?.workerProfile?.reviewsCount ?? reviews.length;
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAFC]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
       <View className="flex-row items-center justify-between border-b border-slate-200 bg-white px-4 py-3">
         <View className="flex-row items-center gap-3">
           <Pressable
             onPress={() => setDrawerOpen(true)}
             className="h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50"
           >
-            <Menu size={20} color="#123B5D" />
+            <Menu size={20} color="#002018" />
           </Pressable>
-          <Text className="text-lg font-extrabold text-[#123B5D]">
+          <Text className="text-lg font-extrabold text-[#002018]">
             Reviews & Ratings
           </Text>
         </View>
@@ -60,14 +60,14 @@ export default function WorkerReviewsScreen() {
             <RefreshControl
               refreshing={isRefetching}
               onRefresh={() => void refetch()}
-              tintColor="#0F8B8D"
+              tintColor="#00372c"
             />
           }
           ListHeaderComponent={
             <Card className="mb-2 gap-3 p-4">
               <View className="flex-row items-center justify-between">
                 <View>
-                  <Text className="text-3xl font-black text-[#123B5D]">
+                  <Text className="text-3xl font-black text-[#002018]">
                     {avg.toFixed(1)}
                   </Text>
                   <Text className="text-xs text-slate-500">
@@ -79,8 +79,8 @@ export default function WorkerReviewsScreen() {
                     <Star
                       key={s}
                       size={18}
-                      color="#F59E0B"
-                      fill={s <= Math.round(avg) ? "#F59E0B" : "transparent"}
+                      color="#fcaa33"
+                      fill={s <= Math.round(avg) ? "#fcaa33" : "transparent"}
                     />
                   ))}
                 </View>
@@ -113,13 +113,13 @@ export default function WorkerReviewsScreen() {
           renderItem={({ item }) => (
             <Card className="gap-2">
               <View className="flex-row items-center justify-between">
-                <Text className="text-xs font-extrabold text-[#123B5D]">
+                <Text className="text-xs font-extrabold text-[#002018]">
                   {item.reviewerName || item.customer?.name || "Customer"}
                 </Text>
                 <Badge label={`★ ${item.rating}/5`} tone="orange" />
               </View>
               {item.job?.title || item.jobId ? (
-                <Text className="text-[11px] font-semibold text-[#0F8B8D]">
+                <Text className="text-[11px] font-semibold text-[#00372c]">
                   {item.job?.title || formatOrderCode(item.jobId || "")}
                 </Text>
               ) : null}
@@ -144,7 +144,7 @@ export default function WorkerReviewsScreen() {
           )}
           ListEmptyComponent={
             <EmptyState
-              icon={<Star size={30} color="#F59E0B" />}
+              icon={<Star size={30} color="#fcaa33" />}
               title="No reviews yet"
               description="Completed jobs rated by customers will appear here."
             />
