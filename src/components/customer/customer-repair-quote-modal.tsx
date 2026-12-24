@@ -1,19 +1,14 @@
 import React, { useState } from "react";
-import { AlertCircle, CheckCircle2, Phone, ShieldCheck, Wrench } from "lucide-react-native";
+import { AlertCircle, CheckCircle2, ShieldCheck, Wrench } from "lucide-react-native";
 import {
-  KeyboardAvoidingView,
-  Linking,
+  ActivityIndicator,
   Modal,
-  Platform,
   Pressable,
   Text,
-  TextInput,
   View,
 } from "react-native";
-import { Button } from "@/components/ui/button";
 import {
   acceptRepairQuote,
-  counterRepairQuote,
   rejectRepairQuote,
 } from "@/features/customer/customer-api";
 import { formatRs } from "@/lib/money";
@@ -26,8 +21,6 @@ export function CustomerRepairQuoteModal({
   proposedAmount,
   visitCharge = 500,
   description,
-  workerName,
-  workerPhone,
   onUpdated,
 }: {
   visible: boolean;
@@ -40,183 +33,281 @@ export function CustomerRepairQuoteModal({
   workerPhone?: string;
   onUpdated?: () => void;
 }) {
-  const [counterMode, setCounterMode] = useState(false);
-  const [counterAmount, setCounterAmount] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState<"accept" | "reject" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleAction = async (
-    action: "accept" | "reject" | "counter",
-    amount?: number
-  ) => {
-    setLoading(true);
+  const safeProposed = Number.isFinite(Number(proposedAmount))
+    ? Number(proposedAmount)
+    : 0;
+  const safeVisit = Number.isFinite(Number(visitCharge))
+    ? Number(visitCharge)
+    : 0;
+
+  const handleAction = async (action: "accept" | "reject") => {
+    setLoading(action);
     setError(null);
     try {
       if (action === "accept") {
         await acceptRepairQuote(repairId, "CASH");
-      } else if (action === "reject") {
-        await rejectRepairQuote(repairId);
       } else {
-        await counterRepairQuote(repairId, amount ?? 0);
+        await rejectRepairQuote(repairId);
       }
       onUpdated?.();
       onClose();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Action failed.");
     } finally {
-      setLoading(false);
+      setLoading(null);
     }
   };
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={() => {}}>
-      <KeyboardAvoidingView
-        className="flex-1 items-center justify-center bg-slate-900/70 px-4"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: "rgba(15, 23, 42, 0.58)",
+          paddingHorizontal: 20,
+        }}
       >
-        <View style={Shadows.modalSheet} className="w-full max-w-sm bg-white rounded-3xl p-5 gap-3.5">
-          <View className="flex-row items-center justify-between border-b border-slate-100 pb-3">
-            <View className="flex-row items-center gap-2">
-              <Wrench size={18} color="#00372c" />
-              <Text className="text-base font-extrabold text-[#002018]">
-                Repair Quote Proposed
+        <View
+          style={[
+            Shadows.modalSheet,
+            {
+              width: "100%",
+              maxWidth: 380,
+              backgroundColor: "#FFFFFF",
+              borderRadius: 28,
+              padding: 22,
+              gap: 16,
+            },
+          ]}
+        >
+          {/* Header */}
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              paddingBottom: 14,
+              borderBottomWidth: 1,
+              borderBottomColor: "#edf1ef",
+            }}
+          >
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 10, flex: 1 }}>
+              <View
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 20,
+                  backgroundColor: "#e3f5ef",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Wrench size={18} color="#00372c" />
+              </View>
+              <Text
+                numberOfLines={1}
+                style={{
+                  fontSize: 16,
+                  fontWeight: "800",
+                  color: "#002018",
+                  flexShrink: 1,
+                }}
+              >
+                Repair Quote
               </Text>
             </View>
-            <View className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200">
-              <Text className="text-[10px] font-bold text-amber-700">
+            <View
+              style={{
+                paddingHorizontal: 10,
+                paddingVertical: 5,
+                borderRadius: 999,
+                backgroundColor: "#fef3c7",
+                borderWidth: 1,
+                borderColor: "#fde68a",
+              }}
+            >
+              <Text style={{ fontSize: 11, fontWeight: "700", color: "#92400e" }}>
                 Action Required
               </Text>
             </View>
           </View>
 
-          {workerName || workerPhone ? (
-            <View className="flex-row items-center justify-between rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5">
-              <Text className="text-xs font-bold text-[#002018]">
-                {workerName || "Assigned Technician"}
-              </Text>
-              {workerPhone ? (
-                <Pressable
-                  onPress={() => Linking.openURL(`tel:${workerPhone}`)}
-                  className="flex-row items-center gap-1 rounded-lg bg-emerald-600 px-2.5 py-1"
-                >
-                  <Phone size={11} color="#FFFFFF" />
-                  <Text className="text-[11px] font-bold text-white">Call</Text>
-                </Pressable>
-              ) : null}
-            </View>
-          ) : null}
-
-          <View className="rounded-2xl bg-[#f9f9f7] border border-slate-200 p-4 gap-2">
-            <Text className="text-xs font-bold uppercase text-slate-400">
+          {/* Quote Breakdown Card */}
+          <View
+            style={{
+              borderRadius: 20,
+              backgroundColor: "#f6f8f7",
+              borderWidth: 1,
+              borderColor: "#e3eae6",
+              padding: 16,
+              gap: 8,
+            }}
+          >
+            <Text
+              style={{
+                fontSize: 11,
+                fontWeight: "800",
+                letterSpacing: 0.8,
+                textTransform: "uppercase",
+                color: "#6b7872",
+              }}
+            >
               Quoted Repair Charge
             </Text>
-            <Text className="text-3xl font-black text-[#00372c]">
-              {formatRs(proposedAmount)}
+            <Text style={{ fontSize: 30, fontWeight: "900", color: "#00372c" }}>
+              {formatRs(safeProposed)}
             </Text>
             {description ? (
-              <Text className="text-xs text-slate-600 mt-1">{description}</Text>
+              <Text style={{ fontSize: 12.5, color: "#404945", lineHeight: 18 }}>
+                {description}
+              </Text>
             ) : null}
-            <View className="mt-2 pt-2 border-t border-slate-200 gap-1">
-              <View className="flex-row justify-between">
-                <Text className="text-[11px] text-slate-500">Diagnostic Visit Fee</Text>
-                <Text className="text-[11px] font-bold text-slate-700">
-                  {formatRs(visitCharge)}
+
+            <View
+              style={{
+                marginTop: 6,
+                paddingTop: 12,
+                borderTopWidth: 1,
+                borderTopColor: "#e3eae6",
+                gap: 8,
+              }}
+            >
+              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                <Text style={{ fontSize: 12.5, color: "#6b7872" }}>
+                  Diagnostic Visit Fee
+                </Text>
+                <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#002018" }}>
+                  {formatRs(safeVisit)}
                 </Text>
               </View>
-              <View className="flex-row justify-between">
-                <Text className="text-[11px] text-slate-500">Repair Charge</Text>
-                <Text className="text-[11px] font-bold text-slate-700">
-                  {formatRs(proposedAmount)}
+              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+                <Text style={{ fontSize: 12.5, color: "#6b7872" }}>
+                  Repair Charge
+                </Text>
+                <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#002018" }}>
+                  {formatRs(safeProposed)}
                 </Text>
               </View>
-              <View className="flex-row justify-between pt-1 border-t border-slate-200/70">
-                <Text className="text-xs font-bold text-[#002018]">Total Payable</Text>
-                <Text className="text-xs font-extrabold text-[#00372c]">
-                  {formatRs(visitCharge + proposedAmount)}
+              <View
+                style={{
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  paddingTop: 10,
+                  marginTop: 2,
+                  borderTopWidth: 1,
+                  borderTopColor: "#e3eae6",
+                }}
+              >
+                <Text style={{ fontSize: 13.5, fontWeight: "800", color: "#002018" }}>
+                  Total Payable
+                </Text>
+                <Text style={{ fontSize: 15, fontWeight: "900", color: "#00372c" }}>
+                  {formatRs(safeVisit + safeProposed)}
                 </Text>
               </View>
             </View>
           </View>
 
-          {counterMode ? (
-            <View className="gap-2">
-              <Text className="text-xs font-bold text-[#002018]">
-                Your Counter Offer (Rs.)
-              </Text>
-              <TextInput
-                value={counterAmount}
-                onChangeText={setCounterAmount}
-                keyboardType="numeric"
-                placeholder="Enter counter amount"
-                className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-bold text-[#002018]"
-              />
-            </View>
-          ) : null}
-
           {error ? (
-            <View className="flex-row items-center gap-2 rounded-xl bg-error/10 p-3">
-              <AlertCircle size={15} color="#ba1a1a" />
-              <Text className="flex-1 text-xs font-medium text-error">{error}</Text>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 8,
+                borderRadius: 14,
+                backgroundColor: "#fef2f2",
+                borderWidth: 1,
+                borderColor: "#fecaca",
+                padding: 12,
+              }}
+            >
+              <AlertCircle size={15} color="#b91c1c" />
+              <Text style={{ flex: 1, fontSize: 12, fontWeight: "600", color: "#b91c1c" }}>
+                {error}
+              </Text>
             </View>
           ) : null}
 
-          <View className="flex-row items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 p-2.5">
-            <ShieldCheck size={14} color="#855400" />
-            <Text className="text-[11px] text-amber-800 flex-1">
-              Declining this repair quote only charges the diagnostic visit fee ({formatRs(visitCharge)}).
+          {/* Safety Notice */}
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 10,
+              borderRadius: 16,
+              backgroundColor: "#fffbeb",
+              borderWidth: 1,
+              borderColor: "#fde68a",
+              paddingHorizontal: 14,
+              paddingVertical: 11,
+            }}
+          >
+            <ShieldCheck size={16} color="#92400e" />
+            <Text style={{ flex: 1, fontSize: 12, fontWeight: "500", color: "#92400e", lineHeight: 17 }}>
+              Declining this quote only charges the diagnostic visit fee (
+              {formatRs(safeVisit)}).
             </Text>
           </View>
 
-          {counterMode ? (
-            <View className="flex-row gap-2.5">
-              <Button
-                variant="outline"
-                className="flex-1"
-                onPress={() => setCounterMode(false)}
-              >
-                Cancel
-              </Button>
-              <Button
-                className="flex-1 bg-[#00372c]"
-                loading={loading}
-                onPress={() => handleAction("counter", Number(counterAmount))}
-              >
-                Send Counter
-              </Button>
-            </View>
-          ) : (
-            <View className="gap-2.5">
-              <Button
-                className="bg-[#00372c]"
-                loading={loading}
-                onPress={() => handleAction("accept")}
-              >
-                <CheckCircle2 size={16} color="#FFFFFF" />
-                <Text className="text-sm font-bold text-white">
-                  Approve & Start Repair
+          {/* Actions */}
+          <View style={{ gap: 10, paddingTop: 2 }}>
+            <Pressable
+              disabled={loading !== null}
+              onPress={() => void handleAction("accept")}
+              style={{
+                height: 50,
+                borderRadius: 16,
+                backgroundColor: "#00372c",
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 8,
+                opacity: loading === "reject" ? 0.6 : 1,
+              }}
+            >
+              {loading === "accept" ? (
+                <ActivityIndicator size="small" color="#FFFFFF" />
+              ) : (
+                <>
+                  <CheckCircle2 size={17} color="#FFFFFF" />
+                  <Text style={{ fontSize: 14.5, fontWeight: "700", color: "#FFFFFF" }}>
+                    Approve & Start Repair
+                  </Text>
+                </>
+              )}
+            </Pressable>
+
+            <Pressable
+              disabled={loading !== null}
+              onPress={() => void handleAction("reject")}
+              style={{
+                height: 46,
+                borderRadius: 16,
+                backgroundColor: "#fef2f2",
+                borderWidth: 1,
+                borderColor: "#fecaca",
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: loading === "accept" ? 0.6 : 1,
+              }}
+            >
+              {loading === "reject" ? (
+                <ActivityIndicator size="small" color="#b91c1c" />
+              ) : (
+                <Text style={{ fontSize: 14, fontWeight: "700", color: "#b91c1c" }}>
+                  Decline Quote
                 </Text>
-              </Button>
-              <View className="flex-row gap-2.5">
-                <Button
-                  variant="outline"
-                  className="flex-1"
-                  onPress={() => setCounterMode(true)}
-                >
-                  Counter Price
-                </Button>
-                <Button
-                  variant="destructive"
-                  className="flex-1"
-                  loading={loading}
-                  onPress={() => handleAction("reject")}
-                >
-                  Decline
-                </Button>
-              </View>
-            </View>
-          )}
+              )}
+            </Pressable>
+          </View>
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </Modal>
   );
 }
