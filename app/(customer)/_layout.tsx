@@ -186,7 +186,7 @@ export default function CustomerTabsLayout() {
 
   return (
     <Tabs
-      screenOptions={{ headerShown: false }}
+      screenOptions={{ headerShown: false, animation: "shift" }}
       tabBar={(props) => <CustomerBottomBar {...props} />}
     >
       <Tabs.Screen name="dashboard" />

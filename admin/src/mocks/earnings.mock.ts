@@ -1,0 +1,67 @@
+import type { WalletSummary, WalletTransaction } from "@/types/finance";
+
+export const mockWalletSummary: WalletSummary = {
+  currentBalance: 1550,
+  totalTopUps: 2000,
+  totalDeductions: 450,
+  totalTransactions: 3,
+};
+
+export const mockWalletTransactions: WalletTransaction[] = [
+  {
+    id: "tx-101",
+    type: "TOP_UP",
+    amount: 2000,
+    date: "2026-09-23T10:00:00Z",
+    displayDate: "23 September 2026",
+    displayTime: "10:00 AM",
+    description: "Admin Top Up",
+    resultingBalance: 2000,
+  },
+  {
+    id: "tx-102",
+    type: "DEDUCTION",
+    amount: 300,
+    date: "2026-09-23T14:30:00Z",
+    displayDate: "23 September 2026",
+    displayTime: "02:30 PM",
+    jobId: "#AW3-90W",
+    jobTitle: "Kitchen sink repair",
+    description: "Visit Commission",
+    resultingBalance: 1700,
+  },
+  {
+    id: "tx-103",
+    type: "DEDUCTION",
+    amount: 150,
+    date: "2026-09-22T16:15:00Z",
+    displayDate: "22 September 2026",
+    displayTime: "04:15 PM",
+    jobId: "#BK7-21M",
+    jobTitle: "Ceiling fan installation",
+    description: "Visit Commission",
+    resultingBalance: 1550,
+  },
+  {
+    id: "tx-104",
+    type: "DEDUCTION",
+    amount: 200,
+    date: "2026-09-20T11:45:00Z",
+    displayDate: "20 September 2026",
+    displayTime: "11:45 AM",
+    jobId: "#ZT4-83Q",
+    jobTitle: "Bathroom plumbing check",
+    description: "Visit Commission",
+    resultingBalance: 1700,
+  },
+  {
+    id: "tx-105",
+    type: "TOP_UP",
+    amount: 1000,
+    date: "2026-09-19T09:15:00Z",
+    displayDate: "19 September 2026",
+    displayTime: "09:15 AM",
+    description: "Admin Top Up",
+    resultingBalance: 1900,
+  },
+];
