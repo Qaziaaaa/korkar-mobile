@@ -267,7 +267,6 @@ export default function CustomerMyBookingsScreen() {
         visible={Boolean(detailsJob)}
         onClose={() => setDetailsJob(null)}
         job={detailsJob}
-        onOpenFullPage={(jobId) => router.push(`/(customer)/jobs/${jobId}`)}
       />
       {reviewJob ? (
         <CustomerReviewModal
@@ -712,10 +711,12 @@ export default function CustomerMyBookingsScreen() {
 
                   <Pressable
                     onPress={() => {
-                      if (isCompletedItem) {
-                        setDetailsJob(item);
+                      if (statusInfo.tab === "offers") {
+                        router.push("/(customer)/offers");
+                      } else if (!isCompletedItem && assignedWorker) {
+                        router.push(`/(customer)/jobs/${item.id}/tracking`);
                       } else {
-                        router.push(`/(customer)/jobs/${item.id}`);
+                        setDetailsJob(item);
                       }
                     }}
                     className={`flex-row items-center gap-1 rounded-xl px-4 py-2 ${

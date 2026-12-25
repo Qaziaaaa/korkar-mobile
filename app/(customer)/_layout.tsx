@@ -1,9 +1,13 @@
-import React, { useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import { Tabs, useRouter } from "expo-router";
+import React, { useEffect, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Tabs, usePathname, useRouter } from "expo-router";
 import { Briefcase, Home } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  fetchCustomerJobs,
+  fetchCustomerVisits,
+} from "@/features/customer/customer-api";
 import { Shadows } from "@/theme/colors";
 import { getAccessToken } from "@/lib/auth-storage";
 import { getSocket } from "@/lib/socket";
@@ -85,8 +89,73 @@ function CustomerBottomBar({
 }
 
 export default function CustomerTabsLayout() {
+  const router = useRouter();
+  const pathname = usePathname();
   const queryClient = useQueryClient();
   const isSignedIn = Boolean(getAccessToken("CUSTOMER"));
+  const didInitialTrackingRedirectRef = useRef(false);
+
+  const { data: jobs = [], isFetched: jobsFetched } = useQuery({
+    queryKey: ["customer", "jobs"],
+    queryFn: () => fetchCustomerJobs(),
+    enabled: isSignedIn,
+  });
+
+  const { data: visits = [], isFetched: visitsFetched } = useQuery({
+    queryKey: ["customer", "visits"],
+    queryFn: fetchCustomerVisits,
+    enabled: isSignedIn,
+  });
+
+  useEffect(() => {
+    if (
+      !isSignedIn ||
+      !jobsFetched ||
+      !visitsFetched ||
+      didInitialTrackingRedirectRef.current
+    ) {
+      return;
+    }
+    didInitialTrackingRedirectRef.current = true;
+    if (pathname.includes("/jobs/") || pathname.includes("/chat")) return;
+
+    const activeJob = (
+      jobs as Array<{
+        id: string;
+        status?: string;
+        selectedWorkerId?: string | null;
+        worker?: unknown;
+      }>
+    ).find((j) => {
+      const s = (j.status || "").toUpperCase();
+      return (
+        Boolean(j.selectedWorkerId || j.worker) &&
+        !["OPEN", "OFFERS_RECEIVED", "COMPLETED", "PAID", "REVIEWED", "CANCELLED"].includes(
+          s
+        )
+      );
+    });
+
+    const activeVisit = (
+      visits as Array<{
+        id: string;
+        jobId?: string;
+        status?: string;
+        job?: { id?: string };
+      }>
+    ).find(
+      (v) =>
+        v.status &&
+        !["COMPLETED", "CANCELLED", "PAID", "REVIEWED"].includes(
+          v.status.toUpperCase()
+        )
+    );
+    const targetJobId =
+      activeJob?.id || activeVisit?.jobId || activeVisit?.job?.id;
+    if (targetJobId) {
+      router.replace(`/(customer)/jobs/${targetJobId}/tracking`);
+    }
+  }, [isSignedIn, jobs, jobsFetched, pathname, router, visits, visitsFetched]);
 
   useEffect(() => {
     if (!isSignedIn) return;
@@ -125,7 +194,6 @@ export default function CustomerTabsLayout() {
       <Tabs.Screen name="post-job" options={{ href: null }} />
       <Tabs.Screen name="chat" options={{ href: null }} />
       <Tabs.Screen name="profile" options={{ href: null }} />
-      <Tabs.Screen name="jobs/[id]/index" options={{ href: null }} />
       <Tabs.Screen name="jobs/[id]/tracking" options={{ href: null }} />
       <Tabs.Screen name="offers" options={{ href: null }} />
       <Tabs.Screen name="visits" options={{ href: null }} />

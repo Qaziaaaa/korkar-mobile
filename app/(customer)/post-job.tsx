@@ -2024,8 +2024,10 @@ export default function PostJobWizardScreen() {
           area={area}
           onBooked={(acceptedJobId) => {
             void clearActiveAsapJob();
-            setShowUrgentRadar(false);
-            router.replace(`/(customer)/jobs/${acceptedJobId}`);
+            router.replace(`/(customer)/jobs/${acceptedJobId}/tracking`);
+            setTimeout(() => {
+              setShowUrgentRadar(false);
+            }, 400);
           }}
           onClose={() => {
             void clearActiveAsapJob();
@@ -2043,11 +2045,7 @@ export default function PostJobWizardScreen() {
         area={area}
         onViewJobs={() => {
           setShowSuccessModal(false);
-          if (postedJobId) {
-            router.replace(`/(customer)/jobs/${postedJobId}`);
-          } else {
-            router.replace("/(customer)/jobs");
-          }
+          router.replace("/(customer)/jobs");
         }}
         onClose={() => {
           setShowSuccessModal(false);

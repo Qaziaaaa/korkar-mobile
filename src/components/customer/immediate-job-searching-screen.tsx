@@ -273,13 +273,7 @@ export function ImmediateJobSearchingScreen({
     setError(null);
     try {
       await acceptJobOffer(offer.id, jobId);
-      try {
-        const updated = await fetchCustomerJobDetail(jobId);
-        setAcceptedPin(updated.securityPin || updated.arrivalOtp || null);
-      } catch {}
-      setTimeout(() => {
-        onBooked(jobId);
-      }, 1200);
+      onBooked(jobId);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not accept offer.");
     } finally {

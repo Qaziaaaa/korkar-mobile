@@ -124,7 +124,7 @@ export function NotificationsModal({
                   }
                   onClose();
                   if (item.jobId) {
-                    router.push(`/(customer)/jobs/${item.jobId}`);
+                    router.push(`/(customer)/jobs/${item.jobId}/tracking`);
                   } else {
                     router.push("/(customer)/jobs");
                   }

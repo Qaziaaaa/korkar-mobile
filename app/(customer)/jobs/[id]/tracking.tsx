@@ -1,14 +1,12 @@
-import React, { useMemo, useRef, useState, useEffect } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import {
-  ArrowLeft,
   Bell,
   Calendar,
   Check,
   CheckCircle2,
   Clock,
-  Crosshair,
   LockKeyhole,
   MapPin,
   Menu,
@@ -21,14 +19,26 @@ import {
   Wrench,
 } from "lucide-react-native";
 import {
+  BackHandler,
   Linking,
+  PanResponder,
   Pressable,
-  RefreshControl,
   ScrollView,
+  StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from "react-native";
+import Animated, {
+  cancelAnimation,
+  Extrapolation,
+  interpolate,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import MapView, { Marker, Polyline } from "react-native-maps";
+import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CustomerArrivalOtpModal } from "@/components/customer/customer-arrival-otp-modal";
 import { CustomerDrawer } from "@/components/customer/customer-drawer";
@@ -58,6 +68,22 @@ interface TimelineStep {
   timestamp?: string;
 }
 
+type LatLng = { latitude: number; longitude: number };
+const osrmCustomerRouteCache = new Map<string, LatLng[]>();
+
+function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 export default function CustomerJobTrackingScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
@@ -66,6 +92,7 @@ export default function CustomerJobTrackingScreen() {
   const mapRef = useRef<MapView>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [otpModalOpen, setOtpModalOpen] = useState(false);
+  const [arrivalPending, setArrivalPending] = useState(false);
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [workerCoords, setWorkerCoords] = useState<{
@@ -103,15 +130,19 @@ export default function CustomerJobTrackingScreen() {
       id: string;
       jobId?: string;
       arrivalOtp?: string;
+      isArrivalPending?: boolean;
+      arrivalPending?: boolean;
       status?: string;
     }>
-  ).find((v) => v.jobId === id);
+  ).find((v) => v.jobId === id || (job?.id && v.jobId === job.id));
+
+  const trackingJobId = job?.id || id;
 
   useEffect(() => {
     const socket = getSocket("CUSTOMER");
-    if (id) {
-      socket.emit(SOCKET_EVENTS.locationTrackStart, { jobId: id });
-      void fetchInitialWorkerLocation(id).then((loc) => {
+    if (trackingJobId) {
+      socket.emit(SOCKET_EVENTS.locationTrackStart, { jobId: trackingJobId });
+      void fetchInitialWorkerLocation(trackingJobId).then((loc) => {
         if (
           loc &&
           typeof loc.latitude === "number" &&
@@ -144,30 +175,66 @@ export default function CustomerJobTrackingScreen() {
       }
     };
 
-    const handleStatusRefresh = () => {
+    const matchesCurrentJob = (payload?: { jobId?: string; visitId?: string }) => {
+      if (!payload?.jobId && !payload?.visitId) return true;
+      if (payload.jobId && (payload.jobId === id || (job?.id && payload.jobId === job.id))) {
+        return true;
+      }
+      if (payload.visitId && activeVisit?.id && payload.visitId === activeVisit.id) {
+        return true;
+      }
+      return false;
+    };
+
+    const handleStatusRefresh = (payload?: {
+      jobId?: string;
+      visitId?: string;
+      arrivalPending?: boolean;
+    }) => {
+      if (payload?.arrivalPending && matchesCurrentJob(payload)) {
+        setArrivalPending(true);
+        setOtpModalOpen(true);
+      }
+      void queryClient.invalidateQueries({ queryKey: ["customer", "job", id] });
+      void queryClient.invalidateQueries({ queryKey: ["customer", "visits"] });
+    };
+
+    const handleVisitArrived = (payload?: { jobId?: string; visitId?: string }) => {
+      if (matchesCurrentJob(payload)) {
+        setArrivalPending(true);
+        setOtpModalOpen(true);
+      }
+      void queryClient.invalidateQueries({ queryKey: ["customer", "job", id] });
+      void queryClient.invalidateQueries({ queryKey: ["customer", "visits"] });
+    };
+
+    const handleOtpVerified = (payload?: { jobId?: string; visitId?: string }) => {
+      if (matchesCurrentJob(payload)) {
+        setArrivalPending(false);
+      }
       void queryClient.invalidateQueries({ queryKey: ["customer", "job", id] });
       void queryClient.invalidateQueries({ queryKey: ["customer", "visits"] });
     };
 
     socket.on(SOCKET_EVENTS.locationUpdate, handleUpdate);
     socket.on(SOCKET_EVENTS.jobStatusChanged, handleStatusRefresh);
-    socket.on(SOCKET_EVENTS.visitArrived, handleStatusRefresh);
+    socket.on(SOCKET_EVENTS.visitArrived, handleVisitArrived);
     socket.on(SOCKET_EVENTS.jobCompleted, handleStatusRefresh);
     socket.on("job:status:changed", handleStatusRefresh);
-    socket.on("visit:otp:verified", handleStatusRefresh);
+    socket.on("visit:otp:verified", handleOtpVerified);
 
     return () => {
       socket.off(SOCKET_EVENTS.locationUpdate, handleUpdate);
       socket.off(SOCKET_EVENTS.jobStatusChanged, handleStatusRefresh);
-      socket.off(SOCKET_EVENTS.visitArrived, handleStatusRefresh);
+      socket.off(SOCKET_EVENTS.visitArrived, handleVisitArrived);
       socket.off(SOCKET_EVENTS.jobCompleted, handleStatusRefresh);
       socket.off("job:status:changed", handleStatusRefresh);
-      socket.off("visit:otp:verified", handleStatusRefresh);
-      if (id) {
-        socket.emit(SOCKET_EVENTS.locationTrackStop, { jobId: id });
+      socket.off("visit:otp:verified", handleOtpVerified);
+      if (trackingJobId) {
+        socket.emit(SOCKET_EVENTS.locationTrackStop, { jobId: trackingJobId });
       }
     };
-  }, [id, queryClient]);
+  }, [id, job?.id, activeVisit?.id, trackingJobId, queryClient]);
 
   const rawStatus = (job?.status || "WORKER_ASSIGNED").toUpperCase();
   const isCompleted = ["COMPLETED", "PAID", "REVIEWED"].includes(rawStatus);
@@ -183,7 +250,30 @@ export default function CustomerJobTrackingScreen() {
     "REPAIR_IN_PROGRESS",
     "IN_PROGRESS",
   ].includes(rawStatus);
-  const isArrived = rawStatus === "ARRIVED";
+  const isVisitArrivalPending = Boolean(
+    activeVisit?.isArrivalPending ||
+      activeVisit?.arrivalPending ||
+      activeVisit?.arrivalOtp
+  );
+  const isArrived =
+    rawStatus === "ARRIVED" ||
+    ((arrivalPending || isVisitArrivalPending) && !isInspection && !isCompleted);
+  const didAutoOpenOtpRef = useRef(false);
+
+  useEffect(() => {
+    if (isInspection || isCompleted) {
+      setArrivalPending(false);
+    }
+  }, [isInspection, isCompleted]);
+
+  useEffect(() => {
+    if (isArrived && !didAutoOpenOtpRef.current) {
+      didAutoOpenOtpRef.current = true;
+      setOtpModalOpen(true);
+    } else if (!isArrived) {
+      didAutoOpenOtpRef.current = false;
+    }
+  }, [isArrived]);
   const isEnRoute =
     rawStatus === "VISIT_IN_PROGRESS" ||
     rawStatus === "EN_ROUTE" ||
@@ -213,11 +303,16 @@ export default function CustomerJobTrackingScreen() {
     }
   }, [job?.preferredVisitTime, job?.createdAt]);
 
+  const isImmediate =
+    ["URGENT", "EMERGENCY", "HIGH", "IMMEDIATE"].includes(
+      (job?.urgency || "").toUpperCase()
+    ) || !job?.preferredVisitTime;
+
   const timelineSteps: TimelineStep[] = useMemo(() => {
     const base = [
       {
         id: "SCHEDULED",
-        label: "Visit Scheduled",
+        label: isImmediate ? "Visit Confirmed" : "Visit Scheduled",
         description: "Confirmed with technician",
         timestamp: scheduledTimeLabel,
       },
@@ -296,14 +391,15 @@ export default function CustomerJobTrackingScreen() {
       };
     }
     return {
-      headline: "Visit Confirmed & Scheduled",
-      explanation:
-        "Your visit is confirmed. The technician will begin travel to your location at the scheduled time.",
+      headline: isImmediate ? "Visit Confirmed" : "Visit Confirmed & Scheduled",
+      explanation: isImmediate
+        ? "Your visit is confirmed. The technician will begin travel to your location shortly."
+        : "Your visit is confirmed. The technician will begin travel to your location at the scheduled time.",
       nextStep: "Live tracking will activate as soon as the technician begins traveling.",
       dotColor: "#00372c",
       barColor: "#002018",
     };
-  }, [isArrived, isCompleted, isEnRoute, isInspection]);
+  }, [isArrived, isCompleted, isEnRoute, isImmediate, isInspection]);
 
   const tech = job?.worker || job?.selectedWorker;
   const techName = tech?.name || "Assigned Technician";
@@ -328,6 +424,16 @@ export default function CustomerJobTrackingScreen() {
   const pendingRepair = job?.repairs?.find(
     (r) => r.status === "PROPOSED" || r.status === "COUNTERED"
   );
+  const rawPendingAmount = Number(
+    (pendingRepair as { proposedAmount?: unknown; amount?: unknown; lockedAmount?: unknown } | undefined)
+      ?.proposedAmount ??
+      (pendingRepair as { amount?: unknown } | undefined)?.amount ??
+      (pendingRepair as { lockedAmount?: unknown } | undefined)?.lockedAmount ??
+      0
+  );
+  const pendingRepairAmount = Number.isFinite(rawPendingAmount)
+    ? rawPendingAmount
+    : 0;
 
   const dateStr = useMemo(() => {
     const raw = job?.preferredVisitTime || job?.createdAt;
@@ -343,10 +449,152 @@ export default function CustomerJobTrackingScreen() {
     }
   }, [job?.preferredVisitTime, job?.createdAt]);
 
-  const isImmediate =
-    ["URGENT", "EMERGENCY", "HIGH", "IMMEDIATE"].includes(
-      (job?.urgency || "").toUpperCase()
-    ) || !job?.preferredVisitTime;
+  const { height: windowHeight } = useWindowDimensions();
+  const EXPANDED_Y = Math.round(windowHeight * 0.1);
+  const COLLAPSED_Y = Math.round(windowHeight * 0.37);
+
+  const [isSheetExpanded, setIsSheetExpanded] = useState(false);
+  const [exitToastVisible, setExitToastVisible] = useState(false);
+  const lastBackPressRef = useRef(0);
+  const sheetY = useSharedValue(COLLAPSED_Y);
+  const dragStartYRef = useRef(COLLAPSED_Y);
+  const scrollOffsetRef = useRef(0);
+  const scrollViewRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const isExpandedRef = useRef(false);
+  const touchStartYRef = useRef(0);
+
+  const isJobTerminal =
+    Boolean(job) &&
+    (isCompleted || (job?.status || "").toUpperCase() === "CANCELLED");
+
+  useEffect(() => {
+    if (!isJobTerminal) return;
+    void queryClient.invalidateQueries({ queryKey: ["customer", "jobs"] });
+    void queryClient.invalidateQueries({ queryKey: ["customer", "visits"] });
+    router.replace("/(customer)/dashboard");
+  }, [isJobTerminal, queryClient, router]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (isJobTerminal) return;
+      const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+        const now = Date.now();
+        if (now - lastBackPressRef.current < 2000) {
+          BackHandler.exitApp();
+          return true;
+        }
+        lastBackPressRef.current = now;
+        setExitToastVisible(true);
+        setTimeout(() => setExitToastVisible(false), 2000);
+        return true;
+      });
+      return () => sub.remove();
+    }, [isJobTerminal])
+  );
+
+  const sheetAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: sheetY.value }],
+  }));
+
+  const mapScrimAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(
+      sheetY.value,
+      [EXPANDED_Y, COLLAPSED_Y],
+      [0.48, 0],
+      Extrapolation.CLAMP
+    ),
+  }));
+
+  const handleAnimatedStyle = useAnimatedStyle(() => ({
+    width: interpolate(
+      sheetY.value,
+      [EXPANDED_Y, COLLAPSED_Y],
+      [54, 42],
+      Extrapolation.CLAMP
+    ),
+  }));
+
+  const snapSheet = (expand: boolean, velocityY = 0) => {
+    isExpandedRef.current = expand;
+    setIsSheetExpanded(expand);
+    if (!expand) {
+      scrollOffsetRef.current = 0;
+      scrollViewRef.current?.scrollTo({ y: 0, animated: false });
+    }
+    sheetY.value = withSpring(expand ? EXPANDED_Y : COLLAPSED_Y, {
+      damping: 28,
+      stiffness: 190,
+      mass: 0.9,
+      velocity: velocityY,
+    });
+  };
+
+  const sheetPanResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponderCapture: (_, g) => {
+          if (Math.abs(g.dy) < 2 || Math.abs(g.dy) <= Math.abs(g.dx)) return false;
+          if (!isExpandedRef.current) return true;
+          return scrollOffsetRef.current <= 2 && g.dy > 2;
+        },
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderGrant: () => {
+          cancelAnimation(sheetY);
+          dragStartYRef.current = sheetY.value;
+        },
+        onPanResponderMove: (_, g) => {
+          const next = Math.max(
+            EXPANDED_Y,
+            Math.min(COLLAPSED_Y, dragStartYRef.current + g.dy)
+          );
+          sheetY.value = next;
+        },
+        onPanResponderRelease: (_, g) => {
+          const midpoint = (EXPANDED_Y + COLLAPSED_Y) / 2;
+          const velocityPx = g.vy * 1000;
+          if (g.vy < -0.35) {
+            snapSheet(true, velocityPx);
+          } else if (g.vy > 0.35) {
+            snapSheet(false, velocityPx);
+          } else {
+            snapSheet(sheetY.value < midpoint, velocityPx);
+          }
+        },
+      }),
+    [COLLAPSED_Y, EXPANDED_Y]
+  );
+
+  const handlePanResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => false,
+        onMoveShouldSetPanResponder: (_, g) =>
+          Math.abs(g.dy) > 4 && Math.abs(g.dy) > Math.abs(g.dx),
+        onPanResponderGrant: () => {
+          cancelAnimation(sheetY);
+          dragStartYRef.current = sheetY.value;
+        },
+        onPanResponderMove: (_, g) => {
+          const next = Math.max(
+            EXPANDED_Y,
+            Math.min(COLLAPSED_Y, dragStartYRef.current + g.dy)
+          );
+          sheetY.value = next;
+        },
+        onPanResponderRelease: (_, g) => {
+          const midpoint = (EXPANDED_Y + COLLAPSED_Y) / 2;
+          const velocityPx = g.vy * 1000;
+          if (g.vy < -0.35) {
+            snapSheet(true, velocityPx);
+          } else if (g.vy > 0.35) {
+            snapSheet(false, velocityPx);
+          } else {
+            snapSheet(sheetY.value < midpoint, velocityPx);
+          }
+        },
+      }),
+    [COLLAPSED_Y, EXPANDED_Y]
+  );
 
   const hasWorkerCoords =
     typeof workerCoords.latitude === "number" &&
@@ -354,18 +602,110 @@ export default function CustomerJobTrackingScreen() {
     workerCoords.latitude !== 0 &&
     workerCoords.longitude !== 0;
 
+  const showTechnicianPin = Boolean(tech) || hasWorkerCoords;
+  const effectiveWorkerLat = hasWorkerCoords
+    ? workerCoords.latitude!
+    : Number((custLat - 0.015).toFixed(6));
+  const effectiveWorkerLng = hasWorkerCoords
+    ? workerCoords.longitude!
+    : Number((custLng - 0.012).toFixed(6));
+
+  const routeCacheKey = `${job?.id || id}:${custLat.toFixed(4)},${custLng.toFixed(4)}`;
+  const [routeCoords, setRouteCoords] = useState<LatLng[]>(
+    () => osrmCustomerRouteCache.get(routeCacheKey) ?? []
+  );
+  const lastFetchedOriginRef = useRef<LatLng | null>(null);
+
+  useEffect(() => {
+    if (!showTechnicianPin) return;
+    let cancelled = false;
+    const prev = lastFetchedOriginRef.current;
+    const movedKm = prev
+      ? haversineKm(prev.latitude, prev.longitude, effectiveWorkerLat, effectiveWorkerLng)
+      : Infinity;
+    const cached = osrmCustomerRouteCache.get(routeCacheKey);
+    if (cached && cached.length > 1 && routeCoords.length <= 1) {
+      setRouteCoords(cached);
+    }
+    if (prev && movedKm < 0.08 && (routeCoords.length > 1 || (cached && cached.length > 1))) {
+      return;
+    }
+
+    const fetchRoute = async (attempt = 0): Promise<void> => {
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${effectiveWorkerLng},${effectiveWorkerLat};${custLng},${custLat}?overview=full&geometries=geojson`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`OSRM ${res.status}`);
+        const json = (await res.json()) as {
+          routes?: Array<{ geometry?: { coordinates?: Array<[number, number]> } }>;
+        };
+        const raw = json?.routes?.[0]?.geometry?.coordinates;
+        if (!cancelled && Array.isArray(raw) && raw.length > 1) {
+          const pts = raw.map(([lng, lat]) => ({ latitude: lat, longitude: lng }));
+          osrmCustomerRouteCache.set(routeCacheKey, pts);
+          lastFetchedOriginRef.current = {
+            latitude: effectiveWorkerLat,
+            longitude: effectiveWorkerLng,
+          };
+          setRouteCoords(pts);
+          mapRef.current?.fitToCoordinates(pts, {
+            edgePadding: {
+              top: 40,
+              right: 50,
+              bottom: Math.round(windowHeight * 0.65),
+              left: 50,
+            },
+            animated: true,
+          });
+        }
+      } catch {
+        if (!cancelled && attempt < 2) {
+          setTimeout(() => {
+            if (!cancelled) void fetchRoute(attempt + 1);
+          }, 1500 * (attempt + 1));
+        }
+      }
+    };
+    void fetchRoute();
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    showTechnicianPin,
+    effectiveWorkerLat,
+    effectiveWorkerLng,
+    custLat,
+    custLng,
+    routeCacheKey,
+    windowHeight,
+  ]);
+
+  const activePolyline =
+    routeCoords.length > 1
+      ? routeCoords
+      : [
+          { latitude: effectiveWorkerLat, longitude: effectiveWorkerLng },
+          { latitude: custLat, longitude: custLng },
+        ];
+
   return (
-    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["top"]}>
+    <SafeAreaView className="flex-1 bg-[#f9f9f7]" edges={["bottom"]}>
+      <StatusBar style={isSheetExpanded ? "light" : "dark"} />
       <CustomerDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
 
       <CustomerArrivalOtpModal
         visible={otpModalOpen}
         onClose={() => setOtpModalOpen(false)}
-        otp={displayOtp || ""}
+        otp=""
         visitId={activeVisit?.id}
         jobId={job?.id || id}
         workerName={techName}
         jobTitle={job?.title}
+        onVerified={() => {
+          setArrivalPending(false);
+          void queryClient.invalidateQueries({ queryKey: ["customer", "job", id] });
+          void queryClient.invalidateQueries({ queryKey: ["customer", "visits"] });
+        }}
       />
 
       {pendingRepair ? (
@@ -373,11 +713,9 @@ export default function CustomerJobTrackingScreen() {
           visible={quoteModalOpen}
           onClose={() => setQuoteModalOpen(false)}
           repairId={pendingRepair.id}
-          proposedAmount={pendingRepair.proposedAmount}
+          proposedAmount={pendingRepairAmount}
           visitCharge={visitCharge}
           description={pendingRepair.description}
-          workerName={techName}
-          workerPhone={techPhone}
           onUpdated={() => {
             void queryClient.invalidateQueries({ queryKey: ["customer", "job", id] });
           }}
@@ -396,198 +734,185 @@ export default function CustomerJobTrackingScreen() {
         />
       ) : null}
 
-      <ScrollView
-        contentContainerStyle={{ paddingBottom: 32 }}
-        refreshControl={
-          <RefreshControl
-            refreshing={isRefetching}
-            onRefresh={() => {
-              void refetchJob();
-              void refetchVisits();
-            }}
-            tintColor="#00372c"
-          />
-        }
-      >
-        {/* Map-First Full-Bleed Upper View */}
-        <View style={{ height: 310, width: "100%", position: "relative", backgroundColor: "#eeeeec" }}>
-          <MapView
-            ref={mapRef}
-            style={{ width: "100%", height: 310 }}
-            mapType="standard"
-            region={{
-              latitude: isEnRoute && hasWorkerCoords ? workerCoords.latitude! : custLat,
-              longitude: isEnRoute && hasWorkerCoords ? workerCoords.longitude! : custLng,
-              latitudeDelta: 0.02,
-              longitudeDelta: 0.02,
-            }}
+      <View className="flex-1 bg-[#eeeeec]">
+        {/* Full-Bleed Fixed Interactive Map (20% visible when sheet expanded, 46% when collapsed) */}
+        <MapView
+          ref={mapRef}
+          style={StyleSheet.absoluteFill}
+          mapType="standard"
+          onMapReady={() => {
+            if (showTechnicianPin) {
+              mapRef.current?.fitToCoordinates(activePolyline, {
+                edgePadding: {
+                  top: 40,
+                  right: 50,
+                  bottom: Math.round(windowHeight * 0.56),
+                  left: 50,
+                },
+                animated: false,
+              });
+            }
+          }}
+          initialRegion={{
+            latitude: showTechnicianPin ? (effectiveWorkerLat + custLat) / 2 : custLat,
+            longitude: showTechnicianPin ? (effectiveWorkerLng + custLng) / 2 : custLng,
+            latitudeDelta: 0.035,
+            longitudeDelta: 0.035,
+          }}
+        >
+          {showTechnicianPin ? (
+            <>
+              <Polyline
+                key={`c-outline-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
+                coordinates={activePolyline}
+                strokeColor="#FFFFFF"
+                strokeWidth={8}
+              />
+              <Polyline
+                key={`c-line-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
+                coordinates={activePolyline}
+                strokeColor="#00372c"
+                strokeWidth={4.5}
+              />
+            </>
+          ) : null}
+
+          <Marker
+            coordinate={{ latitude: custLat, longitude: custLng }}
+            title="Service Address"
           >
-            <Marker
-              coordinate={{ latitude: custLat, longitude: custLng }}
-              title="Service Address"
-            >
+            <View className="items-center">
               <View className="h-9 w-9 rounded-full bg-[#002018] border-2 border-white items-center justify-center">
                 <MapPin size={16} color="#FFFFFF" />
               </View>
-            </Marker>
-            {isEnRoute && hasWorkerCoords ? (
-              <>
-                <Marker
-                  coordinate={{
-                    latitude: workerCoords.latitude!,
-                    longitude: workerCoords.longitude!,
-                  }}
-                  title={techName}
-                >
-                  <View className="h-9 w-9 rounded-full bg-[#00372c] border-2 border-white items-center justify-center">
-                    <Navigation size={15} color="#FFFFFF" />
-                  </View>
-                </Marker>
-                <Polyline
-                  coordinates={[
-                    {
-                      latitude: workerCoords.latitude!,
-                      longitude: workerCoords.longitude!,
-                    },
-                    { latitude: custLat, longitude: custLng },
-                  ]}
-                  strokeColor="#00372c"
-                  strokeWidth={3.5}
-                  lineDashPattern={[6, 6]}
-                />
-              </>
-            ) : null}
-          </MapView>
-
-          {/* Floating Top Overlay Controls */}
-          <View
-            style={{
-              position: "absolute",
-              top: 12,
-              left: 14,
-              right: 14,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Pressable
-              onPress={() => router.replace("/(customer)/jobs")}
-              style={[
-                {
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 6,
-                  backgroundColor: "#FFFFFF",
-                  paddingHorizontal: 12,
-                  paddingVertical: 8,
-                  borderRadius: 999,
-                },
-                Shadows.elevatedCard,
-              ]}
-            >
-              <ArrowLeft size={16} color="#002018" />
-              <Text className="text-xs font-extrabold text-[#002018]">
-                My Bookings
-              </Text>
-            </Pressable>
-
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-              <View
-                style={[
-                  {
-                    flexDirection: "row",
-                    alignItems: "center",
-                    gap: 6,
-                    backgroundColor: "#002018",
-                    paddingHorizontal: 12,
-                    paddingVertical: 8,
-                    borderRadius: 999,
-                  },
-                  Shadows.elevatedCard,
-                ]}
-              >
-                <View
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: 999,
-                    backgroundColor: isEnRoute ? "#fcaa33" : "#9fd1c1",
-                  }}
-                />
-                <Text className="text-[11px] font-extrabold text-white">
-                  {orderCode} · {isEnRoute ? "En Route" : isArrived ? "Arrived" : isCompleted ? "Done" : categoryName}
-                </Text>
+              <View className="mt-0.5 rounded-md bg-[#002018] px-1.5 py-0.5">
+                <Text className="text-[9.5px] font-bold text-white">Service</Text>
               </View>
-
-              <Pressable
-                onPress={() =>
-                  mapRef.current?.animateToRegion(
-                    {
-                      latitude: isEnRoute && hasWorkerCoords ? workerCoords.latitude! : custLat,
-                      longitude: isEnRoute && hasWorkerCoords ? workerCoords.longitude! : custLng,
-                      latitudeDelta: 0.02,
-                      longitudeDelta: 0.02,
-                    },
-                    350
-                  )
-                }
-                style={[
-                  {
-                    width: 36,
-                    height: 36,
-                    borderRadius: 999,
-                    backgroundColor: "#FFFFFF",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  },
-                  Shadows.elevatedCard,
-                ]}
-              >
-                <Crosshair size={16} color="#002018" />
-              </Pressable>
             </View>
-          </View>
-        </View>
+          </Marker>
 
-        {/* Native Rounded Sheet Body */}
-        <View
+          {showTechnicianPin ? (
+            <Marker
+              coordinate={{
+                latitude: effectiveWorkerLat,
+                longitude: effectiveWorkerLng,
+              }}
+              title={techName}
+            >
+              <View className="items-center">
+                <View className="h-9 w-9 rounded-full bg-[#00372c] border-2 border-white items-center justify-center">
+                  <Navigation size={15} color="#FFFFFF" />
+                </View>
+                <View className="mt-0.5 rounded-md bg-[#00372c] px-1.5 py-0.5">
+                  <Text className="text-[9.5px] font-bold text-white">
+                    {techName.split(" ")[0] || "Tech"}
+                  </Text>
+                </View>
+              </View>
+            </Marker>
+          ) : null}
+        </MapView>
+
+        {/* Map Dimming Scrim during Sheet Expansion */}
+        <Animated.View
+          pointerEvents={isSheetExpanded ? "auto" : "none"}
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: "#000000", zIndex: 1 },
+            mapScrimAnimatedStyle,
+          ]}
+        >
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={() => snapSheet(false)}
+          />
+        </Animated.View>
+
+        {/* Draggable InDrive-Style Bottom Sheet (snaps between 37% collapsed and 10% expanded) */}
+        <Animated.View
+          {...sheetPanResponder.panHandlers}
+          onTouchStart={(e) => {
+            touchStartYRef.current = e.nativeEvent.pageY;
+          }}
           style={[
             {
-              marginTop: -24,
+              position: "absolute",
+              left: 0,
+              right: 0,
+              top: 0,
+              height: windowHeight + 80,
               borderTopLeftRadius: 28,
               borderTopRightRadius: 28,
               backgroundColor: "#f9f9f7",
-              paddingTop: 10,
-              paddingHorizontal: 16,
-              gap: 14,
+              zIndex: 2,
             },
+            sheetAnimatedStyle,
             Shadows.modalSheet,
           ]}
         >
           {/* Sheet Drag Handle */}
-          <View style={{ alignItems: "center", paddingBottom: 2 }}>
-            <View
-              style={{
-                width: 40,
-                height: 4,
-                borderRadius: 999,
-                backgroundColor: "#c0c8c4",
-              }}
-            />
-          </View>
-
-          {/* B. MAIN TRACKING & TIMELINE CARD */}
-          <View
-            style={Shadows.subtleCard}
-            className="bg-white rounded-3xl overflow-hidden"
+          <Pressable
+            {...handlePanResponder.panHandlers}
+            onPress={() => snapSheet(!isSheetExpanded)}
+            style={{ alignItems: "center", paddingTop: 10, paddingBottom: 8 }}
           >
+            <Animated.View
+              style={[
+                {
+                  height: 4.5,
+                  borderRadius: 999,
+                  backgroundColor: "#c0c8c4",
+                },
+                handleAnimatedStyle,
+              ]}
+            />
+          </Pressable>
+
+          <ScrollView
+            ref={scrollViewRef}
+            scrollEnabled={isSheetExpanded}
+            bounces={false}
+            overScrollMode="never"
+            scrollEventThrottle={16}
+            onScroll={(e) => {
+              scrollOffsetRef.current = e.nativeEvent.contentOffset.y;
+            }}
+            onScrollEndDrag={(e) => {
+              if (
+                isExpandedRef.current &&
+                e.nativeEvent.contentOffset.y <= 2 &&
+                (e.nativeEvent.velocity?.y ?? 0) <= 0
+              ) {
+                snapSheet(false);
+              }
+            }}
+            onTouchEnd={(e) => {
+              if (
+                isExpandedRef.current &&
+                scrollOffsetRef.current <= 2 &&
+                e.nativeEvent.pageY - touchStartYRef.current > 35
+              ) {
+                snapSheet(false);
+              }
+            }}
+            style={{ maxHeight: windowHeight - EXPANDED_Y }}
+            contentContainerStyle={{
+              paddingHorizontal: 16,
+              paddingBottom: 56,
+              gap: 14,
+            }}
+            showsVerticalScrollIndicator={false}
+          >
+
+        {/* B. MAIN TRACKING & TIMELINE CARD */}
+        <View style={[{ borderRadius: 24 }, Shadows.subtleCard]}>
+          <View className="bg-white rounded-3xl overflow-hidden">
             {/* Top Status Accent Bar */}
             <View style={{ height: 6, width: "100%", backgroundColor: stageMeta.barColor }} />
 
             <View className="p-5 gap-5">
               {/* Doorstep Arrival PIN Callout */}
-              {isArrived || displayOtp ? (
+              {isArrived ? (
                 <Pressable
                   onPress={() => setOtpModalOpen(true)}
                   className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex-row items-center justify-between gap-3"
@@ -598,28 +923,18 @@ export default function CustomerJobTrackingScreen() {
                     </View>
                     <View className="flex-1">
                       <Text className="text-xs font-extrabold text-amber-900">
-                        {displayOtp
-                          ? "Doorstep Arrival PIN"
-                          : `${techName} arrived at your doorstep!`}
+                        {`${techName} arrived at your doorstep!`}
                       </Text>
                       <Text className="text-[11px] text-amber-800 mt-0.5">
-                        {displayOtp
-                          ? "Verify this 4-digit PIN before granting entry"
-                          : "Tap to enter the 4-digit Doorstep PIN"}
+                        Ask the technician for the 4-digit OTP and tap to verify
                       </Text>
                     </View>
                   </View>
-                  {displayOtp ? (
-                    <Text className="text-xl font-black tracking-widest text-[#00372c]">
-                      {displayOtp}
+                  <View className="px-3 py-1.5 rounded-xl bg-amber-600">
+                    <Text className="text-[11px] font-bold text-white">
+                      Enter PIN
                     </Text>
-                  ) : (
-                    <View className="px-3 py-1.5 rounded-xl bg-amber-600">
-                      <Text className="text-[11px] font-bold text-white">
-                        Enter PIN
-                      </Text>
-                    </View>
-                  )}
+                  </View>
                 </Pressable>
               ) : null}
 
@@ -631,10 +946,10 @@ export default function CustomerJobTrackingScreen() {
                 >
                   <View className="flex-1">
                     <Text className="text-xs font-extrabold text-amber-900">
-                      Repair Quote Proposed ({formatRs(pendingRepair.proposedAmount)})
+                      Repair Quote Proposed ({formatRs(pendingRepairAmount)})
                     </Text>
                     <Text className="text-[11px] text-amber-800 mt-0.5">
-                      Tap to approve, decline, or send a counter-offer.
+                      Tap to approve or decline.
                     </Text>
                   </View>
                   <View className="px-3 py-1.5 rounded-xl bg-[#00372c]">
@@ -801,7 +1116,7 @@ export default function CustomerJobTrackingScreen() {
               </View>
 
               {/* What to Expect Next */}
-              <View className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex-row items-start gap-3">
+              <View style={Shadows.innerCard} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex-row items-start gap-3">
                 <View className="h-8 w-8 rounded-xl bg-[#00372c]/10 items-center justify-center mt-0.5">
                   <Clock size={16} color="#00372c" />
                 </View>
@@ -815,6 +1130,7 @@ export default function CustomerJobTrackingScreen() {
                 </View>
               </View>
             </View>
+          </View>
           </View>
 
           {/* C. ASSIGNED TECHNICIAN CARD */}
@@ -863,6 +1179,7 @@ export default function CustomerJobTrackingScreen() {
               {techPhone ? (
                 <Pressable
                   onPress={() => void Linking.openURL(`tel:${techPhone}`)}
+                  style={Shadows.primaryButton}
                   className="flex-1 flex-row items-center justify-center gap-2 py-3 rounded-xl bg-[#2a6959]"
                 >
                   <Phone size={15} color="#FFFFFF" />
@@ -876,6 +1193,7 @@ export default function CustomerJobTrackingScreen() {
                     params: { jobId: job?.id || id },
                   })
                 }
+                style={Shadows.innerCard}
                 className="flex-1 flex-row items-center justify-center gap-2 py-3 rounded-xl bg-white border border-[#00372c]"
               >
                 <MessageSquare size={15} color="#00372c" />
@@ -998,8 +1316,39 @@ export default function CustomerJobTrackingScreen() {
               </View>
             ))}
           </View>
-        </View>
-      </ScrollView>
+          </ScrollView>
+        </Animated.View>
+
+        {exitToastVisible ? (
+          <View
+            pointerEvents="none"
+            style={{
+              position: "absolute",
+              bottom: 28,
+              left: 0,
+              right: 0,
+              alignItems: "center",
+              zIndex: 20,
+            }}
+          >
+            <View
+              style={[
+                {
+                  backgroundColor: "#002018",
+                  paddingHorizontal: 16,
+                  paddingVertical: 9,
+                  borderRadius: 999,
+                },
+                Shadows.floatingCta,
+              ]}
+            >
+              <Text style={{ fontSize: 12, fontWeight: "700", color: "#FFFFFF" }}>
+                Press back again to exit
+              </Text>
+            </View>
+          </View>
+        ) : null}
+      </View>
     </SafeAreaView>
   );
 }
