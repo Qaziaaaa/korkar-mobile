@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter } from "expo-router";
 import {
@@ -12,8 +12,14 @@ import {
   Wrench,
   X,
 } from "lucide-react-native";
-import { Image, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Image, Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { Avatar } from "@/components/ui/avatar";
 import { logoutUser } from "@/features/auth/auth-api";
 import {
@@ -35,6 +41,78 @@ export function WorkerDrawer({
   const pathname = usePathname();
   const user = getStoredUser("WORKER");
   const [loggingOut, setLoggingOut] = useState(false);
+  const DRAWER_WIDTH = 264;
+  const [modalVisible, setModalVisible] = useState(visible);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drawerX = useSharedValue(-DRAWER_WIDTH);
+  const backdropOpacity = useSharedValue(0);
+
+  const runOpenAnimation = () => {
+    drawerX.value = -DRAWER_WIDTH;
+    backdropOpacity.value = 0;
+    drawerX.value = withTiming(0, {
+      duration: 260,
+      easing: Easing.out(Easing.cubic),
+    });
+    backdropOpacity.value = withTiming(1, { duration: 240 });
+  };
+
+  useEffect(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (visible) {
+      drawerX.value = -DRAWER_WIDTH;
+      backdropOpacity.value = 0;
+      setModalVisible(true);
+    } else {
+      drawerX.value = withTiming(-DRAWER_WIDTH, {
+        duration: 220,
+        easing: Easing.in(Easing.cubic),
+      });
+      backdropOpacity.value = withTiming(0, { duration: 220 });
+      closeTimerRef.current = setTimeout(() => {
+        setModalVisible(false);
+      }, 230);
+    }
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, [visible, drawerX, backdropOpacity]);
+
+  const drawerAnimatedStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: drawerX.value }],
+  }));
+
+  const backdropAnimatedStyle = useAnimatedStyle(() => ({
+    opacity: backdropOpacity.value,
+  }));
+
+  const drawerPanResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_, g) =>
+          g.dx < -8 && Math.abs(g.dx) > Math.abs(g.dy),
+        onPanResponderMove: (_, g) => {
+          const next = Math.max(-DRAWER_WIDTH, Math.min(0, g.dx));
+          drawerX.value = next;
+          backdropOpacity.value = 1 + next / DRAWER_WIDTH;
+        },
+        onPanResponderRelease: (_, g) => {
+          if (g.dx < -70 || g.vx < -0.35) {
+            onClose();
+          } else {
+            drawerX.value = withTiming(0, {
+              duration: 180,
+              easing: Easing.out(Easing.cubic),
+            });
+            backdropOpacity.value = withTiming(1, { duration: 180 });
+          }
+        },
+      }),
+    [onClose, drawerX, backdropOpacity]
+  );
 
   const { data: myJobs = [] } = useQuery({
     queryKey: ["worker", "jobs", "my"],
@@ -119,15 +197,32 @@ export function WorkerDrawer({
     },
   ];
 
+  if (!modalVisible) return null;
+
   return (
-    <Modal visible={visible} animationType="fade" transparent onRequestClose={onClose}>
+    <Modal
+      visible={modalVisible}
+      animationType="none"
+      transparent
+      onShow={runOpenAnimation}
+      onRequestClose={onClose}
+    >
       <View
+        {...drawerPanResponder.panHandlers}
         style={{
           flex: 1,
           flexDirection: "row",
-          backgroundColor: "rgba(15, 23, 42, 0.6)",
         }}
       >
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: "rgba(15, 23, 42, 0.55)" },
+            backdropAnimatedStyle,
+          ]}
+        />
+        <Animated.View style={[{ height: "100%" }, drawerAnimatedStyle]}>
         <SafeAreaView
           style={{
             width: 264,
@@ -397,6 +492,7 @@ export function WorkerDrawer({
             </Pressable>
           </View>
         </SafeAreaView>
+        </Animated.View>
 
         <Pressable style={{ flex: 1 }} onPress={onClose} />
       </View>
