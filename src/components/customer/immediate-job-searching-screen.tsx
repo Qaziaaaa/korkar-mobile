@@ -35,6 +35,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Reanimated, { FadeInDown } from "react-native-reanimated";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -476,8 +477,9 @@ export function ImmediateJobSearchingScreen({
                 );
 
                 return (
-                  <View
+                  <Reanimated.View
                     key={offer.id}
+                    entering={FadeInDown.duration(260)}
                     style={Shadows.elevatedCard}
                     className="bg-white rounded-2xl border border-[#00372c]/30 p-4 gap-3"
                   >
@@ -555,7 +557,7 @@ export function ImmediateJobSearchingScreen({
                         </Text>
                       </Button>
                     </View>
-                  </View>
+                  </Reanimated.View>
                 );
               })
             )}

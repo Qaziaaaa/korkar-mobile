@@ -54,6 +54,12 @@ import {
   View,
 } from "react-native";
 import MapView, { Marker } from "react-native-maps";
+import Animated, {
+  FadeInRight,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { ImmediateJobSearchingScreen } from "@/components/customer/immediate-job-searching-screen";
 import { JobPostedSuccessModal } from "@/components/customer/job-posted-success-modal";
@@ -754,6 +760,18 @@ export default function PostJobWizardScreen() {
   };
 
   const progressPercent = (currentStep / 4) * 100;
+  const progressWidth = useSharedValue(progressPercent);
+
+  useEffect(() => {
+    progressWidth.value = withSpring(progressPercent, {
+      damping: 18,
+      stiffness: 140,
+    });
+  }, [progressPercent, progressWidth]);
+
+  const progressBarStyle = useAnimatedStyle(() => ({
+    width: `${progressWidth.value}%`,
+  }));
   const selectedCategoryObj = categories.find((c) => c.id === categoryId);
   const selectedCategoryDisplay =
     categoryName || selectedCategoryObj?.name || "Select Service";
@@ -853,9 +871,9 @@ export default function PostJobWizardScreen() {
         </View>
 
         <View className="w-full h-1 bg-slate-100 rounded-full mt-2 overflow-hidden">
-          <View
+          <Animated.View
             className="h-full bg-[#00372c] rounded-full"
-            style={{ width: `${progressPercent}%` }}
+            style={progressBarStyle}
           />
         </View>
       </View>
@@ -873,6 +891,7 @@ export default function PostJobWizardScreen() {
           }}
           keyboardShouldPersistTaps="handled"
         >
+          <Animated.View key={currentStep} entering={FadeInRight.duration(340)}>
           {/* ================= STEP 1: SERVICE SELECTION ================= */}
           {currentStep === 1 ? (
             <View className="gap-4">
@@ -1913,6 +1932,7 @@ export default function PostJobWizardScreen() {
               </View>
             </View>
           ) : null}
+          </Animated.View>
 
           {error ? (
             <View className="mt-4 flex-row items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3">

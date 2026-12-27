@@ -9,6 +9,12 @@ import {
 } from "expo-audio";
 import { Check, CheckCheck, Mic, Pause, Play, Square, Trash2, Volume2 } from "lucide-react-native";
 import { Alert, Pressable, Text, View } from "react-native";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from "react-native-reanimated";
 import { Avatar } from "@/components/ui/avatar";
 import { Shadows } from "@/theme/colors";
 
@@ -53,6 +59,17 @@ export function VoiceNotePlayer({
     status.duration && status.duration > 0 ? status.duration : durationSeconds;
   const currentTime = status.currentTime ?? 0;
   const progressPct = totalDur > 0 ? Math.min(100, (currentTime / totalDur) * 100) : 0;
+
+  const playheadPct = useSharedValue(0);
+  useEffect(() => {
+    playheadPct.value = withTiming(Math.min(93, Math.max(0, progressPct)), {
+      duration: 160,
+    });
+  }, [progressPct, playheadPct]);
+
+  const playheadStyle = useAnimatedStyle(() => ({
+    left: `${playheadPct.value}%`,
+  }));
 
   const togglePlay = async () => {
     try {
@@ -136,16 +153,18 @@ export function VoiceNotePlayer({
           paddingLeft: 5,
         }}
       >
-        <View
-          style={{
-            position: "absolute",
-            left: `${Math.min(93, Math.max(0, progressPct))}%`,
-            zIndex: 2,
-            width: 11,
-            height: 11,
-            borderRadius: 999,
-            backgroundColor: isMine ? "#9fd1c1" : "#00372c",
-          }}
+        <Animated.View
+          style={[
+            {
+              position: "absolute",
+              zIndex: 2,
+              width: 11,
+              height: 11,
+              borderRadius: 999,
+              backgroundColor: isMine ? "#9fd1c1" : "#00372c",
+            },
+            playheadStyle,
+          ]}
         />
         {DEFAULT_WAVEFORM.map((h, i) => {
           const barPct = (i / DEFAULT_WAVEFORM.length) * 100;
@@ -273,6 +292,20 @@ export function VoiceNoteRecorder({
   const [liveWave, setLiveWave] = useState<number[]>(DEFAULT_WAVEFORM);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const waveRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const recPulse = useSharedValue(1);
+
+  useEffect(() => {
+    if (isRecording) {
+      recPulse.value = withRepeat(withTiming(0.25, { duration: 550 }), -1, true);
+    } else {
+      recPulse.value = 1;
+    }
+  }, [isRecording, recPulse]);
+
+  const recDotStyle = useAnimatedStyle(() => ({
+    opacity: recPulse.value,
+    transform: [{ scale: 0.85 + recPulse.value * 0.25 }],
+  }));
 
   useEffect(() => {
     return () => {
@@ -371,13 +404,16 @@ export function VoiceNoteRecorder({
         >
           <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
             <View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}>
-              <View
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: 999,
-                  backgroundColor: "#dc2626",
-                }}
+              <Animated.View
+                style={[
+                  {
+                    width: 8,
+                    height: 8,
+                    borderRadius: 999,
+                    backgroundColor: "#dc2626",
+                  },
+                  recDotStyle,
+                ]}
               />
               <Text style={{ fontSize: 12.5, fontWeight: "700", color: "#002018" }}>
                 Recording...

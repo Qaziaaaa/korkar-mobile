@@ -271,7 +271,10 @@ export default function CustomerOffersScreen() {
                 const isAccepting = acceptingId === offer.id;
 
                 return (
-                  <View style={Shadows.subtleCard} className="rounded-3xl border border-slate-200 bg-white p-4 gap-3">
+                  <View
+                    style={Shadows.subtleCard}
+                    className="rounded-3xl border border-slate-200 bg-white p-4 gap-3"
+                  >
                     <View className="flex-row items-center justify-between border-b border-slate-100 pb-2">
                       <Text
                         className="text-xs font-bold text-[#00372c] flex-1 pr-2"

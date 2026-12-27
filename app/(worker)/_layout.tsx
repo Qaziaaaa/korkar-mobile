@@ -83,6 +83,7 @@ export default function WorkerTabsLayout() {
       backBehavior="history"
       screenOptions={{
         headerShown: false,
+        animation: "shift",
         tabBarActiveTintColor: "#002018",
         tabBarInactiveTintColor: "#707975",
         tabBarActiveBackgroundColor: "transparent",

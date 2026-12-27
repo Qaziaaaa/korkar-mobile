@@ -42,7 +42,15 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "server:install": "npm install --prefix server",
+    "server:build": "npm run build --prefix server",
+    "server:start": "npm run start:prod --prefix server",
+    "server:dev": "npm run start:dev --prefix server",
+    "admin:install": "npm install --prefix admin",
+    "admin:dev": "npm run dev --prefix admin -- -p 3005",
+    "admin:build": "npm run build --prefix admin",
+    "admin:start": "npm run start --prefix admin -- -p 3005"
   },
   "private": true
 }

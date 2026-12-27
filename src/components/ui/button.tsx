@@ -6,6 +6,11 @@ import {
   View,
   type PressableProps,
 } from "react-native";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from "react-native-reanimated";
 import { Colors, Shadows } from "@/theme/colors";
 
 export interface ButtonProps extends Omit<PressableProps, "children"> {
@@ -49,9 +54,16 @@ export function Button({
   disabled,
   className = "",
   textClassName = "",
+  onPressIn,
+  onPressOut,
   ...props
 }: ButtonProps) {
   const isDisabled = disabled || loading;
+  const scale = useSharedValue(1);
+  const pressStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
   const isPrimitiveText =
     typeof children === "string" ||
     typeof children === "number" ||
@@ -59,8 +71,19 @@ export function Button({
       children.every((c) => typeof c === "string" || typeof c === "number"));
 
   return (
+    <Animated.View style={pressStyle}>
     <Pressable
       disabled={isDisabled}
+      onPressIn={(e) => {
+        if (!isDisabled) {
+          scale.value = withSpring(0.97, { damping: 18, stiffness: 320 });
+        }
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        scale.value = withSpring(1, { damping: 18, stiffness: 320 });
+        onPressOut?.(e);
+      }}
       style={
         variant === "default" || variant === "navy"
           ? Shadows.primaryButton
@@ -89,6 +112,7 @@ export function Button({
         <View className="flex-row items-center gap-2">{children}</View>
       )}
     </Pressable>
+    </Animated.View>
   );
 }
 

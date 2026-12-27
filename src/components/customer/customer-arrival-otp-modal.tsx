@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, ShieldCheck, X } from "lucide-react-native";
 import { Modal, Pressable, Text, TextInput, View } from "react-native";
+import Animated, { ZoomIn } from "react-native-reanimated";
 import { Button } from "@/components/ui/button";
 import { verifyArrivalOtp } from "@/features/customer/customer-api";
 import { formatOrderCode } from "@/lib/order-code";
@@ -147,7 +148,10 @@ export function CustomerArrivalOtpModal({
           <View className="h-[1px] bg-[#e8ebe9]" />
 
           {verifiedSuccess ? (
-            <View className="items-center justify-center rounded-2xl bg-[#e3f5ef] border border-[#2a6959]/30 py-7 px-4 gap-2">
+            <Animated.View
+              entering={ZoomIn.duration(220)}
+              className="items-center justify-center rounded-2xl bg-[#e3f5ef] border border-[#2a6959]/30 py-7 px-4 gap-2"
+            >
               <CheckCircle2 size={36} color="#00372c" />
               <Text className="text-base font-extrabold text-[#002018] text-center">
                 Doorstep OTP Verified!
@@ -155,7 +159,7 @@ export function CustomerArrivalOtpModal({
               <Text className="text-xs text-[#2a6959] font-medium text-center">
                 On-site inspection has started.
               </Text>
-            </View>
+            </Animated.View>
           ) : (
             <>
               <Text className="text-[13px] font-bold text-[#002018] text-center leading-5 px-2">

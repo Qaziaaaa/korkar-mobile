@@ -32,6 +32,8 @@ import {
 import Animated, {
   cancelAnimation,
   Extrapolation,
+  FadeInUp,
+  FadeOutDown,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
@@ -1320,7 +1322,9 @@ export default function CustomerJobTrackingScreen() {
         </Animated.View>
 
         {exitToastVisible ? (
-          <View
+          <Animated.View
+            entering={FadeInUp.duration(180)}
+            exiting={FadeOutDown.duration(180)}
             pointerEvents="none"
             style={{
               position: "absolute",
@@ -1346,7 +1350,7 @@ export default function CustomerJobTrackingScreen() {
                 Press back again to exit
               </Text>
             </View>
-          </View>
+          </Animated.View>
         ) : null}
       </View>
     </SafeAreaView>
