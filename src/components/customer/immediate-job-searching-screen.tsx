@@ -26,6 +26,7 @@ import {
   ActivityIndicator,
   Alert,
   Animated,
+  BackHandler,
   Easing,
   Modal,
   Platform,
@@ -136,15 +137,12 @@ export function ImmediateJobSearchingScreen({
   const handleRequestClose = () => {
     const now = Date.now();
     if (now - lastBackPressRef.current < 2000) {
-      onClose();
+      BackHandler.exitApp();
       return;
     }
     lastBackPressRef.current = now;
     if (Platform.OS === "android") {
-      ToastAndroid.show(
-        "Press back again to leave search, or tap Cancel to stop",
-        ToastAndroid.SHORT
-      );
+      ToastAndroid.show("Press back again to exit", ToastAndroid.SHORT);
     }
   };
 

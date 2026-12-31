@@ -48,7 +48,10 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (hydrated && fontsLoaded) {
-      void SplashScreen.hideAsync();
+      const id = requestAnimationFrame(() => {
+        void SplashScreen.hideAsync();
+      });
+      return () => cancelAnimationFrame(id);
     }
   }, [hydrated, fontsLoaded]);
 
@@ -90,10 +93,16 @@ export default function RootLayout() {
   }
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider style={{ flex: 1, backgroundColor: "#0B473B" }}>
       <QueryClientProvider client={queryClient}>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: "none",
+            contentStyle: { backgroundColor: "#f9f9f7" },
+          }}
+        />
       </QueryClientProvider>
     </SafeAreaProvider>
   );
