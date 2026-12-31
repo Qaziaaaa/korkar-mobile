@@ -39,7 +39,7 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
-import MapView, { Marker, Polyline } from "react-native-maps";
+import { LeafletMap, type LeafletMapHandle } from "@/components/ui/leaflet-map";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CustomerArrivalOtpModal } from "@/components/customer/customer-arrival-otp-modal";
@@ -91,7 +91,7 @@ export default function CustomerJobTrackingScreen() {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const mapRef = useRef<MapView>(null);
+  const mapRef = useRef<LeafletMapHandle>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [otpModalOpen, setOtpModalOpen] = useState(false);
   const [arrivalPending, setArrivalPending] = useState(false);
@@ -650,15 +650,7 @@ export default function CustomerJobTrackingScreen() {
             longitude: effectiveWorkerLng,
           };
           setRouteCoords(pts);
-          mapRef.current?.fitToCoordinates(pts, {
-            edgePadding: {
-              top: 40,
-              right: 50,
-              bottom: Math.round(windowHeight * 0.65),
-              left: 50,
-            },
-            animated: true,
-          });
+          mapRef.current?.fitBounds(pts, Math.round(windowHeight * 0.65));
         }
       } catch {
         if (!cancelled && attempt < 2) {
@@ -738,82 +730,31 @@ export default function CustomerJobTrackingScreen() {
 
       <View className="flex-1 bg-[#eeeeec]">
         {/* Full-Bleed Fixed Interactive Map (20% visible when sheet expanded, 46% when collapsed) */}
-        <MapView
+        <LeafletMap
           ref={mapRef}
+          mode="tracking"
           style={StyleSheet.absoluteFill}
-          mapType="standard"
-          onMapReady={() => {
-            if (showTechnicianPin) {
-              mapRef.current?.fitToCoordinates(activePolyline, {
-                edgePadding: {
-                  top: 40,
-                  right: 50,
-                  bottom: Math.round(windowHeight * 0.56),
-                  left: 50,
-                },
-                animated: false,
-              });
-            }
-          }}
-          initialRegion={{
+          center={{
             latitude: showTechnicianPin ? (effectiveWorkerLat + custLat) / 2 : custLat,
             longitude: showTechnicianPin ? (effectiveWorkerLng + custLng) / 2 : custLng,
-            latitudeDelta: 0.035,
-            longitudeDelta: 0.035,
           }}
-        >
-          {showTechnicianPin ? (
-            <>
-              <Polyline
-                key={`c-outline-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
-                coordinates={activePolyline}
-                strokeColor="#FFFFFF"
-                strokeWidth={8}
-              />
-              <Polyline
-                key={`c-line-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
-                coordinates={activePolyline}
-                strokeColor="#00372c"
-                strokeWidth={4.5}
-              />
-            </>
-          ) : null}
-
-          <Marker
-            coordinate={{ latitude: custLat, longitude: custLng }}
-            title="Service Address"
-          >
-            <View className="items-center">
-              <View className="h-9 w-9 rounded-full bg-[#002018] border-2 border-white items-center justify-center">
-                <MapPin size={16} color="#FFFFFF" />
-              </View>
-              <View className="mt-0.5 rounded-md bg-[#002018] px-1.5 py-0.5">
-                <Text className="text-[9.5px] font-bold text-white">Service</Text>
-              </View>
-            </View>
-          </Marker>
-
-          {showTechnicianPin ? (
-            <Marker
-              coordinate={{
-                latitude: effectiveWorkerLat,
-                longitude: effectiveWorkerLng,
-              }}
-              title={techName}
-            >
-              <View className="items-center">
-                <View className="h-9 w-9 rounded-full bg-[#00372c] border-2 border-white items-center justify-center">
-                  <Navigation size={15} color="#FFFFFF" />
-                </View>
-                <View className="mt-0.5 rounded-md bg-[#00372c] px-1.5 py-0.5">
-                  <Text className="text-[9.5px] font-bold text-white">
-                    {techName.split(" ")[0] || "Tech"}
-                  </Text>
-                </View>
-              </View>
-            </Marker>
-          ) : null}
-        </MapView>
+          customerMarker={{
+            latitude: custLat,
+            longitude: custLng,
+            label: "Service",
+          }}
+          workerMarker={
+            showTechnicianPin
+              ? {
+                  latitude: effectiveWorkerLat,
+                  longitude: effectiveWorkerLng,
+                  label: techName.split(" ")[0] || "Tech",
+                }
+              : null
+          }
+          polyline={showTechnicianPin ? activePolyline : []}
+          bottomPaddingPx={Math.round(windowHeight * 0.56)}
+        />
 
         {/* Map Dimming Scrim during Sheet Expansion */}
         <Animated.View

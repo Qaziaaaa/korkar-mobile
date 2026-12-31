@@ -13,7 +13,7 @@
     "android": {
       "package": "com.korkar.app",
       "adaptiveIcon": {
-        "backgroundColor": "#002018",
+        "backgroundColor": "#0B473B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -45,6 +45,14 @@
       "expo-font",
       "expo-audio",
       "expo-asset",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B473B",
+          "image": "./assets/korkar-logo.png",
+          "imageWidth": 200
+        }
+      ],
       [
         "expo-build-properties",
         {

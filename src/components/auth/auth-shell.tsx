@@ -1,6 +1,6 @@
 import React from "react";
 import { useRouter } from "expo-router";
-import { ArrowLeft, HelpCircle, Lock, ShieldCheck, Wrench } from "lucide-react-native";
+import { HelpCircle, Home, Lock, ShieldCheck } from "lucide-react-native";
 import {
   Image,
   KeyboardAvoidingView,
@@ -39,10 +39,11 @@ export function AuthShell({
           }`}
         >
           <Pressable
-            onPress={() => (router.canGoBack() ? router.back() : router.replace("/(auth)/login"))}
+            onPress={() => router.replace("/(auth)/login")}
+            accessibilityLabel="Back to portal selection"
             className="h-9 w-9 items-center justify-center rounded-full bg-slate-100"
           >
-            <ArrowLeft size={17} color="#404945" />
+            <Home size={17} color="#00372c" />
           </Pressable>
 
           <View className="flex-row items-center gap-2">

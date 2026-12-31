@@ -28,10 +28,12 @@ import {
   Animated,
   Easing,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StatusBar,
   Text,
+  ToastAndroid,
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -122,9 +124,29 @@ export function ImmediateJobSearchingScreen({
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState(() => Date.now());
+  const [searchStartMs, setSearchStartMs] = useState(() => Date.now());
   const pulseAnim = useRef(new Animated.Value(0)).current;
+  const pulseAnim2 = useRef(new Animated.Value(0)).current;
+  const pulseAnim3 = useRef(new Animated.Value(0)).current;
+  const iconBreath = useRef(new Animated.Value(0)).current;
   const offerDeadlinesRef = useRef<Map<string, number>>(new Map());
   const offerCreatedAtRef = useRef<Map<string, string>>(new Map());
+  const lastBackPressRef = useRef(0);
+
+  const handleRequestClose = () => {
+    const now = Date.now();
+    if (now - lastBackPressRef.current < 2000) {
+      onClose();
+      return;
+    }
+    lastBackPressRef.current = now;
+    if (Platform.OS === "android") {
+      ToastAndroid.show(
+        "Press back again to leave search, or tap Cancel to stop",
+        ToastAndroid.SHORT
+      );
+    }
+  };
 
   useEffect(() => {
     if (!visible) {
@@ -134,29 +156,69 @@ export function ImmediateJobSearchingScreen({
       setError(null);
       offerDeadlinesRef.current.clear();
       offerCreatedAtRef.current.clear();
+    } else {
+      const now = Date.now();
+      setSearchStartMs(now);
+      setNowMs(now);
     }
   }, [visible, jobId]);
 
   useEffect(() => {
     if (!visible) return;
-    const loop = Animated.loop(
+    const makeWave = (val: Animated.Value, delayMs: number) =>
+      Animated.loop(
+        Animated.sequence([
+          Animated.delay(delayMs),
+          Animated.timing(val, {
+            toValue: 1,
+            duration: 1950,
+            easing: Easing.out(Easing.cubic),
+            useNativeDriver: true,
+          }),
+          Animated.timing(val, {
+            toValue: 0,
+            duration: 0,
+            useNativeDriver: true,
+          }),
+        ])
+      );
+
+    pulseAnim.setValue(0);
+    pulseAnim2.setValue(0);
+    pulseAnim3.setValue(0);
+    iconBreath.setValue(0);
+
+    const w1 = makeWave(pulseAnim, 0);
+    const w2 = makeWave(pulseAnim2, 650);
+    const w3 = makeWave(pulseAnim3, 1300);
+    const breath = Animated.loop(
       Animated.sequence([
-        Animated.timing(pulseAnim, {
+        Animated.timing(iconBreath, {
           toValue: 1,
-          duration: 1400,
-          easing: Easing.out(Easing.ease),
+          duration: 950,
+          easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }),
-        Animated.timing(pulseAnim, {
+        Animated.timing(iconBreath, {
           toValue: 0,
-          duration: 0,
+          duration: 950,
+          easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }),
       ])
     );
-    loop.start();
-    return () => loop.stop();
-  }, [visible, pulseAnim]);
+
+    w1.start();
+    w2.start();
+    w3.start();
+    breath.start();
+    return () => {
+      w1.stop();
+      w2.stop();
+      w3.stop();
+      breath.stop();
+    };
+  }, [visible, pulseAnim, pulseAnim2, pulseAnim3, iconBreath]);
 
   useEffect(() => {
     if (!visible) return;
@@ -174,6 +236,15 @@ export function ImmediateJobSearchingScreen({
       try {
         const job = await fetchCustomerJobDetail(jobId);
         if (!active) return;
+
+        if (
+          job.status === "CANCELLED" ||
+          job.status === "COMPLETED" ||
+          job.status === "EXPIRED"
+        ) {
+          onClose();
+          return;
+        }
 
         if (
           job.status === "WORKER_ASSIGNED" ||
@@ -342,21 +413,29 @@ export function ImmediateJobSearchingScreen({
     if (declinedStamp !== undefined && declinedStamp === stamp) return false;
     return getRemainingSeconds(o.id, nowMs) > 0;
   });
-  const ringScale = pulseAnim.interpolate({
+  const ringWaves = [pulseAnim, pulseAnim2, pulseAnim3].map((anim) => ({
+    scale: anim.interpolate({
+      inputRange: [0, 1],
+      outputRange: [1, 2.25],
+    }),
+    opacity: anim.interpolate({
+      inputRange: [0, 0.2, 1],
+      outputRange: [0.65, 0.45, 0],
+    }),
+  }));
+  const iconScale = iconBreath.interpolate({
     inputRange: [0, 1],
-    outputRange: [1, 1.85],
+    outputRange: [1, 1.07],
   });
-  const ringOpacity = pulseAnim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0.45, 0],
-  });
+  const elapsedSec = Math.max(0, Math.floor((nowMs - searchStartMs) / 1000));
+  const elapsedLabel = `${Math.floor(elapsedSec / 60)}:${String(elapsedSec % 60).padStart(2, "0")}`;
 
   return (
     <Modal
       visible={visible}
       animationType="slide"
       statusBarTranslucent
-      onRequestClose={onClose}
+      onRequestClose={handleRequestClose}
     >
       <StatusBar barStyle="dark-content" />
       <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
@@ -401,23 +480,32 @@ export function ImmediateJobSearchingScreen({
 
           {/* Radar Searching Hero */}
           <View style={Shadows.subtleCard} className="bg-white rounded-3xl border border-slate-200 p-6 items-center gap-3">
-            <View className="h-24 w-24 items-center justify-center">
+            <View className="h-36 w-36 items-center justify-center">
+              {ringWaves.map((wave, idx) => (
+                <Animated.View
+                  key={idx}
+                  style={{
+                    transform: [{ scale: wave.scale }],
+                    opacity: wave.opacity,
+                    borderWidth: 1.5,
+                    borderColor: "#0f766e",
+                    backgroundColor: "rgba(187, 237, 220, 0.35)",
+                  }}
+                  className="absolute h-16 w-16 rounded-full"
+                />
+              ))}
               <Animated.View
-                style={{
-                  transform: [{ scale: ringScale }],
-                  opacity: ringOpacity,
-                }}
-                className="absolute h-16 w-16 rounded-full bg-[#bbeddc]"
-              />
-              <View
-                style={Shadows.radarGlow}
+                style={[
+                  Shadows.radarGlow,
+                  { transform: [{ scale: iconScale }] },
+                ]}
                 className="h-16 w-16 rounded-full bg-[#00372c] items-center justify-center"
               >
                 {(() => {
                   const ServiceIcon = getServiceIcon(categoryName);
                   return <ServiceIcon size={28} color="#FFFFFF" />;
                 })()}
-              </View>
+              </Animated.View>
             </View>
 
             <View className="flex-row items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200">
@@ -430,6 +518,13 @@ export function ImmediateJobSearchingScreen({
             <Text className="text-xl font-extrabold text-[#002018] text-center">
               Finding {categoryName || "a Technician"} Now
             </Text>
+
+            <View className="flex-row items-center gap-1.5 px-3 py-1 rounded-full bg-[#f4f4f2] border border-slate-200">
+              <Clock size={12} color="#00372c" />
+              <Text className="text-[11px] font-semibold text-[#404945]">
+                {area ? `${area} • ` : ""}Scanning {elapsedLabel}
+              </Text>
+            </View>
           </View>
 
           {error ? (

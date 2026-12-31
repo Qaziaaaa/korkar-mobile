@@ -231,24 +231,6 @@ export default function WorkerSignUpScreen() {
               >
                 Create your Pro account
               </Text>
-              <View
-                style={{
-                  marginTop: 4,
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 4,
-                }}
-              >
-                <Text style={{ fontSize: 13.5, fontWeight: "500", color: "#404945" }}>
-                  Already have a worker account?
-                </Text>
-                <Pressable onPress={() => router.replace("/(auth)/worker/sign-in")}>
-                  <Text style={{ fontSize: 13.5, fontWeight: "700", color: "#00372c" }}>
-                    Sign In
-                  </Text>
-                </Pressable>
-              </View>
 
               {/* Segmented Pill Toggle */}
               <View

@@ -175,8 +175,11 @@ export async function apiClient<T>(
     } catch {
       payload = null;
     }
+    const rawMessage = (payload as { message?: string | string[] } | null)?.message;
     const message =
-      (payload as { message?: string } | null)?.message ?? res.statusText;
+      (Array.isArray(rawMessage) ? rawMessage.join(", ") : rawMessage)?.trim() ||
+      res.statusText?.trim() ||
+      `Server error (HTTP ${res.status}). Check your connection or backend URL.`;
     throw new ApiError(message, res.status, payload);
   }
 

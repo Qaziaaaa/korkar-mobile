@@ -23,7 +23,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import MapView, { Marker, Polyline } from "react-native-maps";
+import { LeafletMap, type LeafletMapHandle } from "@/components/ui/leaflet-map";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { Avatar } from "@/components/ui/avatar";
@@ -65,7 +65,7 @@ export function WorkerVisitTrackingView({
   onCancelled: () => void;
 }) {
   const router = useRouter();
-  const mapRef = useRef<MapView>(null);
+  const mapRef = useRef<LeafletMapHandle>(null);
 
   const customerLat =
     typeof job.latitude === "number" && job.latitude !== 0 ? job.latitude : 34.0048;
@@ -142,10 +142,7 @@ export function WorkerVisitTrackingView({
           osrmRouteCache.set(routeCacheKey, pts);
           lastFetchedOriginRef.current = { latitude: workerLat, longitude: workerLng };
           setRouteCoords(pts);
-          mapRef.current?.fitToCoordinates(pts, {
-            edgePadding: { top: 90, right: 60, bottom: 90, left: 60 },
-            animated: true,
-          });
+          mapRef.current?.fitBounds(pts, 90);
         }
       } catch {
         if (!cancelled && attempt < 2) {
@@ -185,24 +182,15 @@ export function WorkerVisitTrackingView({
         ];
 
   const recenter = () => {
-    mapRef.current?.fitToCoordinates(activePolyline, {
-      edgePadding: { top: 80, right: 60, bottom: 80, left: 60 },
-      animated: true,
-    });
+    mapRef.current?.fitBounds(activePolyline, 80);
   };
 
   const handleZoom = (factor: number) => {
-    const next = Math.max(0.004, Math.min(0.25, zoomDelta * factor));
-    setZoomDelta(next);
-    mapRef.current?.animateToRegion(
-      {
-        latitude: (workerLat + customerLat) / 2,
-        longitude: (workerLng + customerLng) / 2,
-        latitudeDelta: next,
-        longitudeDelta: next,
-      },
-      250
-    );
+    if (factor < 1) {
+      mapRef.current?.zoomIn();
+    } else {
+      mapRef.current?.zoomOut();
+    }
   };
 
   const handleArrivedPress = async () => {
@@ -244,118 +232,27 @@ export function WorkerVisitTrackingView({
     <View style={{ flex: 1, backgroundColor: "#f4f4f2" }}>
       {/* Upper Map Area */}
       <View style={{ flex: 1, position: "relative" }}>
-        <MapView
+        <LeafletMap
           ref={mapRef}
+          mode="tracking"
           style={{ flex: 1 }}
-          mapType="standard"
-          onMapReady={recenter}
-          initialRegion={{
+          center={{
             latitude: (workerLat + customerLat) / 2,
             longitude: (workerLng + customerLng) / 2,
-            latitudeDelta: zoomDelta,
-            longitudeDelta: zoomDelta,
           }}
-        >
-          <Polyline
-            key={`outline-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
-            coordinates={activePolyline}
-            strokeColor="#FFFFFF"
-            strokeWidth={8}
-          />
-          <Polyline
-            key={`line-${routeCoords.length > 1 ? routeCoords.length : "straight"}`}
-            coordinates={activePolyline}
-            strokeColor="#00372c"
-            strokeWidth={4.5}
-          />
-
-          {/* Customer Destination Pin (Teardrop Navy #002018) */}
-          <Marker coordinate={{ latitude: customerLat, longitude: customerLng }}>
-            <View style={{ alignItems: "center" }}>
-              <View
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderTopLeftRadius: 18,
-                  borderTopRightRadius: 18,
-                  borderBottomRightRadius: 18,
-                  borderBottomLeftRadius: 0,
-                  transform: [{ rotate: "-45deg" }],
-                  backgroundColor: "#002018",
-                  borderWidth: 2.5,
-                  borderColor: "#FFFFFF",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <View style={{ transform: [{ rotate: "45deg" }] }}>
-                  <Home size={16} color="#FFFFFF" />
-                </View>
-              </View>
-              <View
-                style={{
-                  marginTop: 4,
-                  backgroundColor: "#002018",
-                  paddingHorizontal: 7,
-                  paddingVertical: 2,
-                  borderRadius: 5,
-                  borderWidth: 1,
-                  borderColor: "rgba(255,255,255,0.25)",
-                }}
-              >
-                <Text style={{ fontSize: 9.5, fontWeight: "800", color: "#FFFFFF" }}>
-                  {customerFirst}
-                </Text>
-              </View>
-            </View>
-          </Marker>
-
-          {/* Worker YOU Pin (Navy #002018 circle + Teal #00372c YOU badge) */}
-          <Marker coordinate={{ latitude: workerLat, longitude: workerLng }}>
-            <View style={{ alignItems: "center", justifyContent: "center" }}>
-              <View
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 999,
-                  backgroundColor: "rgba(15, 139, 141, 0.25)",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <View
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 999,
-                    backgroundColor: "#002018",
-                    borderWidth: 2.5,
-                    borderColor: "#FFFFFF",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <User size={18} color="#FFFFFF" />
-                </View>
-              </View>
-              <View
-                style={{
-                  marginTop: -6,
-                  backgroundColor: "#00372c",
-                  paddingHorizontal: 5,
-                  paddingVertical: 1,
-                  borderRadius: 4,
-                  borderWidth: 1,
-                  borderColor: "rgba(255,255,255,0.4)",
-                }}
-              >
-                <Text style={{ fontSize: 8.5, fontWeight: "900", color: "#FFFFFF" }}>
-                  YOU
-                </Text>
-              </View>
-            </View>
-          </Marker>
-        </MapView>
+          customerMarker={{
+            latitude: customerLat,
+            longitude: customerLng,
+            label: customerFirst,
+          }}
+          workerMarker={{
+            latitude: workerLat,
+            longitude: workerLng,
+            label: "YOU",
+          }}
+          polyline={activePolyline}
+          bottomPaddingPx={80}
+        />
 
         {/* Top Floating Controls: Cancel visit (left) & Support Headphones (right) */}
         <SafeAreaView

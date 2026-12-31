@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import {
   ArrowRight,
   BadgeCheck,
@@ -37,12 +37,15 @@ import {
   X,
 } from "lucide-react-native";
 import {
+  BackHandler,
   Linking,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
   Text,
   TextInput,
+  ToastAndroid,
   useWindowDimensions,
   View,
 } from "react-native";
@@ -127,6 +130,24 @@ export default function CustomerDashboardScreen() {
   });
 
   const isCustomerSignedIn = Boolean(getAccessToken("CUSTOMER"));
+  const lastBackPressRef = useRef(0);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== "android") return;
+      const onBackPress = () => {
+        const now = Date.now();
+        if (now - lastBackPressRef.current < 2000) {
+          return false;
+        }
+        lastBackPressRef.current = now;
+        ToastAndroid.show("Press back again to exit", ToastAndroid.SHORT);
+        return true;
+      };
+      const sub = BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => sub.remove();
+    }, [])
+  );
 
   const { data: visits = [] } = useQuery({
     queryKey: ["customer", "visits"],

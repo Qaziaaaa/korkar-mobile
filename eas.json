@@ -1,4 +1,4 @@
-﻿{
+{
   "cli": {
     "version": ">= 12.0.0",
     "appVersionSource": "remote"
@@ -11,7 +11,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://download-clinic-continue-behalf.trycloudflare.com/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://korkar-mobile.onrender.com/api/v1"
       },
       "channel": "development"
     },
@@ -21,7 +21,7 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://download-clinic-continue-behalf.trycloudflare.com/api/v1"
+        "EXPO_PUBLIC_API_URL": "https://korkar-mobile.onrender.com/api/v1"
       },
       "channel": "preview"
     },
