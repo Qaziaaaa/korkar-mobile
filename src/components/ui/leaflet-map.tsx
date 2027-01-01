@@ -6,7 +6,9 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { StyleProp, ViewStyle } from "react-native";
+import { Maximize2, Minus, Plus, X } from "lucide-react-native";
+import { Modal, Pressable, StyleProp, Text, View, ViewStyle } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView, type WebViewMessageEvent, type WebViewProps } from "react-native-webview";
 
 const RNWebView = WebView as unknown as React.ComponentType<
@@ -56,8 +58,7 @@ function buildInitialHtml(
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body, #map { width: 100%; height: 100%; background: #eeeeec; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-    .leaflet-control-attribution { font-size: 9px !important; background: rgba(255,255,255,0.75) !important; }
+    html, body, #map { width: 100%; height: 100%; background: #f2f1ed; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
     .korkar-pin-wrap { display: flex; flex-direction: column; align-items: center; }
     .korkar-dot {
       width: 34px; height: 34px; border-radius: 999px;
@@ -75,10 +76,10 @@ function buildInitialHtml(
       filter: drop-shadow(0 3px 4px rgba(0, 32, 24, 0.35));
     }
     .korkar-hint {
-      position: fixed; left: 8px; bottom: 8px; z-index: 1000;
+      position: fixed; left: 10px; bottom: 10px; z-index: 1000;
       background: rgba(255, 255, 255, 0.94); color: #002018;
-      padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
-      border: 1px solid rgba(0, 55, 44, 0.15);
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      border: 1px solid rgba(0, 55, 44, 0.14);
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
       pointer-events: none;
     }
@@ -91,11 +92,12 @@ function buildInitialHtml(
     var map = L.map('map', {
       center: [${center.latitude}, ${center.longitude}],
       zoom: ${zoom},
-      zoomControl: ${mode === "picker" ? "true" : "false"}
+      zoomControl: false,
+      attributionControl: false
     });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap'
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxZoom: 20
     }).addTo(map);
 
     var mode = ${JSON.stringify(mode)};
@@ -248,6 +250,7 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
   ) {
     const webRef = useRef<WebView>(null);
     const [ready, setReady] = useState(false);
+    const [expanded, setExpanded] = useState(false);
 
     // Freeze initial HTML so WebView never reloads on state updates
     const html = useMemo(
@@ -351,18 +354,225 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
       }
     };
 
+    if (mode !== "picker") {
+      return (
+        <RNWebView
+          ref={webRef}
+          source={{ html }}
+          style={[{ flex: 1, backgroundColor: "#f2f1ed" }, style]}
+          onMessage={handleMessage}
+          javaScriptEnabled
+          domStorageEnabled
+          originWhitelist={["*"]}
+          scrollEnabled={false}
+          nestedScrollEnabled
+        />
+      );
+    }
+
     return (
-      <RNWebView
-        ref={webRef}
-        source={{ html }}
-        style={[{ flex: 1, backgroundColor: "#eeeeec" }, style]}
-        onMessage={handleMessage}
-        javaScriptEnabled
-        domStorageEnabled
-        originWhitelist={["*"]}
-        scrollEnabled={false}
-        nestedScrollEnabled
-      />
+      <View style={[{ flex: 1, position: "relative", backgroundColor: "#f2f1ed" }, style]}>
+        <RNWebView
+          ref={webRef}
+          source={{ html }}
+          style={{ flex: 1, backgroundColor: "#f2f1ed" }}
+          onMessage={handleMessage}
+          javaScriptEnabled
+          domStorageEnabled
+          originWhitelist={["*"]}
+          scrollEnabled={false}
+          nestedScrollEnabled
+        />
+
+        {/* Sleek Top-Right Expand Button */}
+        <Pressable
+          onPress={() => setExpanded(true)}
+          accessibilityLabel="Expand map"
+          style={{
+            position: "absolute",
+            top: 10,
+            right: 10,
+            width: 34,
+            height: 34,
+            borderRadius: 999,
+            backgroundColor: "rgba(255,255,255,0.95)",
+            borderWidth: 1,
+            borderColor: "rgba(0,55,44,0.14)",
+            alignItems: "center",
+            justifyContent: "center",
+            shadowColor: "#002018",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.14,
+            shadowRadius: 4,
+            elevation: 3,
+          }}
+        >
+          <Maximize2 size={15} color="#00372c" />
+        </Pressable>
+
+        {/* Sleek Bottom-Right Zoom Controls */}
+        <View
+          style={{
+            position: "absolute",
+            bottom: 10,
+            right: 10,
+            borderRadius: 12,
+            backgroundColor: "rgba(255,255,255,0.95)",
+            borderWidth: 1,
+            borderColor: "rgba(0,55,44,0.14)",
+            overflow: "hidden",
+            shadowColor: "#002018",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.14,
+            shadowRadius: 4,
+            elevation: 3,
+          }}
+        >
+          <Pressable
+            onPress={() => webRef.current?.injectJavaScript(`map && map.zoomIn(); true;`)}
+            style={{
+              width: 34,
+              height: 32,
+              alignItems: "center",
+              justifyContent: "center",
+              borderBottomWidth: 1,
+              borderBottomColor: "#e2e8f0",
+            }}
+          >
+            <Plus size={15} color="#00372c" />
+          </Pressable>
+          <Pressable
+            onPress={() => webRef.current?.injectJavaScript(`map && map.zoomOut(); true;`)}
+            style={{
+              width: 34,
+              height: 32,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Minus size={15} color="#00372c" />
+          </Pressable>
+        </View>
+
+        {/* Fullscreen Map Picker Modal */}
+        <Modal
+          visible={expanded}
+          animationType="slide"
+          onRequestClose={() => setExpanded(false)}
+        >
+          <SafeAreaView style={{ flex: 1, backgroundColor: "#ffffff" }} edges={["top", "bottom"]}>
+            <View
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                justifyContent: "space-between",
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                borderBottomWidth: 1,
+                borderBottomColor: "#e2e8f0",
+              }}
+            >
+              <Text style={{ fontSize: 16, fontWeight: "800", color: "#002018" }}>
+                Pin Service Location
+              </Text>
+              <Pressable
+                onPress={() => setExpanded(false)}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 999,
+                  backgroundColor: "#f1f5f9",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <X size={18} color="#404945" />
+              </Pressable>
+            </View>
+
+            <View style={{ flex: 1 }}>
+              <FullscreenPickerWebView
+                center={selectedCoordinate ?? center}
+                zoom={16}
+                selectedCoordinate={selectedCoordinate ?? center}
+                onSelectCoordinate={onSelectCoordinate}
+              />
+            </View>
+
+            <View
+              style={{
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                borderTopWidth: 1,
+                borderTopColor: "#e2e8f0",
+                backgroundColor: "#ffffff",
+              }}
+            >
+              <Pressable
+                onPress={() => setExpanded(false)}
+                style={{
+                  height: 48,
+                  borderRadius: 999,
+                  backgroundColor: "#00372c",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Text style={{ fontSize: 14.5, fontWeight: "700", color: "#ffffff" }}>
+                  Confirm Pin Location
+                </Text>
+              </Pressable>
+            </View>
+          </SafeAreaView>
+        </Modal>
+      </View>
     );
   }
 );
+
+function FullscreenPickerWebView({
+  center,
+  zoom,
+  selectedCoordinate,
+  onSelectCoordinate,
+}: {
+  center: MapCoord;
+  zoom: number;
+  selectedCoordinate: MapCoord;
+  onSelectCoordinate?: (coord: MapCoord) => void;
+}) {
+  const fullRef = useRef<WebView>(null);
+  const [ready, setReady] = useState(false);
+  const html = useMemo(() => buildInitialHtml("picker", center, zoom), []);
+
+  useEffect(() => {
+    if (!ready) return;
+    fullRef.current?.injectJavaScript(
+      `window.__setPickerCoord && window.__setPickerCoord(${selectedCoordinate.latitude}, ${selectedCoordinate.longitude}); true;`
+    );
+  }, [ready, selectedCoordinate.latitude, selectedCoordinate.longitude]);
+
+  return (
+    <RNWebView
+      ref={fullRef}
+      source={{ html }}
+      style={{ flex: 1, backgroundColor: "#f2f1ed" }}
+      onMessage={(event: WebViewMessageEvent) => {
+        try {
+          const msg = JSON.parse(event.nativeEvent.data);
+          if (msg?.type === "ready") setReady(true);
+          else if (
+            msg?.type === "select" &&
+            typeof msg.latitude === "number" &&
+            typeof msg.longitude === "number"
+          ) {
+            onSelectCoordinate?.({ latitude: msg.latitude, longitude: msg.longitude });
+          }
+        } catch {}
+      }}
+      javaScriptEnabled
+      domStorageEnabled
+      originWhitelist={["*"]}
+    />
+  );
+}
