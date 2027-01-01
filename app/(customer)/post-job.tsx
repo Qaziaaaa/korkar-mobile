@@ -97,10 +97,10 @@ interface SavedAddressItem {
 }
 
 const STEPS: { step: WizardStep; label: string }[] = [
-  { step: 1, label: "1. Service" },
-  { step: 2, label: "2. Details" },
-  { step: 3, label: "3. Schedule" },
-  { step: 4, label: "4. Review" },
+  { step: 1, label: "Service" },
+  { step: 2, label: "Details" },
+  { step: 3, label: "Schedule" },
+  { step: 4, label: "Review" },
 ];
 
 const POPULAR_SEARCH_TAGS = [
@@ -1366,7 +1366,7 @@ export default function PostJobWizardScreen() {
                     {/* Map Pin Picker */}
                     <View
                       style={{
-                        height: 185,
+                        height: 165,
                         width: "100%",
                         borderRadius: 16,
                         overflow: "hidden",
@@ -1377,7 +1377,7 @@ export default function PostJobWizardScreen() {
                     >
                       <LeafletMap
                         mode="picker"
-                        style={{ flex: 1, height: 185 }}
+                        style={{ flex: 1, height: 165 }}
                         center={coords}
                         selectedCoordinate={coords}
                         onSelectCoordinate={setCoords}

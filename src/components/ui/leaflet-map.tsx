@@ -70,15 +70,28 @@ function buildInitialHtml(
       color: #FFFFFF; font-size: 10px; font-weight: 800; white-space: nowrap;
       box-shadow: 0 1px 3px rgba(0,0,0,0.25);
     }
+    .korkar-teardrop-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      filter: drop-shadow(0 3px 4px rgba(0, 32, 24, 0.35));
+    }
+    .korkar-hint {
+      position: fixed; left: 8px; bottom: 8px; z-index: 1000;
+      background: rgba(255, 255, 255, 0.94); color: #002018;
+      padding: 4px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      border: 1px solid rgba(0, 55, 44, 0.15);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <div id="map"></div>
+  ${mode === "picker" ? '<div class="korkar-hint">Tap or drag pin</div>' : ""}
   <script>
     var map = L.map('map', {
       center: [${center.latitude}, ${center.longitude}],
       zoom: ${zoom},
-      zoomControl: false
+      zoomControl: ${mode === "picker" ? "true" : "false"}
     });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -105,10 +118,26 @@ function buildInitialHtml(
       });
     }
 
+    function makeTeardropIcon() {
+      var svg =
+        '<div class="korkar-teardrop-wrap">' +
+        '<svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M18 2C9.163 2 2 9.163 2 18C2 28.5 18 42 18 42C18 42 34 28.5 34 18C34 9.163 26.837 2 18 2Z" fill="#00372c" stroke="#FFFFFF" stroke-width="2.5"/>' +
+        '<circle cx="18" cy="17.5" r="5.5" fill="#fcaa33"/>' +
+        '</svg>' +
+        '</div>';
+      return L.divIcon({
+        className: '',
+        html: svg,
+        iconSize: [36, 44],
+        iconAnchor: [18, 43]
+      });
+    }
+
     if (mode === 'picker') {
       pickerMarker = L.marker([${center.latitude}, ${center.longitude}], {
         draggable: true,
-        icon: makeIcon('#00372c', '&#9679;', '', '#00372c')
+        icon: makeTeardropIcon()
       }).addTo(map);
 
       function emitCoord(latlng) {
