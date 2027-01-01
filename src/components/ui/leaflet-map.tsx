@@ -45,6 +45,8 @@ interface LeafletMapProps {
   bottomPaddingPx?: number;
 }
 
+const MAPBOX_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN || "";
+
 function buildInitialHtml(
   mode: "picker" | "tracking",
   center: MapCoord,
@@ -95,10 +97,17 @@ function buildInitialHtml(
       zoomControl: false,
       attributionControl: false
     });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
+    ${
+      MAPBOX_TOKEN
+        ? `L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=${MAPBOX_TOKEN}', {
+      tileSize: 512,
+      zoomOffset: -1,
       maxZoom: 20
-    }).addTo(map);
+    }).addTo(map);`
+        : `L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19
+    }).addTo(map);`
+    }
 
     var mode = ${JSON.stringify(mode)};
     var pickerMarker = null;
