@@ -6,8 +6,17 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Crosshair, Maximize2, Minus, Plus, X } from "lucide-react-native";
-import { Modal, Pressable, StyleProp, Text, View, ViewStyle } from "react-native";
+import * as Location from "expo-location";
+import { LocateFixed, Maximize2, X } from "lucide-react-native";
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  StyleProp,
+  Text,
+  View,
+  ViewStyle,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView, type WebViewMessageEvent, type WebViewProps } from "react-native-webview";
 
@@ -419,50 +428,6 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
           <Maximize2 size={15} color="#00372c" />
         </Pressable>
 
-        {/* Sleek Bottom-Right Zoom Controls */}
-        <View
-          style={{
-            position: "absolute",
-            bottom: 10,
-            right: 10,
-            borderRadius: 12,
-            backgroundColor: "rgba(255,255,255,0.95)",
-            borderWidth: 1,
-            borderColor: "rgba(0,55,44,0.14)",
-            overflow: "hidden",
-            shadowColor: "#002018",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.14,
-            shadowRadius: 4,
-            elevation: 3,
-          }}
-        >
-          <Pressable
-            onPress={() => webRef.current?.injectJavaScript(`map && map.zoomIn(); true;`)}
-            style={{
-              width: 34,
-              height: 32,
-              alignItems: "center",
-              justifyContent: "center",
-              borderBottomWidth: 1,
-              borderBottomColor: "#e2e8f0",
-            }}
-          >
-            <Plus size={15} color="#00372c" />
-          </Pressable>
-          <Pressable
-            onPress={() => webRef.current?.injectJavaScript(`map && map.zoomOut(); true;`)}
-            style={{
-              width: 34,
-              height: 32,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Minus size={15} color="#00372c" />
-          </Pressable>
-        </View>
-
         {/* Bottom-Sheet Expanded Map Modal (80% height, leaves top 20% dimmed) */}
         <Modal
           visible={expanded}
@@ -588,6 +553,7 @@ function FullscreenPickerWebView({
 }) {
   const fullRef = useRef<WebView>(null);
   const [ready, setReady] = useState(false);
+  const [locating, setLocating] = useState(false);
   const html = useMemo(() => buildInitialHtml("picker", center, zoom), []);
 
   useEffect(() => {
@@ -596,6 +562,28 @@ function FullscreenPickerWebView({
       `window.__setPickerCoord && window.__setPickerCoord(${selectedCoordinate.latitude}, ${selectedCoordinate.longitude}); true;`
     );
   }, [ready, selectedCoordinate.latitude, selectedCoordinate.longitude]);
+
+  const handleUseCurrentLocation = async () => {
+    if (locating) return;
+    setLocating(true);
+    try {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") return;
+      const loc = await Location.getCurrentPositionAsync({});
+      const next = {
+        latitude: loc.coords.latitude,
+        longitude: loc.coords.longitude,
+      };
+      onSelectCoordinate?.(next);
+      fullRef.current?.injectJavaScript(
+        `window.__setPickerCoord && window.__setPickerCoord(${next.latitude}, ${next.longitude}); map && map.setView([${next.latitude}, ${next.longitude}], 16, { animate: true }); true;`
+      );
+    } catch {
+      // Ignore transient GPS errors
+    } finally {
+      setLocating(false);
+    }
+  };
 
   return (
     <View style={{ flex: 1, position: "relative", backgroundColor: "#f2f1ed" }}>
@@ -621,82 +609,36 @@ function FullscreenPickerWebView({
         originWhitelist={["*"]}
       />
 
-      {/* Recenter + Zoom Controls in Expanded Map */}
-      <View
+      {/* Icon-only Use Current Location Button */}
+      <Pressable
+        onPress={() => void handleUseCurrentLocation()}
+        disabled={locating}
+        accessibilityLabel="Use current location"
         style={{
           position: "absolute",
           right: 14,
           bottom: 16,
-          gap: 10,
+          width: 44,
+          height: 44,
+          borderRadius: 999,
+          backgroundColor: "rgba(255,255,255,0.96)",
+          borderWidth: 1,
+          borderColor: "rgba(0,55,44,0.16)",
           alignItems: "center",
+          justifyContent: "center",
+          shadowColor: "#002018",
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.16,
+          shadowRadius: 5,
+          elevation: 4,
         }}
       >
-        <Pressable
-          onPress={() => {
-            fullRef.current?.injectJavaScript(
-              `map && map.setView([${selectedCoordinate.latitude}, ${selectedCoordinate.longitude}], 16, { animate: true }); true;`
-            );
-          }}
-          accessibilityLabel="Recenter map to pin"
-          style={{
-            width: 42,
-            height: 42,
-            borderRadius: 999,
-            backgroundColor: "rgba(255,255,255,0.96)",
-            borderWidth: 1,
-            borderColor: "rgba(0,55,44,0.16)",
-            alignItems: "center",
-            justifyContent: "center",
-            shadowColor: "#002018",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.16,
-            shadowRadius: 5,
-            elevation: 4,
-          }}
-        >
-          <Crosshair size={18} color="#00372c" />
-        </Pressable>
-
-        <View
-          style={{
-            borderRadius: 12,
-            backgroundColor: "rgba(255,255,255,0.96)",
-            borderWidth: 1,
-            borderColor: "rgba(0,55,44,0.16)",
-            overflow: "hidden",
-            shadowColor: "#002018",
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.16,
-            shadowRadius: 5,
-            elevation: 4,
-          }}
-        >
-          <Pressable
-            onPress={() => fullRef.current?.injectJavaScript(`map && map.zoomIn(); true;`)}
-            style={{
-              width: 42,
-              height: 38,
-              alignItems: "center",
-              justifyContent: "center",
-              borderBottomWidth: 1,
-              borderBottomColor: "#e2e8f0",
-            }}
-          >
-            <Plus size={16} color="#00372c" />
-          </Pressable>
-          <Pressable
-            onPress={() => fullRef.current?.injectJavaScript(`map && map.zoomOut(); true;`)}
-            style={{
-              width: 42,
-              height: 38,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Minus size={16} color="#00372c" />
-          </Pressable>
-        </View>
-      </View>
+        {locating ? (
+          <ActivityIndicator size="small" color="#00372c" />
+        ) : (
+          <LocateFixed size={20} color="#00372c" />
+        )}
+      </Pressable>
     </View>
   );
 }
