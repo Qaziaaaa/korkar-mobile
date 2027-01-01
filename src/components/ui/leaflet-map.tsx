@@ -10,7 +10,9 @@ import * as Location from "expo-location";
 import { LocateFixed, Maximize2, X } from "lucide-react-native";
 import {
   ActivityIndicator,
+  Animated,
   Modal,
+  PanResponder,
   Pressable,
   StyleProp,
   Text,
@@ -269,6 +271,44 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
     const webRef = useRef<WebView>(null);
     const [ready, setReady] = useState(false);
     const [expanded, setExpanded] = useState(false);
+    const sheetTranslateY = useRef(new Animated.Value(0)).current;
+
+    useEffect(() => {
+      if (expanded) {
+        sheetTranslateY.setValue(0);
+      }
+    }, [expanded, sheetTranslateY]);
+
+    const panResponder = useMemo(
+      () =>
+        PanResponder.create({
+          onStartShouldSetPanResponder: () => true,
+          onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 4,
+          onPanResponderMove: (_, g) => {
+            if (g.dy >= 0) {
+              sheetTranslateY.setValue(g.dy);
+            }
+          },
+          onPanResponderRelease: (_, g) => {
+            if (g.dy > 110 || g.vy > 0.6) {
+              Animated.timing(sheetTranslateY, {
+                toValue: 600,
+                duration: 180,
+                useNativeDriver: true,
+              }).start(() => {
+                setExpanded(false);
+              });
+            } else {
+              Animated.spring(sheetTranslateY, {
+                toValue: 0,
+                useNativeDriver: true,
+                bounciness: 6,
+              }).start();
+            }
+          },
+        }),
+      [sheetTranslateY]
+    );
 
     // Freeze initial HTML so WebView never reloads on state updates
     const html = useMemo(
@@ -448,91 +488,102 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
               onPress={() => setExpanded(false)}
               accessibilityLabel="Close expanded map"
             />
-            <SafeAreaView
-              edges={["bottom"]}
+            <Animated.View
               style={{
                 height: "80%",
                 backgroundColor: "#ffffff",
                 borderTopLeftRadius: 24,
                 borderTopRightRadius: 24,
                 overflow: "hidden",
+                transform: [{ translateY: sheetTranslateY }],
               }}
             >
-              {/* Drag Handle */}
-              <View style={{ alignItems: "center", paddingTop: 10, paddingBottom: 4 }}>
+              <SafeAreaView edges={["bottom"]} style={{ flex: 1 }}>
+                {/* Map fills all the way to the top rounded edge */}
+                <View style={{ flex: 1, position: "relative" }}>
+                  <FullscreenPickerWebView
+                    center={selectedCoordinate ?? center}
+                    zoom={16}
+                    selectedCoordinate={selectedCoordinate ?? center}
+                    onSelectCoordinate={onSelectCoordinate}
+                  />
+
+                  {/* Swipeable Top Handle Overlay */}
+                  <View
+                    {...panResponder.panHandlers}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      right: 56,
+                      height: 44,
+                      alignItems: "center",
+                      paddingTop: 10,
+                    }}
+                  >
+                    <View
+                      style={{
+                        width: 44,
+                        height: 5,
+                        borderRadius: 999,
+                        backgroundColor: "rgba(0, 32, 24, 0.35)",
+                      }}
+                    />
+                  </View>
+
+                  {/* Floating Close Button */}
+                  <Pressable
+                    onPress={() => setExpanded(false)}
+                    accessibilityLabel="Close map"
+                    style={{
+                      position: "absolute",
+                      top: 12,
+                      right: 12,
+                      width: 36,
+                      height: 36,
+                      borderRadius: 999,
+                      backgroundColor: "rgba(255,255,255,0.95)",
+                      borderWidth: 1,
+                      borderColor: "rgba(0,55,44,0.14)",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      shadowColor: "#002018",
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.16,
+                      shadowRadius: 4,
+                      elevation: 4,
+                    }}
+                  >
+                    <X size={18} color="#002018" />
+                  </Pressable>
+                </View>
+
                 <View
                   style={{
-                    width: 40,
-                    height: 4,
-                    borderRadius: 999,
-                    backgroundColor: "#cbd5e1",
-                  }}
-                />
-              </View>
-
-              <View
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  paddingHorizontal: 16,
-                  paddingVertical: 10,
-                  borderBottomWidth: 1,
-                  borderBottomColor: "#e2e8f0",
-                }}
-              >
-                <Text style={{ fontSize: 16, fontWeight: "800", color: "#002018" }}>
-                  Pin Service Location
-                </Text>
-                <Pressable
-                  onPress={() => setExpanded(false)}
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 999,
-                    backgroundColor: "#f1f5f9",
-                    alignItems: "center",
-                    justifyContent: "center",
+                    paddingHorizontal: 16,
+                    paddingVertical: 12,
+                    borderTopWidth: 1,
+                    borderTopColor: "#e2e8f0",
+                    backgroundColor: "#ffffff",
                   }}
                 >
-                  <X size={18} color="#404945" />
-                </Pressable>
-              </View>
-
-              <View style={{ flex: 1, position: "relative" }}>
-                <FullscreenPickerWebView
-                  center={selectedCoordinate ?? center}
-                  zoom={16}
-                  selectedCoordinate={selectedCoordinate ?? center}
-                  onSelectCoordinate={onSelectCoordinate}
-                />
-              </View>
-
-              <View
-                style={{
-                  paddingHorizontal: 16,
-                  paddingVertical: 12,
-                  borderTopWidth: 1,
-                  borderTopColor: "#e2e8f0",
-                  backgroundColor: "#ffffff",
-                }}
-              >
-                <Pressable
-                  onPress={() => setExpanded(false)}
-                  style={{
-                    height: 48,
-                    borderRadius: 999,
-                    backgroundColor: "#00372c",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Text style={{ fontSize: 14.5, fontWeight: "700", color: "#ffffff" }}>
-                    Confirm Pin Location
-                  </Text>
-                </Pressable>
-              </View>
-            </SafeAreaView>
+                  <Pressable
+                    onPress={() => setExpanded(false)}
+                    style={{
+                      height: 48,
+                      borderRadius: 999,
+                      backgroundColor: "#00372c",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Text style={{ fontSize: 14.5, fontWeight: "700", color: "#ffffff" }}>
+                      Confirm Pin Location
+                    </Text>
+                  </Pressable>
+                </View>
+              </SafeAreaView>
+            </Animated.View>
           </View>
         </Modal>
       </View>
