@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Maximize2, Minus, Plus, X } from "lucide-react-native";
+import { Crosshair, Maximize2, Minus, Plus, X } from "lucide-react-native";
 import { Modal, Pressable, StyleProp, Text, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { WebView, type WebViewMessageEvent, type WebViewProps } from "react-native-webview";
@@ -463,76 +463,112 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
           </Pressable>
         </View>
 
-        {/* Fullscreen Map Picker Modal */}
+        {/* Bottom-Sheet Expanded Map Modal (80% height, leaves top 20% dimmed) */}
         <Modal
           visible={expanded}
+          transparent
           animationType="slide"
+          statusBarTranslucent
           onRequestClose={() => setExpanded(false)}
         >
-          <SafeAreaView style={{ flex: 1, backgroundColor: "#ffffff" }} edges={["top", "bottom"]}>
-            <View
+          <View
+            style={{
+              flex: 1,
+              justifyContent: "flex-end",
+              backgroundColor: "rgba(0, 32, 24, 0.45)",
+            }}
+          >
+            <Pressable
+              style={{ flex: 1 }}
+              onPress={() => setExpanded(false)}
+              accessibilityLabel="Close expanded map"
+            />
+            <SafeAreaView
+              edges={["bottom"]}
               style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingHorizontal: 16,
-                paddingVertical: 12,
-                borderBottomWidth: 1,
-                borderBottomColor: "#e2e8f0",
-              }}
-            >
-              <Text style={{ fontSize: 16, fontWeight: "800", color: "#002018" }}>
-                Pin Service Location
-              </Text>
-              <Pressable
-                onPress={() => setExpanded(false)}
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 999,
-                  backgroundColor: "#f1f5f9",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <X size={18} color="#404945" />
-              </Pressable>
-            </View>
-
-            <View style={{ flex: 1 }}>
-              <FullscreenPickerWebView
-                center={selectedCoordinate ?? center}
-                zoom={16}
-                selectedCoordinate={selectedCoordinate ?? center}
-                onSelectCoordinate={onSelectCoordinate}
-              />
-            </View>
-
-            <View
-              style={{
-                paddingHorizontal: 16,
-                paddingVertical: 12,
-                borderTopWidth: 1,
-                borderTopColor: "#e2e8f0",
+                height: "80%",
                 backgroundColor: "#ffffff",
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                overflow: "hidden",
               }}
             >
-              <Pressable
-                onPress={() => setExpanded(false)}
+              {/* Drag Handle */}
+              <View style={{ alignItems: "center", paddingTop: 10, paddingBottom: 4 }}>
+                <View
+                  style={{
+                    width: 40,
+                    height: 4,
+                    borderRadius: 999,
+                    backgroundColor: "#cbd5e1",
+                  }}
+                />
+              </View>
+
+              <View
                 style={{
-                  height: 48,
-                  borderRadius: 999,
-                  backgroundColor: "#00372c",
+                  flexDirection: "row",
                   alignItems: "center",
-                  justifyContent: "center",
+                  justifyContent: "space-between",
+                  paddingHorizontal: 16,
+                  paddingVertical: 10,
+                  borderBottomWidth: 1,
+                  borderBottomColor: "#e2e8f0",
                 }}
               >
-                <Text style={{ fontSize: 14.5, fontWeight: "700", color: "#ffffff" }}>
-                  Confirm Pin Location
+                <Text style={{ fontSize: 16, fontWeight: "800", color: "#002018" }}>
+                  Pin Service Location
                 </Text>
-              </Pressable>
-            </View>
-          </SafeAreaView>
+                <Pressable
+                  onPress={() => setExpanded(false)}
+                  style={{
+                    width: 34,
+                    height: 34,
+                    borderRadius: 999,
+                    backgroundColor: "#f1f5f9",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <X size={18} color="#404945" />
+                </Pressable>
+              </View>
+
+              <View style={{ flex: 1, position: "relative" }}>
+                <FullscreenPickerWebView
+                  center={selectedCoordinate ?? center}
+                  zoom={16}
+                  selectedCoordinate={selectedCoordinate ?? center}
+                  onSelectCoordinate={onSelectCoordinate}
+                />
+              </View>
+
+              <View
+                style={{
+                  paddingHorizontal: 16,
+                  paddingVertical: 12,
+                  borderTopWidth: 1,
+                  borderTopColor: "#e2e8f0",
+                  backgroundColor: "#ffffff",
+                }}
+              >
+                <Pressable
+                  onPress={() => setExpanded(false)}
+                  style={{
+                    height: 48,
+                    borderRadius: 999,
+                    backgroundColor: "#00372c",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <Text style={{ fontSize: 14.5, fontWeight: "700", color: "#ffffff" }}>
+                    Confirm Pin Location
+                  </Text>
+                </Pressable>
+              </View>
+            </SafeAreaView>
+          </View>
         </Modal>
       </View>
     );
@@ -562,26 +598,105 @@ function FullscreenPickerWebView({
   }, [ready, selectedCoordinate.latitude, selectedCoordinate.longitude]);
 
   return (
-    <RNWebView
-      ref={fullRef}
-      source={{ html }}
-      style={{ flex: 1, backgroundColor: "#f2f1ed" }}
-      onMessage={(event: WebViewMessageEvent) => {
-        try {
-          const msg = JSON.parse(event.nativeEvent.data);
-          if (msg?.type === "ready") setReady(true);
-          else if (
-            msg?.type === "select" &&
-            typeof msg.latitude === "number" &&
-            typeof msg.longitude === "number"
-          ) {
-            onSelectCoordinate?.({ latitude: msg.latitude, longitude: msg.longitude });
-          }
-        } catch {}
-      }}
-      javaScriptEnabled
-      domStorageEnabled
-      originWhitelist={["*"]}
-    />
+    <View style={{ flex: 1, position: "relative", backgroundColor: "#f2f1ed" }}>
+      <RNWebView
+        ref={fullRef}
+        source={{ html }}
+        style={{ flex: 1, backgroundColor: "#f2f1ed" }}
+        onMessage={(event: WebViewMessageEvent) => {
+          try {
+            const msg = JSON.parse(event.nativeEvent.data);
+            if (msg?.type === "ready") setReady(true);
+            else if (
+              msg?.type === "select" &&
+              typeof msg.latitude === "number" &&
+              typeof msg.longitude === "number"
+            ) {
+              onSelectCoordinate?.({ latitude: msg.latitude, longitude: msg.longitude });
+            }
+          } catch {}
+        }}
+        javaScriptEnabled
+        domStorageEnabled
+        originWhitelist={["*"]}
+      />
+
+      {/* Recenter + Zoom Controls in Expanded Map */}
+      <View
+        style={{
+          position: "absolute",
+          right: 14,
+          bottom: 16,
+          gap: 10,
+          alignItems: "center",
+        }}
+      >
+        <Pressable
+          onPress={() => {
+            fullRef.current?.injectJavaScript(
+              `map && map.setView([${selectedCoordinate.latitude}, ${selectedCoordinate.longitude}], 16, { animate: true }); true;`
+            );
+          }}
+          accessibilityLabel="Recenter map to pin"
+          style={{
+            width: 42,
+            height: 42,
+            borderRadius: 999,
+            backgroundColor: "rgba(255,255,255,0.96)",
+            borderWidth: 1,
+            borderColor: "rgba(0,55,44,0.16)",
+            alignItems: "center",
+            justifyContent: "center",
+            shadowColor: "#002018",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.16,
+            shadowRadius: 5,
+            elevation: 4,
+          }}
+        >
+          <Crosshair size={18} color="#00372c" />
+        </Pressable>
+
+        <View
+          style={{
+            borderRadius: 12,
+            backgroundColor: "rgba(255,255,255,0.96)",
+            borderWidth: 1,
+            borderColor: "rgba(0,55,44,0.16)",
+            overflow: "hidden",
+            shadowColor: "#002018",
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.16,
+            shadowRadius: 5,
+            elevation: 4,
+          }}
+        >
+          <Pressable
+            onPress={() => fullRef.current?.injectJavaScript(`map && map.zoomIn(); true;`)}
+            style={{
+              width: 42,
+              height: 38,
+              alignItems: "center",
+              justifyContent: "center",
+              borderBottomWidth: 1,
+              borderBottomColor: "#e2e8f0",
+            }}
+          >
+            <Plus size={16} color="#00372c" />
+          </Pressable>
+          <Pressable
+            onPress={() => fullRef.current?.injectJavaScript(`map && map.zoomOut(); true;`)}
+            style={{
+              width: 42,
+              height: 38,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Minus size={16} color="#00372c" />
+          </Pressable>
+        </View>
+      </View>
+    </View>
   );
 }
