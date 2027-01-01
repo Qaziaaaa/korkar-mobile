@@ -15,6 +15,7 @@ import {
   PanResponder,
   Pressable,
   StyleProp,
+  StyleSheet,
   Text,
   View,
   ViewStyle,
@@ -61,7 +62,8 @@ const MAPBOX_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN || "";
 function buildInitialHtml(
   mode: "picker" | "tracking",
   center: MapCoord,
-  zoom: number
+  zoom: number,
+  hintText = "Tap or drag pin"
 ): string {
   return `<!DOCTYPE html>
 <html>
@@ -100,7 +102,7 @@ function buildInitialHtml(
 </head>
 <body>
   <div id="map"></div>
-  ${mode === "picker" ? '<div class="korkar-hint">Tap or drag pin</div>' : ""}
+  ${mode === "picker" && hintText ? `<div class="korkar-hint">${hintText}</div>` : ""}
   <script>
     var map = L.map('map', {
       center: [${center.latitude}, ${center.longitude}],
@@ -316,7 +318,8 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
         buildInitialHtml(
           mode,
           selectedCoordinate ?? center,
-          zoom ?? (mode === "picker" ? 15 : 14)
+          zoom ?? (mode === "picker" ? 15 : 14),
+          mode === "picker" ? "Tap map to adjust pin" : ""
         ),
       // eslint-disable-next-line react-hooks/exhaustive-deps
       [mode]
@@ -442,6 +445,13 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
           nestedScrollEnabled
         />
 
+        {/* Tapping anywhere on inline map preview opens the 80% expanded sheet */}
+        <Pressable
+          onPress={() => setExpanded(true)}
+          accessibilityLabel="Open expanded map"
+          style={StyleSheet.absoluteFill}
+        />
+
         {/* Sleek Top-Right Expand Button */}
         <Pressable
           onPress={() => setExpanded(true)}
@@ -515,7 +525,7 @@ export const LeafletMap = forwardRef<LeafletMapHandle, LeafletMapProps>(
                       position: "absolute",
                       top: 0,
                       left: 0,
-                      right: 56,
+                      right: 0,
                       height: 44,
                       alignItems: "center",
                       paddingTop: 10,
