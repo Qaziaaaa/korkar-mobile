@@ -196,17 +196,6 @@ export default function CustomerSignInScreen() {
           <ArrowRight size={18} color="#FFFFFF" />
         </Button>
 
-        <View className="mt-3 flex-row items-center justify-center gap-1">
-          <Text className="text-sm text-muted-foreground">
-            Don&apos;t have an account?
-          </Text>
-          <Pressable
-            onPress={() => router.replace("/(auth)/customer/sign-up")}
-          >
-            <Text className="text-sm font-semibold text-teal">Create one</Text>
-          </Pressable>
-        </View>
-
         <Pressable
           onPress={() => router.replace("/(auth)/worker/sign-in")}
           className="mt-3 self-center py-1"

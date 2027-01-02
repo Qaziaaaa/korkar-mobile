@@ -74,7 +74,19 @@ export interface ActiveAsapJob {
   area: string;
 }
 
+let cachedActiveAsapJob: ActiveAsapJob | null = null;
+
+export function getCachedActiveAsapJob(): ActiveAsapJob | null {
+  return cachedActiveAsapJob;
+}
+
+export async function hydrateActiveAsapJob(): Promise<ActiveAsapJob | null> {
+  cachedActiveAsapJob = await getActiveAsapJob();
+  return cachedActiveAsapJob;
+}
+
 export async function saveActiveAsapJob(data: ActiveAsapJob): Promise<void> {
+  cachedActiveAsapJob = data;
   const raw = JSON.stringify(data);
   if (Platform.OS === "web") {
     try {
@@ -100,6 +112,7 @@ export async function getActiveAsapJob(): Promise<ActiveAsapJob | null> {
 }
 
 export async function clearActiveAsapJob(): Promise<void> {
+  cachedActiveAsapJob = null;
   if (Platform.OS === "web") {
     try {
       sessionStorage.removeItem(ACTIVE_ASAP_KEY);

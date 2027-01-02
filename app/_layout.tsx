@@ -10,10 +10,14 @@ import {
 } from "@expo-google-fonts/inter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import { ActivityIndicator, Image, Text, TextInput, View } from "react-native";
+
+void SplashScreen.preventAutoHideAsync();
+import { ActivityIndicator, Text, TextInput, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { hydrateAuthStorage } from "@/lib/auth-storage";
+import { hydrateActiveAsapJob } from "@/lib/post-job-draft";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,7 +32,6 @@ const queryClient = new QueryClient({
 
 export default function RootLayout() {
   const [hydrated, setHydrated] = useState(false);
-  const [minSplashDone, setMinSplashDone] = useState(false);
   const [fontsLoaded] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -38,10 +41,19 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    void hydrateAuthStorage().finally(() => setHydrated(true));
-    const timer = setTimeout(() => setMinSplashDone(true), 3000);
-    return () => clearTimeout(timer);
+    void Promise.all([hydrateAuthStorage(), hydrateActiveAsapJob()]).finally(
+      () => setHydrated(true)
+    );
   }, []);
+
+  useEffect(() => {
+    if (hydrated && fontsLoaded) {
+      const id = requestAnimationFrame(() => {
+        void SplashScreen.hideAsync();
+      });
+      return () => cancelAnimationFrame(id);
+    }
+  }, [hydrated, fontsLoaded]);
 
   useEffect(() => {
     if (!fontsLoaded) return;
@@ -62,37 +74,35 @@ export default function RootLayout() {
     ];
   }, [fontsLoaded]);
 
-  if (!hydrated || !fontsLoaded || !minSplashDone) {
+  if (!hydrated || !fontsLoaded) {
     return (
       <SafeAreaProvider>
         <StatusBar style="light" />
-        <View style={{ flex: 1, backgroundColor: "#002018" }}>
-          <Image
-            source={require("../assets/splash-full.png")}
-            style={{ width: "100%", height: "100%" }}
-            resizeMode="cover"
-          />
-          <View
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              bottom: 56,
-              alignItems: "center",
-            }}
-          >
-            <ActivityIndicator size="small" color="#fcaa33" />
-          </View>
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: "#0B473B",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <ActivityIndicator size="small" color="#fcaa33" />
         </View>
       </SafeAreaProvider>
     );
   }
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider style={{ flex: 1, backgroundColor: "#0B473B" }}>
       <QueryClientProvider client={queryClient}>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: "none",
+            contentStyle: { backgroundColor: "#f9f9f7" },
+          }}
+        />
       </QueryClientProvider>
     </SafeAreaProvider>
   );

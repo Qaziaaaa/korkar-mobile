@@ -234,21 +234,6 @@ export default function CustomerSignUpScreen() {
           <Text className="mt-3.5 text-center text-2xl font-extrabold text-[#002018]">
             Create Customer Account
           </Text>
-          <View className="mt-1 flex-row items-center justify-center gap-1">
-            <Text className="text-xs font-medium text-[#404945]">
-              Already have an account?
-            </Text>
-            <Pressable
-              onPress={() =>
-                router.replace({
-                  pathname: "/(auth)/customer/sign-in",
-                  params: returnTo ? { returnTo } : undefined,
-                })
-              }
-            >
-              <Text className="text-xs font-bold text-[#00372c]">Sign In</Text>
-            </Pressable>
-          </View>
 
           <View
             style={Shadows.innerCard}

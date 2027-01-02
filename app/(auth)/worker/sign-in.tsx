@@ -393,25 +393,6 @@ export default function WorkerSignInScreen() {
               </>
             )}
           </Pressable>
-
-          <View
-            style={{
-              marginTop: 14,
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 4,
-            }}
-          >
-            <Text style={{ fontSize: 13, color: "#404945" }}>
-              Don&apos;t have an account?
-            </Text>
-            <Pressable onPress={() => router.replace("/(auth)/worker/sign-up")}>
-              <Text style={{ fontSize: 13, fontWeight: "700", color: "#00372c" }}>
-                Create one
-              </Text>
-            </Pressable>
-          </View>
         </View>
       </View>
     </AuthShell>

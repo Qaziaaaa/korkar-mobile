@@ -53,7 +53,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import MapView, { Marker } from "react-native-maps";
+import { LeafletMap } from "@/components/ui/leaflet-map";
 import Animated, {
   FadeInRight,
   useAnimatedStyle,
@@ -97,10 +97,10 @@ interface SavedAddressItem {
 }
 
 const STEPS: { step: WizardStep; label: string }[] = [
-  { step: 1, label: "1. Service" },
-  { step: 2, label: "2. Details" },
-  { step: 3, label: "3. Schedule" },
-  { step: 4, label: "4. Review" },
+  { step: 1, label: "Service" },
+  { step: 2, label: "Details" },
+  { step: 3, label: "Schedule" },
+  { step: 4, label: "Review" },
 ];
 
 const POPULAR_SEARCH_TAGS = [
@@ -827,6 +827,10 @@ export default function PostJobWizardScreen() {
                 <Pressable
                   disabled={isUpcoming}
                   onPress={() => {
+                    if (s.step === 1) {
+                      router.replace("/(customer)/dashboard");
+                      return;
+                    }
                     if (s.step <= maxVisitedStep) goToStep(s.step);
                   }}
                   className={`flex-row items-center justify-center gap-1.5 py-1.5 rounded-xl ${
@@ -891,7 +895,7 @@ export default function PostJobWizardScreen() {
           }}
           keyboardShouldPersistTaps="handled"
         >
-          <Animated.View key={currentStep} entering={FadeInRight.duration(340)}>
+          <View key={currentStep}>
           {/* ================= STEP 1: SERVICE SELECTION ================= */}
           {currentStep === 1 ? (
             <View className="gap-4">
@@ -1360,23 +1364,24 @@ export default function PostJobWizardScreen() {
                     ) : null}
 
                     {/* Map Pin Picker */}
-                    <View className="h-44 rounded-2xl overflow-hidden border border-slate-200">
-                      <MapView
-                        style={{ flex: 1 }}
-                        region={{
-                          latitude: coords.latitude,
-                          longitude: coords.longitude,
-                          latitudeDelta: 0.02,
-                          longitudeDelta: 0.02,
-                        }}
-                        onPress={(e) => setCoords(e.nativeEvent.coordinate)}
-                      >
-                        <Marker
-                          coordinate={coords}
-                          draggable
-                          onDragEnd={(e) => setCoords(e.nativeEvent.coordinate)}
-                        />
-                      </MapView>
+                    <View
+                      style={{
+                        height: 165,
+                        width: "100%",
+                        borderRadius: 16,
+                        overflow: "hidden",
+                        borderWidth: 1,
+                        borderColor: "#e2e8f0",
+                        backgroundColor: "#eeeeec",
+                      }}
+                    >
+                      <LeafletMap
+                        mode="picker"
+                        style={{ flex: 1, height: 165 }}
+                        center={coords}
+                        selectedCoordinate={coords}
+                        onSelectCoordinate={setCoords}
+                      />
                     </View>
 
                     <Pressable
@@ -1932,7 +1937,7 @@ export default function PostJobWizardScreen() {
               </View>
             </View>
           ) : null}
-          </Animated.View>
+          </View>
 
           {error ? (
             <View className="mt-4 flex-row items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3">
@@ -1985,7 +1990,13 @@ export default function PostJobWizardScreen() {
         ) : (
           <>
             <Pressable
-              onPress={() => goToStep((currentStep - 1) as WizardStep)}
+              onPress={() => {
+                if (currentStep === 2) {
+                  router.replace("/(customer)/dashboard");
+                  return;
+                }
+                goToStep((currentStep - 1) as WizardStep);
+              }}
               className="px-5 py-3 rounded-full border border-slate-200 bg-white flex-row items-center gap-1.5"
             >
               <ArrowLeft size={15} color="#404945" />

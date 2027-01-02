@@ -288,8 +288,8 @@ export function CustomerDrawer({
             {/* Navy Verified Badge Card */}
             <View className="bg-[#002018] p-3.5 rounded-xl gap-1.5">
               <View className="flex-row items-center gap-2">
-                <ShieldCheck size={15} color="#00372c" />
-                <Text className="text-[11px] font-extrabold uppercase tracking-wider text-[#00372c]">
+                <ShieldCheck size={15} color="#9fd1c1" />
+                <Text className="text-[11px] font-extrabold uppercase tracking-wider text-[#9fd1c1]">
                   KORKAR VERIFIED
                 </Text>
               </View>
